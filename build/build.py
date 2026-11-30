@@ -568,12 +568,16 @@ def case_decisions(p):
         return ''
     cards = ''.join(
         f'<li class="dcard"><div class="dhead"><span class="meta">{k:02d}</span><span class="dkind">{E(LI(x, "kind"))}</span></div>'
-        f'<div class="dcond"><span class="meta">{U("조건", "Condition")}</span><p>{E(LI(x, "condition"))}</p>'
+        f'<div class="dcond"><p>{E(LI(x, "condition"))}</p>'
         f'{f"<p class={chr(34)}dread{chr(34)}>{E(LI(x, chr(114)+chr(101)+chr(97)+chr(100)+chr(105)+chr(110)+chr(103)))}</p>" if x.get("reading") else ""}</div>'
         f'<div class="darrow" aria-hidden="true">→</div>'
-        f'<div class="ddec"><span class="meta">{U("결정", "Decision")}</span><p>{E(LI(x, "decision"))}</p>'
-        f'{f"<span class={chr(34)}dsrc{chr(34)}>{E(LI(x, chr(101)+chr(118)+chr(105)+chr(100)+chr(101)+chr(110)+chr(99)+chr(101)))}</span>" if x.get("evidence") else ""}</div></li>'
+        f'<div class="ddec"><p>{E(LI(x, "decision"))}</p>'
+        f'{f"<span class={chr(34)}dsrc{chr(34)}>{U(chr(44540)+chr(44144), chr(83)+chr(111)+chr(117)+chr(114)+chr(99)+chr(101))} · {E(LI(x, chr(101)+chr(118)+chr(105)+chr(100)+chr(101)+chr(110)+chr(99)+chr(101)))}</span>" if x.get("evidence") else ""}</div></li>'
         for k, x in enumerate(items, 1))
+    # column labels once, above the cards
+    headrow = (f'<li class="dcard dcols" aria-hidden="true"><span class="meta">{U("구분", "Aspect")}</span><span class="meta">{U("대상지", "Site")}</span>'
+               f'<span></span><span class="meta">{U("작품 계획", "Artwork plan")}</span></li>')
+    cards = headrow + cards
     return f'<ol class="decisions">{cards}</ol>'
 
 def case_page(i, p):
@@ -622,9 +626,9 @@ def case_page(i, p):
     if dec:  # decisions replace the older condition / work / response rows
         cur_html = (dec
                     + (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
-    blocks = [('사이트와 조건', 'Site and conditions', site_html), ('조건과 결정', 'Conditions → decisions', cur_html),
+    blocks = [('대상지 분석', 'Site analysis', site_html), ('큐레이션 근거', 'Curatorial rationale', cur_html),
               ('작품 사양', 'Specifications', spec_html), ('결과', 'Result', res_html), ('프로세스 · 수행 범위', 'Process · Scope', proc_html),
-              ('근거 자료', 'Reference data', facts_html)]
+              ('프로젝트 정보', 'Project data', facts_html)]
     secs, n = '', 0
     for ko, en, inner in blocks:
         if inner:
