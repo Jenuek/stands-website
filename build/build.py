@@ -628,7 +628,7 @@ def case_page(i, p):
                     + (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
     blocks = [('대상지 분석', 'Site analysis', site_html), ('큐레이션 근거', 'Curatorial rationale', cur_html),
               ('작품 사양', 'Specifications', spec_html), ('결과', 'Result', res_html), ('프로세스 · 수행 범위', 'Process · Scope', proc_html),
-              ('근거 자료', 'Reference data', facts_html)]
+              ('프로젝트 정보', 'Project data', facts_html)]
     secs, n = '', 0
     for ko, en, inner in blocks:
         if inner:
