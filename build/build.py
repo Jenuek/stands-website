@@ -622,7 +622,7 @@ def case_page(i, p):
     if dec:  # decisions replace the older condition / work / response rows
         cur_html = (dec
                     + (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
-    blocks = [('사이트와 조건', 'Site and conditions', site_html), ('조건과 결정', 'Conditions → decisions', cur_html),
+    blocks = [('대상지 분석', 'Site analysis', site_html), ('조건과 결정', 'Conditions → decisions', cur_html),
               ('작품 사양', 'Specifications', spec_html), ('결과', 'Result', res_html), ('프로세스 · 수행 범위', 'Process · Scope', proc_html),
               ('근거 자료', 'Reference data', facts_html)]
     secs, n = '', 0
