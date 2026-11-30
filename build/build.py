@@ -6,6 +6,7 @@ GitHub Actions runs this on every push to main and deploys _site to GitHub Pages
 Design lives here and in /assets; words and pictures live in /content.
 """
 import json
+import math
 import os, re, html, shutil, hashlib, sys
 import yaml, markdown
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -472,45 +473,83 @@ def _dims(size):
     return (nums[0], nums[2]) if len(nums) >= 3 else None
 
 def case_scale(p):
-    """Specifications: the works' outer dimensions (W × H) drawn to one scale beside a 1.7 m person, wrapped into rows."""
+    """Specifications: the works' outer envelopes (W × H) drawn to one scale as architectural elevations:
+    hatched ground, a 1.7 m figure, dimension lines with extension lines and slash ticks, a metric scale bar."""
     works = [(LI(x, 'work'), _dims(LI(x, 'size') or x.get('size'))) for x in (p.get('specs') or [])]
     works = [(n, d) for n, d in works if d]
     if not works:
         return ''
-    gap, row_max, person = 2500, 40000, 1700
-    u = max(sum(W for _, (W, _) in works), 14000) / 640  # first guess of one screen pixel, refined below
-    for _ in range(2):
-        fs = 13 * u
-        slot = lambda n, W: max(W, len(str(n)) * fs * 0.62 + fs)
+    gap, person = 3000, 1700
+    row_max = max(44000, max(W for _, (W, _) in works) + person + 2 * gap + 6000)
+    u = max(sum(W for _, (W, _) in works), 14000) / 640
+    for _ in range(2):  # pack into rows, then fix one screen pixel (u) so text and lines read the same in every case
+        fs = 12.5 * u
+        slot = lambda n, W: max(W + 5.5 * fs, len(str(n)) * fs * 0.62 + 3 * fs)
         rows, cur, w = [], [], person + gap
         for n, (W, H) in works:
             if cur and w + slot(n, W) > row_max:
                 rows.append(cur); cur, w = [], 0
             cur.append((n, W, H)); w += slot(n, W) + gap
         rows.append(cur)
-        width = max(14000, max(sum(slot(n, W) + gap for n, W, _ in r) + (person + gap if k == 0 else 0) for k, r in enumerate(rows)))
-        u = width / 640   # one screen pixel at the usual column width, so labels and lines stay the same size in every case
-    fs, fd, sw = 13 * u, 11 * u, 1.3 * u
+        width = max(14000, max(sum(slot(n, W) + gap for n, W, _ in r) + (person + gap if k == 0 else 0) for k, r in enumerate(rows)) - gap)
+        u = width / 640
+    fs, fd, sw = 12.5 * u, 10.5 * u, 1.1 * u
+    mm = lambda v: f'{v:,.0f}'
     tallest = max([H for r in rows for _, _, H in r] + [person])
-    row_h = tallest + 4.2 * fs
-    out = []
+    top = 3.2 * fs                       # room for the width dimension above the tallest work
+    row_h = top + tallest + 6.2 * fs     # ground, hatch, labels
+    out, num = [], 0
+    tick = lambda x, y: f'<line x1="{x - 0.45 * fs:.0f}" y1="{y + 0.45 * fs:.0f}" x2="{x + 0.45 * fs:.0f}" y2="{y - 0.45 * fs:.0f}" class="k" stroke-width="{1.6 * sw:.0f}"/>'
     for k, r in enumerate(rows):
-        base = k * row_h + tallest
+        base = k * row_h + top + tallest
+        # ground line and hatch
+        out.append(f'<line x1="0" y1="{base:.0f}" x2="{width:.0f}" y2="{base:.0f}" class="g" stroke-width="{2.2 * sw:.0f}"/>')
+        hs = 0.9 * fs
+        out.append('<path class="h" stroke-width="{:.0f}" d="{}"/>'.format(sw, ' '.join(
+            f'M{x:.0f} {base + hs:.0f} L{x + hs:.0f} {base:.0f}' for x in [i * hs for i in range(int(width / hs))])))
         x = 0
-        out.append(f'<line x1="0" y1="{base:.0f}" x2="{width:.0f}" y2="{base:.0f}" stroke-width="{sw:.0f}" class="g"/>')
-        if k == 0:  # a person, 1.7 m
-            out.append(f'<g class="p" stroke-width="{1.6 * sw:.0f}" transform="translate(300 {base:.0f})"><circle cx="300" cy="-1550" r="150"/>'
-                       f'<path d="M300 -1400 V-750 M300 -1250 L60 -900 M300 -1250 L540 -900 M300 -750 L120 0 M300 -750 L480 0"/></g>')
+        if k == 0:  # a standing figure, 1.7 m, plus its height dimension
+            c = 520
+            out.append(f'<g class="p" transform="translate({c:.0f} {base:.0f})">'
+                       f'<circle cx="0" cy="-1580" r="120"/>'
+                       f'<path d="M-150 -1430 Q0 -1470 150 -1430 L205 -900 L150 -890 L120 -1250 L95 -880 L130 0 L35 0 L0 -820 L-35 0 L-130 0 L-95 -880 L-120 -1250 L-150 -890 L-205 -900 Z"/></g>'
+                       f'<text x="{c:.0f}" y="{base + 2.0 * fs:.0f}" font-size="{fd:.0f}" text-anchor="middle" class="d">1,700</text>')
             x = person + gap
         for n, W, H in r:
-            slot = max(W, len(str(n)) * fs * 0.62 + fs)  # never let a label run into the next work
-            out.append(f'<rect x="{x:.0f}" y="{base - H:.0f}" width="{W:.0f}" height="{H:.0f}" stroke-width="{sw:.0f}" class="w"/>'
-                       f'<text x="{x:.0f}" y="{base + 1.6 * fs:.0f}" font-size="{fs:.0f}" class="t">{E(n)}</text>'
-                       f'<text x="{x:.0f}" y="{base + 2.9 * fs:.0f}" font-size="{fd:.0f}" class="d">{W / 1000:g} × {H / 1000:g}m</text>')
-            x += slot + gap
+            num += 1
+            y0 = base - H
+            out.append(f'<rect x="{x:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" class="w" stroke-width="{1.3 * sw:.0f}"/>')
+            # width dimension (above)
+            yd = y0 - 1.5 * fs
+            out.append(f'<g class="dim" stroke-width="{sw:.0f}"><line x1="{x:.0f}" y1="{y0 - 0.3 * fs:.0f}" x2="{x:.0f}" y2="{yd - 0.6 * fs:.0f}"/>'
+                       f'<line x1="{x + W:.0f}" y1="{y0 - 0.3 * fs:.0f}" x2="{x + W:.0f}" y2="{yd - 0.6 * fs:.0f}"/>'
+                       f'<line x1="{x - 0.5 * fs:.0f}" y1="{yd:.0f}" x2="{x + W + 0.5 * fs:.0f}" y2="{yd:.0f}"/></g>'
+                       + tick(x, yd) + tick(x + W, yd) +
+                       f'<text x="{x + W / 2:.0f}" y="{yd - 0.45 * fs:.0f}" font-size="{fd:.0f}" text-anchor="middle" class="d">{mm(W)}</text>')
+            # height dimension (right)
+            xd = x + W + 1.5 * fs
+            out.append(f'<g class="dim" stroke-width="{sw:.0f}"><line x1="{x + W + 0.3 * fs:.0f}" y1="{y0:.0f}" x2="{xd + 0.6 * fs:.0f}" y2="{y0:.0f}"/>'
+                       f'<line x1="{xd:.0f}" y1="{y0 - 0.5 * fs:.0f}" x2="{xd:.0f}" y2="{base + 0.5 * fs:.0f}"/></g>'
+                       + tick(xd, y0) + tick(xd, base) +
+                       f'<text x="{xd + 0.55 * fs:.0f}" y="{y0 + H / 2:.0f}" font-size="{fd:.0f}" class="d" dominant-baseline="middle"'
+                       f' transform="rotate(-90 {xd + 0.55 * fs:.0f} {y0 + H / 2:.0f})" text-anchor="middle" dy="{0.9 * fs:.0f}">{mm(H)}</text>')
+            # label under the ground
+            out.append(f'<text x="{x:.0f}" y="{base + 2.6 * fs:.0f}" font-size="{fd:.0f}" class="n">{num:02d}</text>'
+                       f'<text x="{x + 2.0 * fs:.0f}" y="{base + 2.6 * fs:.0f}" font-size="{fs:.0f}" class="t">{E(n)}</text>')
+            x += slot(n, W) + gap
     h = len(rows) * row_h
-    return (f'<figure class="case-fig scale"><svg viewBox="{-u * 4:.0f} {-u * 10:.0f} {width + u * 8:.0f} {h + u * 10:.0f}" role="img" aria-label="{U("작품 크기 비교 도식", "Scale diagram of the works")}">{"".join(out)}</svg>'
-            f'<figcaption>{U("작품 외곽 치수 (가로 × 높이), 같은 축척 · 사람 1.7m", "Outer dimensions of the works (width × height) to one scale · person 1.7 m")}</figcaption></figure>')
+    # scale bar: 0 1 2 5 m
+    sb_y, seg = h + 1.4 * fs, [0, 1000, 2000, 5000]
+    bar = ''.join(f'<rect x="{a:.0f}" y="{sb_y:.0f}" width="{b - a:.0f}" height="{0.5 * fs:.0f}" class="{"sbk" if i % 2 == 0 else "sbw"}" stroke-width="{sw:.0f}"/>'
+                  for i, (a, b) in enumerate(zip(seg, seg[1:])))
+    bar += ''.join(f'<text x="{v:.0f}" y="{sb_y + 1.7 * fs:.0f}" font-size="{fd:.0f}" text-anchor="middle" class="d">{v // 1000}</text>' for v in seg)
+    bar += f'<text x="{seg[-1] + 0.8 * fs:.0f}" y="{sb_y + 1.7 * fs:.0f}" font-size="{fd:.0f}" class="d">m</text>'
+    hh = sb_y + 2.4 * fs
+    return (f'<figure class="case-fig scale"><svg viewBox="{-u * 6:.0f} {-u * 6:.0f} {width + u * 40:.0f} {hh + u * 8:.0f}" role="img" aria-label="{U("작품 크기 비교 도식", "Scale diagram of the works")}">'
+            f'<defs><pattern id="sh" width="{0.55 * fs:.0f}" height="{0.55 * fs:.0f}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<line x1="0" y1="0" x2="0" y2="{0.55 * fs:.0f}" stroke="#7D7889" stroke-width="{0.8 * sw:.0f}" opacity=".55"/></pattern></defs>'
+            f'{"".join(out)}{bar}</svg>'
+            f'<figcaption>{U("정면 기준 작품 외곽 치수 (가로 × 높이, mm), 같은 축척 · 사람 1.7m", "Outer envelope of each work in elevation (width × height, mm), one scale · figure 1.7 m")}</figcaption></figure>')
 
 def case_daynight(p):
     dn = p.get('day_night') or {}
