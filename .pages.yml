@@ -171,6 +171,67 @@ content:
       - { name: work, label: "작품명 (지도 카드)", type: string }
       - { name: lat, label: "위도 (지도, 예: 37.5668)", type: number }
       - { name: lng, label: "경도 (지도, 예: 127.16)", type: number }
+      - { name: tagline, label: "한 줄 핵심 메시지 (제목 아래)", type: string }
+      - { name: artists_more, label: "작가 '외 N인' 숫자", type: number }
+      - { name: site_lead, label: 대상지 분석 첫 문장, type: string }
+      - name: site_blocks
+        label: 대상지 분석 문단
+        type: object
+        list: true
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: label, label: "영문 소제목 (예: Urban Context)", type: string }
+          - { name: text, label: 본문, type: text }
+          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: text_en, label: 본문 (영문), type: text }
+      - name: site_more
+        label: "대상지 분석 하위 항목 (예: 건축과 공간의 관계)"
+        type: object
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: title_en, label: 제목 (영문), type: string }
+          - { name: lead, label: 첫 문장, type: string }
+          - { name: lead_en, label: 첫 문장 (영문), type: string }
+          - name: blocks
+            label: 문단
+            type: object
+            list: true
+            fields:
+              - { name: title, label: 제목, type: string }
+              - { name: label, label: "영문 소제목 (예: Urban Context)", type: string }
+              - { name: text, label: 본문, type: text }
+              - { name: title_en, label: 제목 (영문), type: string }
+              - { name: text_en, label: 본문 (영문), type: text }
+          - name: images
+            label: 이미지
+            type: object
+            list: true
+            fields:
+              - { name: image, label: 이미지, type: image }
+              - { name: caption, label: 캡션, type: string }
+              - { name: caption_en, label: 캡션 (영문), type: string }
+      - name: direction
+        label: "기획 방향 섹션 (예: 통합 아트 마스터플랜)"
+        type: object
+        fields:
+          - { name: label, label: 섹션 이름, type: string }
+          - { name: label_en, label: 섹션 이름 (영문), type: string }
+          - { name: lead, label: 첫 문장, type: string }
+          - { name: lead_en, label: 첫 문장 (영문), type: string }
+          - name: blocks
+            label: 문단
+            type: object
+            list: true
+            fields:
+              - { name: title, label: 제목, type: string }
+              - { name: label, label: "영문 소제목 (예: Urban Context)", type: string }
+              - { name: text, label: 본문, type: text }
+              - { name: title_en, label: 제목 (영문), type: string }
+              - { name: text_en, label: 본문 (영문), type: text }
+      - { name: tech, label: 핵심 기술 요소, type: string, list: true }
+      - { name: tech_en, label: 핵심 기술 요소 (영문), type: string, list: true }
+      - { name: result_title, label: 결과 섹션 제목, type: string }
+      - { name: result_intro, label: 결과 섹션 문구, type: text }
       - { name: case_study, label: 심층 사례, type: boolean, description: 켜면 Projects 페이지 위쪽 Case Studies에 나오고 아래 사례 항목으로 상세 페이지를 만듭니다 }
       - { name: cover_caption, label: 대표 사진 캡션, type: string }
       - { name: cover_tall, label: "대표 사진 (휴대폰용 세로, 심층 사례)", type: image }
@@ -278,6 +339,13 @@ content:
           - { name: material, label: 재료, type: string }
           - { name: work_en, label: 작품 (영문), type: string }
           - { name: material_en, label: 재료 (영문), type: string }
+          - { name: role, label: 공간적 역할, type: text }
+          - { name: role_en, label: 공간적 역할 (영문), type: text }
+          - { name: install, label: 설치 위치, type: string }
+          - { name: install_en, label: 설치 위치 (영문), type: string }
+          - { name: lighting, label: 조명, type: string }
+          - { name: lighting_en, label: 조명 (영문), type: string }
+          - { name: size_pending, label: "규격 확인 중 (켜면 규격을 숨김)", type: boolean }
       - { name: specs_note, label: 작품 사양 설명, type: text }
       - name: results
         label: 결과 사진
@@ -308,6 +376,10 @@ content:
           - { name: summary, label: 요약 (영문), type: text }
           - { name: body, label: 본문 (영문), type: rich-text, options: { format: markdown } }
           - { name: cover_caption, label: 대표 사진 캡션 (영문), type: string }
+          - { name: tagline, label: 한 줄 핵심 메시지 (영문), type: string }
+          - { name: site_lead, label: 대상지 분석 첫 문장 (영문), type: string }
+          - { name: result_title, label: 결과 섹션 제목 (영문), type: string }
+          - { name: result_intro, label: 결과 섹션 문구 (영문), type: text }
           - { name: key_figure, label: "대표 수치 (영문)", type: string }
           - { name: work, label: "작품명 (영문, 지도 카드)", type: string }
           - { name: artist, label: "작가 이름 (영문, 작가 페이지가 없을 때)", type: string }
