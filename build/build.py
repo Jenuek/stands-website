@@ -475,7 +475,7 @@ def _dims(size):
 def case_scale(p):
     """Specifications: the works' outer envelopes (W × H) drawn to one scale as architectural elevations:
     hatched ground, a 1.7 m figure, dimension lines with extension lines and slash ticks, a metric scale bar."""
-    works = [(LI(x, 'work'), _dims(LI(x, 'size') or x.get('size'))) for x in (p.get('specs') or [])]
+    works = [(LI(x, 'work'), _dims(LI(x, 'size') or x.get('size'))) for x in (p.get('specs') or []) if not x.get('size_pending')]
     works = [(n, d) for n, d in works if d]
     if not works:
         return ''
@@ -575,8 +575,8 @@ def case_decisions(p):
         f'{f"<span class={chr(34)}dsrc{chr(34)}>{U(chr(44540)+chr(44144), chr(83)+chr(111)+chr(117)+chr(114)+chr(99)+chr(101))} · {E(LI(x, chr(101)+chr(118)+chr(105)+chr(100)+chr(101)+chr(110)+chr(99)+chr(101)))}</span>" if x.get("evidence") else ""}</div></li>'
         for k, x in enumerate(items, 1))
     # column labels once, above the cards
-    headrow = (f'<li class="dcard dcols" aria-hidden="true"><span class="meta">{U("구분", "Aspect")}</span><span class="meta">{U("대상지", "Site")}</span>'
-               f'<span></span><span class="meta">{U("작품 계획", "Artwork plan")}</span></li>')
+    headrow = (f'<li class="dcard dcols" aria-hidden="true"><span class="meta">{U("구분", "Aspect")}</span><span class="meta">{U("계획 조건", "Condition")}</span>'
+               f'<span></span><span class="meta">{U("기획 전략", "Strategy")}</span></li>')
     cards = headrow + cards
     return f'<ol class="decisions">{cards}</ol>'
 
@@ -587,20 +587,47 @@ def case_page(i, p):
     arts = p_artists(p)
     # linked artists first, then artists without a page (`artist_names`)
     names = [f'<a href="{a["_url"]}">{E(L(a, "name"))}</a>' for a in arts] + [E(str(n)) for n in (L(p, 'artist_names') or []) if n]
-    arts_html = ', '.join(names) or E(str(p.get('artist') or ''))
+    if p.get('artists_more'):  # "권치규, 이성옥 외 9인": linked artists, then a count instead of every name
+        names = [f'<a href="{a["_url"]}">{E(L(a, "name"))}</a>' for a in arts]
+        arts_html = ', '.join(names) + U(f' 외 {int(p["artists_more"])}인', f' and {int(p["artists_more"])} others')
+    else:
+        arts_html = ', '.join(names) or E(str(p.get('artist') or ''))
     head_meta = ' · '.join(x for x in (L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')) if x)
 
     def sec(n, label_ko, label_en, inner):
         return (f'<section class="case-sec"><div class="wrap two-col"><span class="eyebrow">{n:02d} · {U(label_ko, label_en)}</span>'
                 f'<div>{inner}</div></div></section>') if inner else ''
 
-    facts = ''.join(f'<dt>{U(ko, en)}</dt><dd>{E(fact(p, k))}</dd>' for k, ko, en in FACTS if fact(p, k))
+    # project data: building facts and artwork / scope facts as two groups
+    BUILDING_KEYS = ('building', 'location', 'context', 'station', 'owner', 'use', 'scale', 'area', 'completed')
+    def dl(keys):
+        rows = ''.join(f'<dt>{U(ko, en)}</dt><dd>{E(fact(p, k))}</dd>' for k, ko, en in FACTS if k in keys and fact(p, k))
+        return f'<dl class="kv case-facts">{rows}</dl>' if rows else ''
+    g1, g2 = dl(BUILDING_KEYS), dl([k for k, _, _ in FACTS if k not in BUILDING_KEYS])
     src = L(p, 'facts_source')
-    facts_html = ((f'<dl class="kv case-facts">{facts}</dl>' + (f'<p class="facts-src">{U("출처", "Source")} · {E(src)}</p>' if src else '')) if facts else '')
+    facts_html = ((f'<div class="facts-groups">'
+                   + (f'<div><h3 class="facts-h">{U("건축 정보", "Building")}</h3>{g1}</div>' if g1 else '')
+                   + (f'<div><h3 class="facts-h">{U("작품 및 수행 범위", "Artwork and scope")}</h3>{g2}</div>' if g2 else '') + '</div>'
+                   + (f'<p class="facts-src">{U("출처", "Source")} · {E(src)}</p>' if src else '')) if (g1 or g2) else '')
 
     site_imgs = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
                         for x in (p.get('site_images') or []) if x.get('image'))
-    site_html = case_locator(p) + (f'<div class="case-figs">{site_imgs}</div>' if site_imgs else '') + (f'<div class="prose site-text">{rich(L(p, "site"))}</div>' if L(p, 'site') else '')
+    def blocks_html(items):
+        return ''.join(f'<div class="cblock"><h3>{E(LI(x, "title"))}{f"<span>{E(x.get(chr(108)+chr(97)+chr(98)+chr(101)+chr(108)))}</span>" if x.get("label") and not EN() else ""}</h3>'
+                       f'<p>{E(LI(x, "text"))}</p></div>' for x in (items or []) if x.get('text'))
+    def lead(t):
+        return f'<p class="case-lead">{E(t)}</p>' if t else ''
+    more = p.get('site_more') or {}
+    more_imgs = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
+                        for x in (more.get('images') or []) if x.get('image'))
+    more_html = ((f'<div class="case-sub"><h3 class="case-subh">{E(LI(more, "title"))}</h3>{lead(LI(more, "lead"))}'
+                  f'<div class="cblocks">{blocks_html(more.get("blocks"))}</div>'
+                  + (f'<div class="case-figs">{more_imgs}</div>' if more_imgs else '') + '</div>') if more else '')
+    site_html = (lead(L(p, 'site_lead')) + case_locator(p) + (f'<div class="cblocks">{blocks_html(p.get("site_blocks"))}</div>' if p.get('site_blocks') else '')
+                 + (f'<div class="case-figs">{site_imgs}</div>' if site_imgs else '')
+                 + (f'<div class="prose site-text">{rich(L(p, "site"))}</div>' if L(p, 'site') else '') + more_html)
+    dr = p.get('direction') or {}
+    dir_html = (lead(LI(dr, 'lead')) + f'<div class="cblocks">{blocks_html(dr.get("blocks"))}</div>') if dr.get('blocks') else ''
 
     rows = ''.join(f'<div class="case-row"><span class="meta">{E(LI(c, "condition"))}</span><h3>{E(LI(c, "work"))}</h3><p>{E(LI(c, "response"))}</p></div>'
                    for c in (p.get('curation') or []))
@@ -609,25 +636,55 @@ def case_page(i, p):
     cur_html = ((f'<p class="case-intro">{T(intro)}</p>' if intro else '') + (f'<div class="case-rows">{rows}</div>' if rows else '')
                 + (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
 
-    spec_rows = ''.join(f'<tr><th scope="row">{E(LI(x, "work"))}</th><td>{E(LI(x, "size"))}</td><td>{E(LI(x, "material"))}</td></tr>'
-                        for x in (p.get('specs') or []))
-    spec_html = ((f'<div class="case-table"><table><thead><tr><th scope="col">{U("작품", "Work")}</th><th scope="col">{U("규격 (mm)", "Dimensions (mm)")}</th>'
-                  f'<th scope="col">{U("재료", "Materials")}</th></tr></thead><tbody>{spec_rows}</tbody></table></div>') if spec_rows else '') + \
-                (f'<p class="case-intro">{T(L(p, "specs_note"))}</p>' if L(p, 'specs_note') else '') + case_scale(p)
+    specs = p.get('specs') or []
+    def size_of(x):
+        return U('최종 규격 확인 중', 'To be confirmed') if x.get('size_pending') else LI(x, 'size')
+    has_role = any(x.get('role') for x in specs)
+    if len(specs) == 1 and (specs[0].get('install') or specs[0].get('lighting')):
+        x = specs[0]  # a single work: a spec sheet instead of a table
+        rows = [(U('규격', 'Dimensions'), size_of(x) + ('' if x.get('size_pending') else ' mm')), (U('재료', 'Materials'), LI(x, 'material')),
+                (U('설치', 'Setting'), LI(x, 'install')), (U('조명', 'Lighting'), LI(x, 'lighting'))]
+        spec_main = (f'<div class="spec-one"><h3>{E(LI(x, "work"))}</h3><dl class="kv case-facts">'
+                     + ''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k, v in rows if v and v.strip() != 'mm') + '</dl>'
+                     + (f'<div class="cblock"><h3>{U("공간적 역할", "Spatial role")}</h3><p>{E(LI(x, "role"))}</p></div>' if x.get('role') else '') + '</div>')
+    else:
+        spec_rows = ''.join(f'<tr><th scope="row">{E(LI(x, "work"))}</th><td>{E(size_of(x))}</td><td>{E(LI(x, "material"))}</td>'
+                            + (f'<td>{E(LI(x, "role"))}</td>' if has_role else '') + '</tr>' for x in specs)
+        spec_main = (f'<div class="case-table"><table><thead><tr><th scope="col">{U("작품", "Work")}</th><th scope="col">{U("규격 (mm)", "Dimensions (mm)")}</th>'
+                     f'<th scope="col">{U("재료", "Materials")}</th>' + (f'<th scope="col">{U("공간적 역할", "Spatial role")}</th>' if has_role else '')
+                     + f'</tr></thead><tbody>{spec_rows}</tbody></table></div>') if spec_rows else ''
+    tech = (p.get('tech_en') if EN() else p.get('tech')) or p.get('tech') or []
+    tech_html = (f'<div class="cblock"><h3>{U("핵심 기술 요소", "Key technical elements")}</h3><ul class="loc-tags tech">'
+                 + ''.join(f'<li>{E(str(t))}</li>' for t in tech) + '</ul></div>') if tech else ''
+    spec_html = spec_main + tech_html + (f'<p class="case-intro">{T(L(p, "specs_note"))}</p>' if L(p, 'specs_note') else '') + case_scale(p)
 
     res = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
                   for x in (p.get('results') or []) if x.get('image'))
-    res_html = case_daynight(p) + (f'<div class="case-figs results">{res}</div>' if res else '')
+    rt, ri = L(p, 'result_title'), L(p, 'result_intro')
+    res_html = ((f'<h3 class="case-subh first">{E(rt)}</h3>' if rt else '') + (f'<p class="case-intro">{E(ri)}</p>' if ri else '')
+                + case_daynight(p) + (f'<div class="case-figs results">{res}</div>' if res else ''))
 
-    steps = ''.join(f'<li><span class="meta">{k:02d}</span><span>{E(LI(x, "title"))}</span></li>' for k, x in enumerate(p.get('process') or [], 1))
-    proc_html = f'<ol class="case-steps">{steps}</ol>' if steps else ''
+    phases = p.get('phases') or SITE.get('case_phases') or []
+    if phases:
+        n_step, cols = 0, ''
+        for k, ph in enumerate(phases, 1):
+            items = ''
+            for st in (LI(ph, 'steps') or []):
+                n_step += 1
+                items += f'<li><span class="meta">{n_step:02d}</span>{E(str(st))}</li>'
+            cols += (f'<li class="phase"><span class="meta">Phase {k:02d}</span><h3>{E(LI(ph, "title"))}</h3><ol>{items}</ol>'
+                     f'<p class="out"><span class="meta">{U("산출물", "Deliverables")}</span>{E(LI(ph, "output"))}</p></li>')
+        proc_html = f'<ol class="phases">{cols}</ol>'
+    else:
+        steps = ''.join(f'<li><span class="meta">{k:02d}</span><span>{E(LI(x, "title"))}</span></li>' for k, x in enumerate(p.get('process') or [], 1))
+        proc_html = f'<ol class="case-steps">{steps}</ol>' if steps else ''
 
     dec = case_decisions(p)
-    if dec:  # decisions replace the older condition / work / response rows
-        cur_html = (dec
-                    + (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
-    blocks = [('대상지 분석', 'Site analysis', site_html), ('큐레이션 근거', 'Curatorial rationale', cur_html),
-              ('작품 사양', 'Specifications', spec_html), ('결과', 'Result', res_html), ('프로세스 · 수행 범위', 'Process · Scope', proc_html),
+    if dec:  # strategy rows replace the older condition / work / response rows; the body text moves out when a direction section exists
+        cur_html = dec + ('' if dr.get('blocks') else (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
+    blocks = [('대상지 분석', 'Site analysis', site_html), (LI(dr, 'label') or '기획 방향', LI(dr, 'label') or 'Direction', dir_html),
+              ('큐레이션 전략', 'Curatorial strategy', cur_html), ('주요 작품 및 사양', 'Selected artworks', spec_html),
+              ('프로젝트 결과', 'Outcomes', res_html), ('프로젝트 수행 범위', 'Delivery and scope', proc_html),
               ('프로젝트 정보', 'Project data', facts_html)]
     secs, n = '', 0
     for ko, en, inner in blocks:
@@ -639,6 +696,7 @@ def case_page(i, p):
     others = [q for q in PROJECTS if q is not p and not q.get('map_only')]
     nxt = [others[(i + k) % len(others)] for k in range(min(3, len(others)))] if others else []
     body_html = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">{U("STANDS 프로젝트", "STANDS Project")} · Case Study</span><h1 class="long">{E(title)}</h1>
+{f'<p class="case-tagline">{E(L(p, "tagline"))}</p>' if L(p, 'tagline') else ''}
 <p class="case-head-meta"><span>{arts_html}</span><span class="meta">{E(head_meta)}</span></p>
 <p class="lead">{T(L(p, 'summary'))}</p></div></div>
 {f'<figure class="full-ph case-cover"><img src="{E(cover)}" alt="{E(title)}">{f"<figcaption>{E(cap)}</figcaption>" if cap else ""}</figure>' if cover else ''}

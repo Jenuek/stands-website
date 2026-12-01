@@ -56,7 +56,7 @@ site_tags_en:
 - Before a high-rise facade
 - Night view
 facts_source: 강동구청 입주기업 현황, 대한경제 (2023.9) · 2026.11 확인
-summary: 고덕비즈밸리 업무시설 앞 외부 광장에 김병호 작가의 「233개의 수평정원」을 설치했다. 심의부터 제작, 설치까지 STANDS가 수행했다.
+summary: 고덕비즈밸리의 동명기술공단 신사옥에 김병호의 《233개의 수평정원》을 설치했다. 정교한 기하학적 구조와 반복적인 금속 조형은 엔지니어링 기업의 정체성과 현대적인 건축환경을 연결한다. STANDS는 작품의 심의, 제작 및 설치를 수행했다.
 facts:
   context: 고덕비즈밸리 (서울고덕강일 공공주택지구 자족용지), 업무·지식기반산업 단지
   station: 상일동역 (5호선) 직선 약 1.3km
@@ -71,82 +71,59 @@ facts:
   size: 12,000 × 2,200 × 4,000(H)mm
   material: 스테인리스 스틸, 도금, 우레탄 투명 코팅
   scope: 심의 · 제작 · 설치
-site: |-
-  고덕비즈밸리는 서울 강동구의 업무·지식기반산업 단지다. 대상 건물은 대지 3,917㎡ 위에 지하 6층, 지상 16층, 연면적 약 34,200㎡로 지어진 업무시설이다. 유리 커튼월과 석재 기둥이 반복되는 입면이다.
-
-  작품은 건물 저층부 외부 광장의 석재 기단 위에 놓였다. 앞쪽은 보행로와 차도이고, 작품은 보행로를 따라 약 12m에 걸쳐 뻗는다.
 decisions:
-- kind: 배치
-  kind_en: Placement
-  condition: 업무지구, 보행로와 차도에 면한 저층부 외부 광장
-  condition_en: Business district; outdoor plaza at the base of the building, facing the walkway and the road
-  reading: 대부분 걸으면서, 혹은 차에서 스쳐 보는 자리다.
-  reading_en: Most people see it in passing, on foot or from a car.
-  decision: 보행로를 따라 12m로 길게 뻗는 수평 형태로, 걸으며 읽히게 했다.
-  decision_en: A horizontal form stretching 12 m along the walkway, read as you walk.
-  evidence: 사진 판독, 확인 전
-  evidence_en: From photos, not yet confirmed
-  draft: true
-- kind: 형태
-  kind_en: Form
-  condition: 유리 커튼월과 석재 기둥이 수직으로 반복되는 입면
-  condition_en: A facade of glass curtain wall and stone columns repeating vertically
-  reading: 배경이 차갑고 규칙적이다.
-  reading_en: The backdrop is cool and regular.
-  decision: 수평으로 기울어 뻗는 금빛 곡선 집합으로 입면과 대비를 이룬다.
-  decision_en: A golden mass of curves leaning out horizontally sets up a contrast with the facade.
-  evidence: 사진 판독, 확인 전
-  evidence_en: From photos, not yet confirmed
-  draft: true
-- kind: 재료
-  kind_en: Material
-  condition: 석재 기단 위, 보행자 눈높이보다 높은 자리
-  condition_en: On a stone plinth, above the eye level of passers-by
-  reading: 가까이서도 멀리서도 윤곽이 보여야 한다.
-  reading_en: Its outline has to read from close up and from a distance.
-  decision: 233개 단위가 반복되는 투과형 구조로, 뒤의 입면이 비치고 덩어리감이 가볍다.
-  decision_en: An open structure of 233 repeated units lets the facade show through and keeps the mass light.
-  evidence: 사진 판독, 확인 전
-  evidence_en: From photos, not yet confirmed
-  draft: true
-- kind: 빛
-  kind_en: Light
-  condition: 업무지구의 밤
-  condition_en: The business district at night
-  reading: 퇴근 후 건물 앞이 어두워진다.
-  reading_en: After office hours the front of the building goes dark.
-  decision: 기단 윗면 조명으로 밤에 건물 앞 시각 거점이 된다.
-  decision_en: Lights on top of the plinth make the work a landmark in front of the building at night.
-  evidence: 사진 판독, 확인 전
-  evidence_en: From photos, not yet confirmed
-  draft: true
-curation:
-- condition: 보행로에 면한 저층부 외부 광장, 석재 기단 위
-  work: 김병호 「233개의 수평정원」
-  response: 기하학적인 직선 단위가 모여 하나의 결정체를 이룬다. 작품은 건물 쪽으로 강하게 상승하며 비상의 출발점을 상징하고, 233개의 물방울 형상은 이성적 아름다움의 결정을 뜻한다.
-  condition_en: Outdoor plaza at the base of the building, on a stone plinth facing the walkway
-  work_en: Kim Byoungho, 233 Horizontal Gardens
-  response_en: Geometric, linear units come together as one crystal. The work rises steeply towards the building as a symbol of a point of take-off, and its 233 drop forms stand for crystals of rational beauty.
+- kind: 기업 정체성의 시각화
+  kind_en: Making identity visible
+  condition: 종합 엔지니어링 기업의 정밀성과 설계 역량
+  condition_en: The precision and design capability of an engineering firm
+  decision: 반복되는 기하학적 단위와 체계적인 조립 구조를 통해 기술적 질서와 기업의 전문성을 조형적으로 해석한다.
+  decision_en: Repeated geometric units and a systematic assembly read the company's technical order and expertise in sculptural form.
+- kind: 건축과 조형의 연계
+  kind_en: Architecture and sculpture
+  condition: 유리 커튼월과 석재 기둥의 반복적 수직 입면
+  condition_en: A facade of repeated vertical glass curtain wall and stone columns
+  decision: 금속 조형의 기하학적 구성과 수평적 확장성을 통해 건축 입면과 연속성 및 대비를 형성한다.
+  decision_en: The geometric composition and horizontal reach of the metal sculpture set up both continuity and contrast with the facade.
+- kind: 공간 배치 및 스케일
+  kind_en: Placement and scale
+  condition: 보행로에 면한 저층부 외부 광장
+  condition_en: An outdoor plaza at the base of the building, facing the walkway
+  decision: 길이 12m, 높이 4m의 작품을 통해 건축적 스케일에 대응하고 보행 시점에서 시각적 존재감을 형성한다.
+  decision_en: A work 12 m long and 4 m high answers the scale of the architecture and holds its presence at walking eye level.
+- kind: 조형적 상징성
+  kind_en: Sculptural symbolism
+  condition: 신사옥이 지닌 상징성과 미래지향적 이미지
+  condition_en: The symbolism and forward-looking image of a new headquarters
+  decision: 건축물 방향으로 상승하는 조형은 비상을, 233개 단위가 결합하는 구조는 기술적 질서와 유기적 관계를 연상시킨다.
+  decision_en: The form rising towards the building suggests take-off; the structure of 233 joined units suggests technical order and organic relations.
+- kind: 재료 및 시각적 경험
+  kind_en: Material and perception
+  condition: 유리·석재 입면과 외부 자연광
+  condition_en: Glass and stone facades and outdoor daylight
+  decision: 금속 표면의 반사와 투영이 건축 및 주변 경관과 상호작용하며 관람 시점에 따라 다른 인상을 제공한다.
+  decision_en: Reflection and transparency on the metal surface interact with the building and its surroundings, changing with the viewpoint.
+- kind: 주야간 경관
+  kind_en: Day and night
+  condition: 업무시설의 주간 활동과 야간 도시경관
+  condition_en: Daytime office activity and the city at night
+  decision: 주간에는 금속의 물성과 조형적 디테일을, 야간에는 기단부 조명으로 작품의 입체적 존재감을 강조한다.
+  decision_en: By day the metal and its detail come forward; by night lighting on the plinth brings out the form in three dimensions.
 specs:
-- work: 233개의 수평정원
+- work: 김병호 《233개의 수평정원》
   size: 12,000 × 2,200 × 4,000(H)
   material: 스테인리스 스틸, 도금, 우레탄 투명 코팅
-  work_en: 233 Horizontal Gardens
+  work_en: Kim Byoungho, 233 Horizontal Gardens
   material_en: Stainless steel, plating, clear urethane coating
+  install: 저층부 옥외 광장 · 석재 기단
+  install_en: Outdoor plaza at the base of the building, on a stone plinth
+  lighting: 기단 상부 조명
+  lighting_en: Lights on top of the plinth
+  role: 보행로에 면한 외부 광장에 수평적으로 펼쳐지는 대형 조형을 도입해 건축의 수직적 입면과 대비를 이루고, 사옥 전면에 상징적 경관을 형성한다.
+  role_en: A large sculpture stretching horizontally across the plaza by the walkway contrasts with the building's vertical facade and gives the front of the headquarters a signature landscape.
 results:
 - image: /img/projects/horizontal-gardens/night-portrait.jpg
   caption: 야간, 2024
   caption_en: Night, 2024
-- image: /img/projects/horizontal-gardens/main.jpg
-  caption: 주간, 보행로에서
-  caption_en: Day, from the walkway
-process:
-- title: 심의
-  title_en: Review
-- title: 제작
-  title_en: Fabrication
-- title: 설치
-  title_en: Installation
 en:
   facts_source: Gangdong-gu Office company listing, Daehan Economy (Sept 2023) · checked Nov 2026
   key_figure: 34,215㎡
@@ -156,7 +133,7 @@ en:
   place_type: Office
   scope: Review · Fabrication · Installation
   cover_caption: Night view, 2024
-  summary: Kim Byoungho's 233 Horizontal Gardens, installed on the outdoor plaza of an office building in Godeok Biz Valley. STANDS handled the review, fabrication and installation.
+  summary: Kim Byoungho's 233 Horizontal Gardens, installed at the new headquarters of Dongmyeong Engineering in Godeok Biz Valley. Its precise geometry and repeated metal forms connect the identity of an engineering firm with a contemporary building. STANDS handled the review, fabrication and installation.
   facts:
     context: Godeok Biz Valley, a district for offices and knowledge-based industry
     station: Sangil-dong Station (Line 5), about 1.3 km in a straight line
@@ -169,11 +146,76 @@ en:
     works: Kim Byoungho, 233 Horizontal Gardens
     material: Stainless steel, plating, clear urethane coating
     scope: Review · Fabrication · Installation
-  site: |-
-    Godeok Biz Valley is a district for offices and knowledge-based industry in Gangdong-gu, Seoul. The building is an office block of 6 basement levels and 16 floors on a 3,917㎡ site, with a gross floor area of about 34,200㎡. Its facade repeats glass curtain wall and stone columns.
-
-    The work sits on a stone plinth on the outdoor plaza at the base of the building. A walkway and the road run in front of it, and the work stretches about 12 m along the walkway.
-  body: |-
-    The "horizontal garden" stands for a well-tended material civilisation. It is an assembly of geometric, linear units put together by a strict plan. Through the image of an artificial garden, it expresses the cool beauty of modern society. The 233 spheres are crystallisations of rational beauty; as if casting a spell on one another, they repeat projection and reflection and so complete themselves.
+  body: The "horizontal garden" stands for a well-tended material civilisation. It is an assembly of geometric, linear units put together by a strict plan. Through the image of an artificial garden, it expresses the cool beauty of modern society. The 233 spheres are crystallisations of rational beauty; as if casting a spell on one another, they repeat projection and reflection and so complete themselves.
+  tagline: Engineering precision in an artistic language
+  result_title: Sculpture that carries the company's identity into the building's space
+  result_intro: Installed on the front plaza of the Dongmyeong Engineering headquarters, the precise metal sculpture connects the company's technical identity with the contemporary image of the building. It changes as people walk past and as daylight shifts, and after dark the lighting brings out its form.
+  site_lead: Reading where a corporate headquarters meets the city.
+tagline: 엔지니어링의 정밀함을 예술적 언어로 구현하다
+site_lead: 기업 사옥과 도시환경의 접점을 해석한다.
+site_blocks:
+- title: 입지 및 도시적 맥락
+  label: Urban Context
+  text: 고덕비즈밸리는 업무·지식기반산업 시설이 집적된 비즈니스 권역이다. 사옥 전면의 외부공간은 기업의 이미지가 도시 보행환경과 직접 만나는 영역으로, 외부에서도 인식되는 상징적 조형의 역할이 중요하다.
+  title_en: Urban context
+  text_en: Godeok Biz Valley is a business district of offices and knowledge-based industry. The outdoor space in front of the headquarters is where the company meets the city on foot, so a sculpture that reads from outside matters.
+- title: 기업 정체성
+  label: Corporate Identity
+  text: 종합 엔지니어링 기업의 정밀성, 체계적인 구조, 합리적 설계라는 특성을 작품의 기하학적 질서와 연결해 해석했다. 기업의 전문성을 직접적인 홍보 문구가 아닌 조형 언어로 드러내는 방향이다.
+  title_en: Corporate identity
+  text_en: The precision, systematic structure and rational design of an engineering firm were read through the geometric order of the work. The company's expertise is shown in sculptural language rather than in slogans.
+site_more:
+  title: 건축과 공간의 관계
+  title_en: Architecture and space
+  lead: 건축 입면과 보행공간의 관계를 작품 배치에 반영한다.
+  lead_en: The relation between the facade and the walkway shapes where the work is placed.
+  blocks:
+  - title: 건축적 특성
+    label: Architectural Context
+    text: 유리 커튼월과 석재 기둥의 반복적인 수직 구조가 강조된 건축 입면을 배경으로, 금속 조형의 기하학적 질서와 수평적 확장성이 건축의 스케일과 대비를 이룬다.
+    title_en: Architecture
+    text_en: Against a facade dominated by repeated vertical glass curtain wall and stone columns, the geometric order and horizontal reach of the metal sculpture contrast with the scale of the building.
+  - title: 공간 기능 및 이용자 동선
+    label: Spatial Context
+    text: 작품은 보행로와 차도에 면한 저층부 외부 광장에 위치한다. 약 12m에 걸쳐 펼쳐지는 조형은 보행 방향과 평행하게 이어지며, 다양한 거리와 시점에서 작품을 인식할 수 있는 경관을 형성한다.
+    title_en: Function and circulation
+    text_en: The work stands on the outdoor plaza at the base of the building, facing the walkway and the road. Stretching about 12 m parallel to the direction of walking, it can be read from many distances and viewpoints.
+  images:
+  - image: /img/projects/horizontal-gardens/main.jpg
+    caption: 건축물과 작품, 보행로에서
+    caption_en: Building and work, from the walkway
+direction:
+  label: 아트 디렉팅 및 작가 선정
+  label_en: Art direction and artist
+  lead: Engineering as Art — 기술적 질서와 조형적 아름다움
+  lead_en: 'Engineering as Art: technical order and sculptural beauty'
+  blocks:
+  - title: 기획 방향
+    label: Direction
+    text: 엔지니어링 기업 신사옥의 정체성을 바탕으로, 정교한 설계와 반복·조립의 조형 언어를 건축과 예술의 접점으로 해석한다.
+    title_en: Direction
+    text_en: Building on the identity of an engineering firm's new headquarters, precise design and a sculptural language of repetition and assembly are read as the meeting point of architecture and art.
+  - title: 김병호
+    label: Kim Byoungho
+    text: 김병호는 기하학적 단위의 반복과 조립, 금속 재료의 물성을 통해 현대 물질문명의 질서와 구조를 탐구한다. 이러한 조형적 특성은 기술과 설계를 기반으로 하는 기업 사옥의 성격과 연결된다.
+    title_en: Kim Byoungho
+    text_en: Kim Byoungho explores the order and structure of modern material civilisation through the repetition and assembly of geometric units and the nature of metal. These qualities connect with a headquarters built on technology and design.
+  - title: 233개의 수평정원
+    label: 233 Horizontal Gardens
+    text: 233개의 물방울 형상이 하나의 결정체를 이루는 작품이다. 기하학적 구성과 투영·반사, 건축물 방향으로 상승하는 형태를 통해 정밀함과 비상의 이미지를 전달한다.
+    title_en: 233 Horizontal Gardens
+    text_en: 233 drop forms make up a single crystal. Its geometric composition, its play of transparency and reflection, and its rise towards the building convey precision and take-off.
+tech:
+- 모듈형 조형 구성
+- 금속 표면 마감
+- 석재 기단과의 연계
+- 주야간 조명 연출
+tech_en:
+- Modular composition
+- Metal surface finish
+- Integration with the stone plinth
+- Day and night lighting
+result_title: 기업의 정체성을 건축 공간으로 확장하는 예술적 조형
+result_intro: 동명기술공단 신사옥의 전면 광장에 설치된 작품은 정교한 금속 조형을 통해 기업의 기술적 정체성과 건축의 현대적인 이미지를 연결한다. 보행자의 이동과 자연광의 변화에 따라 서로 다른 시각적 인상을 제공하며, 야간에는 조명을 통해 조형의 입체감이 드러난다.
 ---
 '수평정원'은 잘 가꾸어진 물질문명을 뜻한다. 기하학적이고 직선적인 단위들이 철저한 계획에 따라 구성된 조립체로, 인공적인 정원에 빗대어 현대사회의 냉정한 아름다움을 표현한다. 233개의 공모양은 이성적 아름다움의 결정들이다. 서로에게 마법을 거는 듯 투영과 반사를 되풀이하며 스스로를 완성한다.

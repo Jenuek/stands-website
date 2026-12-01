@@ -204,3 +204,28 @@ company:
     name: STANDS
     ceo: Lee Eojin
     copyright: All images and works on this site are copyright of their artists and STANDS. Unauthorised use is prohibited.
+case_phases:
+  - title: 전략 및 기획
+    title_en: Strategy and planning
+    steps: [사업 조건·대상지 분석, 아트 마스터플랜 수립, 작가 및 작품 큐레이션]
+    steps_en: [Project conditions and site analysis, Art masterplan, Artist and artwork curation]
+    output: 대상지 분석자료, 배치 콘셉트, 작품 제안서
+    output_en: Site analysis, placement concept, artwork proposal
+  - title: 설계 및 심의
+    title_en: Design and review
+    steps: [규모·배치·조망 3D 시뮬레이션, 사업비 및 기술적 타당성 검토, 심의자료 작성 및 행정 대응]
+    steps_en: [3D simulation of scale, placement and views, Budget and technical feasibility, Review documents and permitting]
+    output: 배치도, 투시도, 예산계획서, 심의도서
+    output_en: Site plan, perspectives, budget plan, review documents
+  - title: 제작 및 설치
+    title_en: Fabrication and installation
+    steps: [실시설계·제작 사양 확정, 작품 제작 및 품질 확인, 현장 설치 및 관련 공정 협의]
+    steps_en: [Detailed design and fabrication specifications, Fabrication and quality control, On-site installation and coordination]
+    output: 상세도면, 제작 사양서, 설치계획서
+    output_en: Detailed drawings, fabrication specifications, installation plan
+  - title: 완료 및 유지관리
+    title_en: Completion and maintenance
+    steps: [설치 완료 및 최종 확인, 준공 관련 자료·관리자료 인계, 유지보존 및 사후관리 계획]
+    steps_en: [Completion and final check, Handover of completion and management documents, Conservation and aftercare plan]
+    output: 설치 완료자료, 관리 매뉴얼, 유지보수 계획서
+    output_en: Completion records, care manual, maintenance plan
