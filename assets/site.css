@@ -453,12 +453,49 @@ section{padding-block:clamp(72px,11vw,150px)}
 .dn span{position:absolute;left:10px;top:10px;padding:3px 8px;background:rgba(0,0,0,.62);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
 @media (max-width:560px){.dn{grid-template-columns:1fr}}
 /* conditions -> decisions: one card per link between a site condition and a decision about the work */
+/* case text blocks: one-line lead, then titled paragraphs in two columns; a sub-section inside a section */
+.case-lead{margin:0 0 28px;font-size:clamp(19px,1.7vw,24px);line-height:1.45;font-weight:600;letter-spacing:-.02em;max-width:30em}
+.cblocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,3vw,48px);margin:32px 0 0}
+.locator+.cblocks,.case-lead+.cblocks{margin-top:8px}
+.cblock h3{margin:0 0 10px;padding-top:12px;border-top:2px solid var(--black);font-size:16px;font-weight:700;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.cblock h3 span{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cblock p{margin:0;font-size:15px;line-height:1.75;color:#2E2D33}
+.case-sub{margin-top:clamp(48px,6vw,80px)}
+.case-subh{margin:0 0 14px;font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.02em}
+.case-subh.first{margin-top:0}
+.case-sub .case-figs{margin-top:32px}
+.case-figs>.case-fig:only-child{grid-column:1/-1}
+.case-tagline{margin:18px 0 0;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.02em;max-width:28em}
+@media (max-width:760px){.cblocks{grid-template-columns:1fr}}
+/* selected artworks: single-work spec sheet */
+.spec-one h3{margin:0 0 14px;font-size:20px;font-weight:700}
+.spec-one .cblock{margin-top:28px}
+.tech{margin-top:4px}
+.case-sec .cblock+.case-intro,.spec-one+.cblock{margin-top:28px}
+/* delivery and scope: four phases side by side (2 x 2 on tablets, stacked on phones) */
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--black)}
+.phase{padding:18px 18px 20px 0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.phase+.phase{padding-left:18px}
+.phase:last-child{border-right:0}
+.phase h3{margin:8px 0 14px;font-size:17px;font-weight:700}
+.phase ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5}
+.phase ol li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px}
+.phase .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.phase .out{margin:auto 0 0;padding-top:16px;font-size:13px;line-height:1.55;color:#3A393E}
+.phase .out .meta{display:block;margin-bottom:4px;color:var(--accent)}
+@media (max-width:1100px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.phase:nth-child(2){border-right:0}.phase:nth-child(3){padding-left:0}.phase:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.phases{grid-template-columns:1fr}.phase,.phase+.phase{padding-left:0;border-right:0}.phase+.phase{border-top:1px solid var(--line)}}
+/* project data: building and artwork groups */
+.facts-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.facts-h{margin:0 0 10px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.facts-groups .case-facts{grid-template-columns:110px minmax(0,1fr)}
+@media (max-width:900px){.facts-groups{grid-template-columns:1fr}}
 .decisions{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
 .dcard{display:grid;grid-template-columns:110px minmax(0,1fr) 32px minmax(0,1.15fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
 .dhead{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .dcols{padding:12px 0 10px;border-bottom:1px solid var(--black)}
 .dcols .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.dkind{border:1px solid var(--black);border-radius:999px;padding:3px 11px;font-size:12px}
+.dkind{font-size:14px;font-weight:700;line-height:1.4}
 .dcard .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dcond p,.ddec p{margin:0;font-size:15px;line-height:1.6}
 .dcond .dread{color:var(--muted);font-size:14px;margin-top:8px}
