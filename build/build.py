@@ -5,6 +5,8 @@ Reads the editable content in /content (managed with Pages CMS) and writes the s
 GitHub Actions runs this on every push to main and deploys _site to GitHub Pages.
 Design lives here and in /assets; words and pictures live in /content.
 """
+import json
+import math
 import os, re, html, shutil, hashlib, sys
 import yaml, markdown
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -230,6 +232,9 @@ SITE = yaml.safe_load(open(os.path.join(CONTENT, 'site.yml'), encoding='utf-8'))
 H, AB, PG, CT, CO = (SITE.get(k, {}) or {} for k in ('home', 'about', 'pages', 'contact', 'company'))
 
 PROJECTS = collection('projects', 'project', lambda d: (num(d.get('order')), d.get('title', '')))
+for _p in PROJECTS:  # map-only entries get no page of their own; their links open the map
+    if _p.get('map_only'):
+        _p['_url'] = 'projects.html#map'
 ARTISTS = collection('artists', 'artist', lambda d: (num(d.get('order')), d.get('name', '')))
 ARTICLES = collection('editorial', 'article', lambda d: str(d.get('date', '')), )
 ARTICLES.reverse()  # newest first
@@ -309,7 +314,7 @@ def footer():
       <div><h4>Follow</h4><ul><li>Instagram {E(CT.get('instagram', ''))}</li><li><a href="editorial.html">Editorial</a></li></ul></div>
     </div>
     <div class="legal">
-      <div>{legal}</div>
+      <div>{legal}{f'<br>{E(L(CO, "copyright"))}' if L(CO, 'copyright') else ''}</div>
       <div><a href="privacy.html">{U('개인정보처리방침', 'Privacy Policy')}</a> · © 2026 STANDS</div>
     </div>
   </div>
@@ -335,13 +340,425 @@ def project_card(p):
     return (f'<a class="card" href="{p["_url"]}" data-type="{E(typ)}"><div class="ph">{ph}</div>'
             f'<span class="meta">{E(meta)}</span><h3>{E(L(p, "title"))}{sample(p)}</h3></a>')
 
+def p_artists(p):
+    """A project names one artist (`artist`) or several (`artists`, case studies)."""
+    refs = list(p.get('artists') or []) or ([p.get('artist')] if p.get('artist') else [])
+    return [ref(r) for r in refs if ref(r)]
+
+# case study facts table: fixed keys and order, shared with the planned art map
+FACTS = [('building', '건축물', 'Building'), ('location', '위치', 'Location'), ('context', '입지', 'Setting'),
+         ('station', '가까운 역', 'Nearest station'), ('owner', '건축주', 'Client'),
+         ('use', '용도', 'Use'), ('scale', '규모', 'Scale'), ('area', '면적', 'Area'), ('completed', '준공', 'Completed'), ('year', '연도', 'Year'),
+         ('works', '미술작품', 'Artworks'), ('size', '규격', 'Dimensions'), ('material', '재료', 'Materials'),
+         ('scope', '수행 범위', 'Scope'), ('budget', '총 예산', 'Total budget')]
+
+def fact(p, k):
+    ko = p.get('facts') or {}
+    en = (p.get('en') or {}).get('facts') or {}
+    v = en.get(k) if EN() and _filled(en.get(k)) else ko.get(k)
+    return str(v).strip() if _filled(v) else ''
+
+def map_group(p):
+    """Filter group for the map, from the place type."""
+    t = str(p.get('place_type') or '')
+    if '업무' in t:
+        return 'office', U('업무시설', 'Office')
+    if '공동주택' in t or '주거' in t or '오피스텔' in t:
+        return 'residential', U('주거', 'Residential')
+    return 'mixed', U('복합 · 상업', 'Mixed-use')
+
+def map_section():
+    """Projects map (MapLibre): a list beside the map, pins, clusters and a summary card per pin."""
+    pts = []
+    for p in PROJECTS:
+        if p.get('lat') in (None, '') or p.get('lng') in (None, ''):
+            continue
+        arts = p_artists(p)
+        names = [L(a, 'name') for a in arts] + [str(n) for n in (L(p, 'artist_names') or []) if n]
+        if not names and p.get('artist') and not ref(p.get('artist')):
+            names = [L(p, 'artist')]
+        g, gl = map_group(p)
+        pts.append({'id': os.path.splitext(p['_path'].split('/')[-1])[0], 'lat': float(p['lat']), 'lng': float(p['lng']),
+                    'title': L(p, 'title'), 'work': L(p, 'work'), 'artist': ', '.join(names), 'location': L(p, 'location'),
+                    'year': str(p.get('year') or ''), 'type': L(p, 'place_type'), 'scope': L(p, 'scope'),
+                    'group': g, 'groupLabel': gl, 'img': img(p.get('cover')), 'case': bool(p.get('case_study')),
+                    'building': fact(p, 'building'), 'use': fact(p, 'use'), 'scale': fact(p, 'scale') or fact(p, 'area'),
+                    'context': fact(p, 'context'), 'station': fact(p, 'station'), 'completed': fact(p, 'completed'),
+                    'tags': [str(x) for x in (p.get('site_tags_en') if EN() else p.get('site_tags')) or (p.get('site_tags') or [])],
+                    'source': L(p, 'facts_source'),
+                    'url': '' if p.get('map_only') else p['_url']})
+    if not pts:
+        return ''
+    groups = []
+    for x in pts:
+        if (x['group'], x['groupLabel']) not in groups:
+            groups.append((x['group'], x['groupLabel']))
+    chips = f'<button class="chip" type="button" data-mfilter="all" aria-pressed="true">{U("전체", "All")}</button>' + ''.join(
+        f'<button class="chip" type="button" data-mfilter="{g}" aria-pressed="false">{E(l)}</button>' for g, l in groups)
+    # location tags, in order of first appearance; a second row of chips that combines with the place type
+    tags = []
+    for x in pts:
+        for tg in x['tags']:
+            if tg not in tags:
+                tags.append(tg)
+    tag_html = (f'<div class="filters pmap-tags-f" role="group" aria-label="{U("입지", "Setting")}"><span class="k">{U("입지", "Setting")}</span>'
+                + ''.join(f'<button class="chip sm" type="button" data-mtag="{E(tg)}" aria-pressed="false">{E(tg)}</button>' for tg in tags)
+                + '</div>') if tags else ''
+    data = json.dumps(pts, ensure_ascii=False).replace('</', '<\\/')
+    i18n = json.dumps({'view': U('사례 보기', 'View case'), 'work': U('작품', 'Work'), 'use': U('용도', 'Use'),
+                       'scale': U('규모', 'Scale'), 'context': U('입지', 'Setting'), 'station': U('교통', 'Transit'),
+                       'completed': U('준공', 'Completed'), 'source': U('출처', 'Source'), 'count': U('{n}건', '{n} projects'), 'case': U('심층 사례', 'Case study'),
+                       'artist': U('작가', 'Artist'), 'year': U('연도', 'Year'), 'type': U('용도', 'Use'), 'scope': U('수행 범위', 'Scope'),
+                       'lang': LANG}, ensure_ascii=False)
+    return (f'<section class="pmap-sec" id="map"><div class="wrap"><div class="sec-head"><h2>Project Map</h2>'
+            f'<span class="meta pmap-total">{U("STANDS 프로젝트 위치", "STANDS project sites")} · <b>{len(pts)}</b>{U("건", "")}</span></div>'
+            f'<div class="pmap"><aside class="pmap-side"><div class="filters pmap-filters" role="group" aria-label="{U("공간 유형", "Place type")}">{chips}</div>'
+            f'{tag_html}'
+            f'<p class="meta pmap-visible" aria-live="polite"></p><ol class="pmap-list"></ol></aside>'
+            f'<div class="pmap-canvas" id="pmap" role="region" aria-label="{U("프로젝트 지도", "Project map")}"></div></div></div>'
+            f'<script type="application/json" id="pmap-data">{data}</script><script type="application/json" id="pmap-i18n">{i18n}</script></section>')
+
+def case_feature(p, n, total):
+    """Case study on the Projects page: one full-bleed photo per case, title laid over the bottom."""
+    cover = img(p.get('cover'))
+    tall = img(p.get('cover_tall'))  # optional portrait crop for phones
+    cf = str(p.get('cover_focus') or '').strip()
+    focus = f' style="object-position:{E(cf)}"' if re.fullmatch(r'\d{1,3}% \d{1,3}%', cf) else ''
+    meta = ' · '.join(x for x in (L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')) if x)
+    # cases sit side by side in tall frames, so the portrait photo (when there is one) is used everywhere
+    pic = f'<picture><img src="{E(tall or cover)}" alt="{E(L(p, "title"))}"{"" if tall else focus} loading="lazy"></picture>' if cover else ''
+    return (f'<a class="case-hero{" on" if n == 1 else ""}" href="{p["_url"]}"><div class="ph">{pic}</div>'
+            f'<span class="case-hero-spine" aria-hidden="true"><b>{n:02d}</b>{E(L(p, "title"))}</span>'
+            f'<div class="case-hero-txt"><div class="wrap">'
+            f'<span class="case-hero-no">{n:02d} / {total:02d}</span>'
+            f'<span class="case-label">{U("STANDS 프로젝트", "STANDS Project")} · Case Study</span>'
+            f'<h3{" class=" + chr(34) + "long" + chr(34) if len(L(p, "title")) > 10 else ""}>{E(L(p, "title"))}</h3>'
+            f'<div class="case-hero-foot"><span class="meta">{E(meta)}</span><span class="more">{U("사례 보기", "View case")}</span></div>'
+            f'</div></div></a>')
+
+def case_stats(p):
+    """Overview: the key figures as large numbers (from `stats[]`, up to 4)."""
+    items = [x for x in (p.get('stats') or []) if x.get('value')][:4]
+    if not items:
+        return ''
+    return '<ul class="case-stats">' + ''.join(
+        f'<li><b>{E(str(x.get("value")))}<small>{E(str(LI(x, "unit") or ""))}</small></b><span>{E(LI(x, "label"))}</span></li>' for x in items) + '</ul>'
+
+def case_locator(p):
+    """Site analysis: a map with the site, the nearest station(s) and switchable analysis layers (green and water,
+    road hierarchy, transit, buildings), with the site facts in a card laid over it. Drawn by assets/locator.js."""
+    if p.get('lat') in (None, '') or p.get('lng') in (None, ''):
+        return ''
+    st = [{'name': LI(x, 'name'), 'lat': float(x['lat']), 'lng': float(x['lng'])} for x in (p.get('stations') or []) if x.get('lat') and x.get('lng')]
+    d = json.dumps({'lat': float(p['lat']), 'lng': float(p['lng']), 'label': fact(p, 'building') or L(p, 'title'), 'stations': st,
+                    'lang': LANG, 'km': U('직선 {d}km', '{d} km')}, ensure_ascii=False).replace('</', '<\\/')
+    rows = [(U('용도', 'Use'), fact(p, 'use')), (U('규모', 'Scale'), fact(p, 'scale')), (U('입지', 'Setting'), fact(p, 'context')),
+            (U('교통', 'Transit'), fact(p, 'station'))]
+    tags = (p.get('site_tags_en') if EN() else p.get('site_tags')) or p.get('site_tags') or []
+    card = (f'<div class="loc-card"><span class="meta">{U("대상지", "Site")}</span><h3>{E(fact(p, "building") or L(p, "title"))}</h3>'
+            f'<p class="addr">{E(fact(p, "location"))}</p>'
+            + (f'<ul class="loc-tags">{"".join(f"<li>{E(str(t))}</li>" for t in tags)}</ul>' if tags else '')
+            + '<dl>' + ''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k, v in rows if v) + '</dl></div>')
+    layers = [('green', U('녹지 · 수변', 'Green · water'), True), ('roads', U('도로 위계', 'Road hierarchy'), False),
+              ('transit', U('대중교통', 'Transit'), True), ('buildings', U('건물', 'Buildings'), False)]
+    chips = ''.join(f'<button type="button" class="chip sm" data-layer="{k}" aria-pressed="{"true" if on else "false"}">{E(n)}</button>' for k, n, on in layers)
+    return (f'<figure class="case-fig locator"><div class="loc-wrap"><div class="locator-map" role="region" aria-label="{U("입지 분석 지도", "Site analysis map")}"></div>'
+            f'<div class="loc-layers" role="group" aria-label="{U("분석 레이어", "Analysis layers")}">{chips}</div>{card}</div>'
+            f'<script type="application/json" class="locator-data">{d}</script>'
+            f'<figcaption>{U("입지 분석 지도 · 레이어를 켜고 끌 수 있습니다 · 지도 데이터 OpenStreetMap", "Site analysis map · switch the layers on and off · map data OpenStreetMap")}</figcaption></figure>')
+
+def _dims(size):
+    """'12,000 × 2,200 × 4,000(H)' -> (W, H) in mm, or None."""
+    nums = [float(n.replace(',', '')) for n in re.findall(r'\d[\d,]*(?:\.\d+)?', str(size or ''))]
+    return (nums[0], nums[2]) if len(nums) >= 3 else None
+
+def case_scale(p):
+    """Specifications: the works' outer envelopes (W × H) drawn to one scale as architectural elevations:
+    hatched ground, a 1.7 m figure, dimension lines with extension lines and slash ticks, a metric scale bar."""
+    works = [(LI(x, 'work'), _dims(LI(x, 'size') or x.get('size'))) for x in (p.get('specs') or []) if not x.get('size_pending')]
+    works = [(n, d) for n, d in works if d]
+    if not works:
+        return ''
+    gap, person = 3000, 1700
+    row_max = max(44000, max(W for _, (W, _) in works) + person + 2 * gap + 6000)
+    u = max(sum(W for _, (W, _) in works), 14000) / 640
+    for _ in range(2):  # pack into rows, then fix one screen pixel (u) so text and lines read the same in every case
+        fs = 12.5 * u
+        slot = lambda n, W: max(W + 5.5 * fs, len(str(n)) * fs * 0.62 + 3 * fs)
+        rows, cur, w = [], [], person + gap
+        for n, (W, H) in works:
+            if cur and w + slot(n, W) > row_max:
+                rows.append(cur); cur, w = [], 0
+            cur.append((n, W, H)); w += slot(n, W) + gap
+        rows.append(cur)
+        width = max(14000, max(sum(slot(n, W) + gap for n, W, _ in r) + (person + gap if k == 0 else 0) for k, r in enumerate(rows)) - gap)
+        u = width / 640
+    fs, fd, sw = 12.5 * u, 10.5 * u, 1.1 * u
+    mm = lambda v: f'{v:,.0f}'
+    tallest = max([H for r in rows for _, _, H in r] + [person])
+    top = 3.2 * fs                       # room for the width dimension above the tallest work
+    row_h = top + tallest + 6.2 * fs     # ground, hatch, labels
+    out, num = [], 0
+    tick = lambda x, y: f'<line x1="{x - 0.45 * fs:.0f}" y1="{y + 0.45 * fs:.0f}" x2="{x + 0.45 * fs:.0f}" y2="{y - 0.45 * fs:.0f}" class="k" stroke-width="{1.6 * sw:.0f}"/>'
+    for k, r in enumerate(rows):
+        base = k * row_h + top + tallest
+        # ground line and hatch
+        out.append(f'<line x1="0" y1="{base:.0f}" x2="{width:.0f}" y2="{base:.0f}" class="g" stroke-width="{2.2 * sw:.0f}"/>')
+        hs = 0.9 * fs
+        out.append('<path class="h" stroke-width="{:.0f}" d="{}"/>'.format(sw, ' '.join(
+            f'M{x:.0f} {base + hs:.0f} L{x + hs:.0f} {base:.0f}' for x in [i * hs for i in range(int(width / hs))])))
+        x = 0
+        if k == 0:  # a standing figure, 1.7 m, plus its height dimension
+            c = 520
+            out.append(f'<g class="p" transform="translate({c:.0f} {base:.0f})">'
+                       f'<circle cx="0" cy="-1580" r="120"/>'
+                       f'<path d="M-150 -1430 Q0 -1470 150 -1430 L205 -900 L150 -890 L120 -1250 L95 -880 L130 0 L35 0 L0 -820 L-35 0 L-130 0 L-95 -880 L-120 -1250 L-150 -890 L-205 -900 Z"/></g>'
+                       f'<text x="{c:.0f}" y="{base + 2.0 * fs:.0f}" font-size="{fd:.0f}" text-anchor="middle" class="d">1,700</text>')
+            x = person + gap
+        for n, W, H in r:
+            num += 1
+            y0 = base - H
+            out.append(f'<rect x="{x:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" class="w" stroke-width="{1.3 * sw:.0f}"/>')
+            # width dimension (above)
+            yd = y0 - 1.5 * fs
+            out.append(f'<g class="dim" stroke-width="{sw:.0f}"><line x1="{x:.0f}" y1="{y0 - 0.3 * fs:.0f}" x2="{x:.0f}" y2="{yd - 0.6 * fs:.0f}"/>'
+                       f'<line x1="{x + W:.0f}" y1="{y0 - 0.3 * fs:.0f}" x2="{x + W:.0f}" y2="{yd - 0.6 * fs:.0f}"/>'
+                       f'<line x1="{x - 0.5 * fs:.0f}" y1="{yd:.0f}" x2="{x + W + 0.5 * fs:.0f}" y2="{yd:.0f}"/></g>'
+                       + tick(x, yd) + tick(x + W, yd) +
+                       f'<text x="{x + W / 2:.0f}" y="{yd - 0.45 * fs:.0f}" font-size="{fd:.0f}" text-anchor="middle" class="d">{mm(W)}</text>')
+            # height dimension (right)
+            xd = x + W + 1.5 * fs
+            out.append(f'<g class="dim" stroke-width="{sw:.0f}"><line x1="{x + W + 0.3 * fs:.0f}" y1="{y0:.0f}" x2="{xd + 0.6 * fs:.0f}" y2="{y0:.0f}"/>'
+                       f'<line x1="{xd:.0f}" y1="{y0 - 0.5 * fs:.0f}" x2="{xd:.0f}" y2="{base + 0.5 * fs:.0f}"/></g>'
+                       + tick(xd, y0) + tick(xd, base) +
+                       f'<text x="{xd + 0.55 * fs:.0f}" y="{y0 + H / 2:.0f}" font-size="{fd:.0f}" class="d" dominant-baseline="middle"'
+                       f' transform="rotate(-90 {xd + 0.55 * fs:.0f} {y0 + H / 2:.0f})" text-anchor="middle" dy="{0.9 * fs:.0f}">{mm(H)}</text>')
+            # label under the ground
+            out.append(f'<text x="{x:.0f}" y="{base + 2.6 * fs:.0f}" font-size="{fd:.0f}" class="n">{num:02d}</text>'
+                       f'<text x="{x + 2.0 * fs:.0f}" y="{base + 2.6 * fs:.0f}" font-size="{fs:.0f}" class="t">{E(n)}</text>')
+            x += slot(n, W) + gap
+    h = len(rows) * row_h
+    # scale bar: 0 1 2 5 m
+    sb_y, seg = h + 1.4 * fs, [0, 1000, 2000, 5000]
+    bar = ''.join(f'<rect x="{a:.0f}" y="{sb_y:.0f}" width="{b - a:.0f}" height="{0.5 * fs:.0f}" class="{"sbk" if i % 2 == 0 else "sbw"}" stroke-width="{sw:.0f}"/>'
+                  for i, (a, b) in enumerate(zip(seg, seg[1:])))
+    bar += ''.join(f'<text x="{v:.0f}" y="{sb_y + 1.7 * fs:.0f}" font-size="{fd:.0f}" text-anchor="middle" class="d">{v // 1000}</text>' for v in seg)
+    bar += f'<text x="{seg[-1] + 0.8 * fs:.0f}" y="{sb_y + 1.7 * fs:.0f}" font-size="{fd:.0f}" class="d">m</text>'
+    hh = sb_y + 2.4 * fs
+    return (f'<figure class="case-fig scale"><svg viewBox="{-u * 6:.0f} {-u * 6:.0f} {width + u * 40:.0f} {hh + u * 8:.0f}" role="img" aria-label="{U("작품 크기 비교 도식", "Scale diagram of the works")}">'
+            f'<defs><pattern id="sh" width="{0.55 * fs:.0f}" height="{0.55 * fs:.0f}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<line x1="0" y1="0" x2="0" y2="{0.55 * fs:.0f}" stroke="#7D7889" stroke-width="{0.8 * sw:.0f}" opacity=".55"/></pattern></defs>'
+            f'{"".join(out)}{bar}</svg>'
+            f'<figcaption>{U("정면 기준 작품 외곽 치수 (가로 × 높이, mm), 같은 축척 · 사람 1.7m", "Outer envelope of each work in elevation (width × height, mm), one scale · figure 1.7 m")}</figcaption></figure>')
+
+def case_daynight(p):
+    dn = p.get('day_night') or {}
+    if not (dn.get('day') and dn.get('night')):
+        return ''
+    cap = LI(dn, 'caption')
+    return (f'<figure class="case-fig daynight"><div class="dn"><div><img src="{E(img(dn["day"]))}" alt="" loading="lazy"><span>{U("주간", "Day")}</span></div>'
+            f'<div><img src="{E(img(dn["night"]))}" alt="" loading="lazy"><span>{U("야간", "Night")}</span></div></div>'
+            f'{f"<figcaption>{E(cap)}</figcaption>" if cap else ""}</figure>')
+
+def case_decisions(p):
+    """Conditions -> decisions: each card links one site condition (and how STANDS read it) to one decision about the work.
+    `draft: true` cards are kept out of the site until confirmed."""
+    items = [x for x in (p.get('decisions') or []) if not x.get('draft') and x.get('condition') and x.get('decision')]
+    if not items:
+        return ''
+    cards = ''.join(
+        f'<li class="dcard"><div class="dhead"><span class="meta">{k:02d}</span><span class="dkind">{E(LI(x, "kind"))}</span></div>'
+        f'<div class="dcond"><p>{E(LI(x, "condition"))}</p>'
+        f'{f"<p class={chr(34)}dread{chr(34)}>{E(LI(x, chr(114)+chr(101)+chr(97)+chr(100)+chr(105)+chr(110)+chr(103)))}</p>" if x.get("reading") else ""}</div>'
+        f'<div class="darrow" aria-hidden="true">→</div>'
+        f'<div class="ddec"><p>{E(LI(x, "decision"))}</p>'
+        f'{f"<span class={chr(34)}dsrc{chr(34)}>{U(chr(44540)+chr(44144), chr(83)+chr(111)+chr(117)+chr(114)+chr(99)+chr(101))} · {E(LI(x, chr(101)+chr(118)+chr(105)+chr(100)+chr(101)+chr(110)+chr(99)+chr(101)))}</span>" if x.get("evidence") else ""}</div></li>'
+        for k, x in enumerate(items, 1))
+    # column labels once, above the cards
+    headrow = (f'<li class="dcard dcols" aria-hidden="true"><span class="meta">{U("구분", "Aspect")}</span><span class="meta">{U("계획 조건", "Condition")}</span>'
+               f'<span></span><span class="meta">{U("기획 전략", "Strategy")}</span></li>')
+    cards = headrow + cards
+    return f'<ol class="decisions">{cards}</ol>'
+
+def case_page(i, p):
+    """Case study: fixed sections in a fixed order, each hidden when empty."""
+    title = L(p, 'title')
+    cover = img(p.get('cover'))
+    arts = p_artists(p)
+    # linked artists first, then artists without a page (`artist_names`)
+    names = [f'<a href="{a["_url"]}">{E(L(a, "name"))}</a>' for a in arts] + [E(str(n)) for n in (L(p, 'artist_names') or []) if n]
+    if p.get('artists_more'):  # "권치규, 이성옥 외 9인": linked artists, then a count instead of every name
+        names = [f'<a href="{a["_url"]}">{E(L(a, "name"))}</a>' for a in arts]
+        arts_html = ', '.join(names) + U(f' 외 {int(p["artists_more"])}인', f' and {int(p["artists_more"])} others')
+    else:
+        arts_html = ', '.join(names) or E(str(p.get('artist') or ''))
+    head_meta = ' · '.join(x for x in (L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')) if x)
+
+    def sec(n, label_ko, label_en, inner):
+        return (f'<section class="case-sec"><div class="wrap two-col"><span class="eyebrow">{n:02d} · {U(label_ko, label_en)}</span>'
+                f'<div>{inner}</div></div></section>') if inner else ''
+
+    # project data: building facts and artwork / scope facts as two groups
+    BUILDING_KEYS = ('building', 'location', 'context', 'station', 'owner', 'use', 'scale', 'area', 'completed')
+    def dl(keys):
+        rows = ''.join(f'<dt>{U(ko, en)}</dt><dd>{E(fact(p, k))}</dd>' for k, ko, en in FACTS if k in keys and fact(p, k))
+        return f'<dl class="kv case-facts">{rows}</dl>' if rows else ''
+    g1, g2 = dl(BUILDING_KEYS), dl([k for k, _, _ in FACTS if k not in BUILDING_KEYS])
+    src = L(p, 'facts_source')
+    facts_html = ((f'<div class="facts-groups">'
+                   + (f'<div><h3 class="facts-h">{U("건축 정보", "Building")}</h3>{g1}</div>' if g1 else '')
+                   + (f'<div><h3 class="facts-h">{U("작품 및 수행 범위", "Artwork and scope")}</h3>{g2}</div>' if g2 else '') + '</div>'
+                   + (f'<p class="facts-src">{U("출처", "Source")} · {E(src)}</p>' if src else '')) if (g1 or g2) else '')
+
+    site_imgs = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
+                        for x in (p.get('site_images') or []) if x.get('image'))
+    def blocks_html(items):
+        return ''.join(f'<div class="cblock"><h3>{E(LI(x, "title"))}{f"<span>{E(x.get(chr(108)+chr(97)+chr(98)+chr(101)+chr(108)))}</span>" if x.get("label") and not EN() else ""}</h3>'
+                       f'<p>{E(LI(x, "text"))}</p></div>' for x in (items or []) if x.get('text'))
+    def lead(t):
+        return f'<p class="case-lead">{E(t)}</p>' if t else ''
+    more = p.get('site_more') or {}
+    more_imgs = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
+                        for x in (more.get('images') or []) if x.get('image'))
+    more_html = ((f'<div class="case-sub"><h3 class="case-subh">{E(LI(more, "title"))}</h3>{lead(LI(more, "lead"))}'
+                  f'<div class="cblocks">{blocks_html(more.get("blocks"))}</div>'
+                  + (f'<div class="case-figs">{more_imgs}</div>' if more_imgs else '') + '</div>') if more else '')
+    site_html = (lead(L(p, 'site_lead')) + case_locator(p) + (f'<div class="cblocks">{blocks_html(p.get("site_blocks"))}</div>' if p.get('site_blocks') else '')
+                 + (f'<div class="case-figs">{site_imgs}</div>' if site_imgs else '')
+                 + (f'<div class="prose site-text">{rich(L(p, "site"))}</div>' if L(p, 'site') else '') + more_html)
+    dr = p.get('direction') or {}
+    dir_html = (lead(LI(dr, 'lead')) + f'<div class="cblocks">{blocks_html(dr.get("blocks"))}</div>') if dr.get('blocks') else ''
+
+    rows = ''.join(f'<div class="case-row"><span class="meta">{E(LI(c, "condition"))}</span><h3>{E(LI(c, "work"))}</h3><p>{E(LI(c, "response"))}</p></div>'
+                   for c in (p.get('curation') or []))
+    intro = L(p, 'curation_intro')
+    body = BODY(p)
+    cur_html = ((f'<p class="case-intro">{T(intro)}</p>' if intro else '') + (f'<div class="case-rows">{rows}</div>' if rows else '')
+                + (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
+
+    specs = p.get('specs') or []
+    def size_of(x):
+        return U('최종 규격 확인 중', 'To be confirmed') if x.get('size_pending') else LI(x, 'size')
+    has_role = any(x.get('role') for x in specs)
+    if len(specs) == 1 and (specs[0].get('install') or specs[0].get('lighting')):
+        x = specs[0]  # a single work: a spec sheet instead of a table
+        rows = [(U('규격', 'Dimensions'), size_of(x) + ('' if x.get('size_pending') else ' mm')), (U('재료', 'Materials'), LI(x, 'material')),
+                (U('설치', 'Setting'), LI(x, 'install')), (U('조명', 'Lighting'), LI(x, 'lighting'))]
+        spec_main = (f'<div class="spec-one"><h3>{E(LI(x, "work"))}</h3><dl class="kv case-facts">'
+                     + ''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k, v in rows if v and v.strip() != 'mm') + '</dl>'
+                     + (f'<div class="cblock"><h3>{U("공간적 역할", "Spatial role")}</h3><p>{E(LI(x, "role"))}</p></div>' if x.get('role') else '') + '</div>')
+    else:
+        spec_rows = ''.join(f'<tr><th scope="row">{E(LI(x, "work"))}</th><td>{E(size_of(x))}</td><td>{E(LI(x, "material"))}</td>'
+                            + (f'<td>{E(LI(x, "role"))}</td>' if has_role else '') + '</tr>' for x in specs)
+        spec_main = (f'<div class="case-table"><table><thead><tr><th scope="col">{U("작품", "Work")}</th><th scope="col">{U("규격 (mm)", "Dimensions (mm)")}</th>'
+                     f'<th scope="col">{U("재료", "Materials")}</th>' + (f'<th scope="col">{U("공간적 역할", "Spatial role")}</th>' if has_role else '')
+                     + f'</tr></thead><tbody>{spec_rows}</tbody></table></div>') if spec_rows else ''
+    tech = (p.get('tech_en') if EN() else p.get('tech')) or p.get('tech') or []
+    tech_html = (f'<div class="cblock"><h3>{U("핵심 기술 요소", "Key technical elements")}</h3><ul class="loc-tags tech">'
+                 + ''.join(f'<li>{E(str(t))}</li>' for t in tech) + '</ul></div>') if tech else ''
+    spec_html = spec_main + tech_html + (f'<p class="case-intro">{T(L(p, "specs_note"))}</p>' if L(p, 'specs_note') else '') + case_scale(p)
+
+    res = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
+                  for x in (p.get('results') or []) if x.get('image'))
+    rt, ri = L(p, 'result_title'), L(p, 'result_intro')
+    res_html = ((f'<h3 class="case-subh first">{E(rt)}</h3>' if rt else '') + (f'<p class="case-intro">{E(ri)}</p>' if ri else '')
+                + case_daynight(p) + (f'<div class="case-figs results">{res}</div>' if res else ''))
+
+    phases = p.get('phases') or SITE.get('case_phases') or []
+    if phases:
+        n_step, cols = 0, ''
+        for k, ph in enumerate(phases, 1):
+            items = ''
+            for st in (LI(ph, 'steps') or []):
+                n_step += 1
+                items += f'<li><span class="meta">{n_step:02d}</span>{E(str(st))}</li>'
+            cols += (f'<li class="phase"><span class="meta">Phase {k:02d}</span><h3>{E(LI(ph, "title"))}</h3><ol>{items}</ol>'
+                     f'<p class="out"><span class="meta">{U("산출물", "Deliverables")}</span>{E(LI(ph, "output"))}</p></li>')
+        proc_html = f'<ol class="phases">{cols}</ol>'
+    else:
+        steps = ''.join(f'<li><span class="meta">{k:02d}</span><span>{E(LI(x, "title"))}</span></li>' for k, x in enumerate(p.get('process') or [], 1))
+        proc_html = f'<ol class="case-steps">{steps}</ol>' if steps else ''
+
+    dec = case_decisions(p)
+    if dec:  # strategy rows replace the older condition / work / response rows; the body text moves out when a direction section exists
+        cur_html = dec + ('' if dr.get('blocks') else (f'<div class="prose case-note">{rich(body)}</div>' if body and str(body).strip() else ''))
+    blocks = [('대상지 분석', 'Site analysis', site_html), (LI(dr, 'label') or '기획 방향', LI(dr, 'label') or 'Direction', dir_html),
+              ('큐레이션 전략', 'Curatorial strategy', cur_html), ('주요 작품 및 사양', 'Selected artworks', spec_html),
+              ('프로젝트 결과', 'Outcomes', res_html), ('프로젝트 수행 범위', 'Delivery and scope', proc_html),
+              ('프로젝트 정보', 'Project data', facts_html)]
+    secs, n = '', 0
+    for ko, en, inner in blocks:
+        if inner:
+            n += 1
+            secs += sec(n, ko, en, inner)
+    cap = L(p, 'cover_caption')
+    credit = L(p, 'credit')
+    others = [q for q in PROJECTS if q is not p and not q.get('map_only')]
+    nxt = [others[(i + k) % len(others)] for k in range(min(3, len(others)))] if others else []
+    body_html = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">{U("STANDS 프로젝트", "STANDS Project")} · Case Study</span><h1 class="long">{E(title)}</h1>
+{f'<p class="case-tagline">{E(L(p, "tagline"))}</p>' if L(p, 'tagline') else ''}
+<p class="case-head-meta"><span>{arts_html}</span><span class="meta">{E(head_meta)}</span></p>
+<p class="lead">{T(L(p, 'summary'))}</p></div></div>
+{f'<figure class="full-ph case-cover"><img src="{E(cover)}" alt="{E(title)}">{f"<figcaption>{E(cap)}</figcaption>" if cap else ""}</figure>' if cover else ''}
+{f'<div class="wrap case-stats-wrap">{case_stats(p)}</div>' if case_stats(p) else ''}
+{secs}
+{f'<div class="wrap case-credit">{E(credit)}</div>' if credit else ''}
+{f'<section><div class="wrap"><div class="sec-head"><h2>Next</h2></div><div class="cards">{"".join(project_card(q) for q in nxt)}</div></div></section>' if nxt else ''}'''
+    loc_js = (f'<link rel="stylesheet" href="{P}assets/vendor/maplibre-gl.css?v={VER}">'
+              f'<script src="{P}assets/vendor/maplibre-gl.js?v={VER}"></script><script src="{P}assets/locator.js?v={VER}"></script>') if 'locator-map' in body_html else ''
+    page(p['_url'], title or 'Project', L(p, 'summary') or U('STANDS 프로젝트.', 'Project by STANDS.'), 'projects.html', body_html, extra_js=loc_js, og=cover or None)
+
+def home_case(p, n):
+    """Home: one selected project as two grid cells, matching the 4-column Artists grid: a tall photo (3:5, like the artist cards)
+    and a text column beside it (number, title, a thick rule, place · year · use, setting; the key figure at the foot)."""
+    cover = img(p.get('cover_tall')) or img(p.get('cover'))
+    cf = str(p.get('home_focus') or ('' if p.get('cover_tall') else p.get('cover_focus')) or '').strip()
+    focus = f' style="object-position:{E(cf)}"' if re.fullmatch(r'\d{1,3}% \d{1,3}%', cf) else ''
+    meta = ' · '.join(x for x in (L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')) if x)
+    fig = L(p, 'key_figure')
+    ctx = fact(p, 'context')
+    ph = f'<img src="{E(cover)}" alt="{E(L(p, "title"))}" loading="lazy"{focus}>' if cover else ''
+    return (f'<a class="hcase" href="{p["_url"]}"><div class="ph">{ph}</div>'
+            f'<div class="txt"><span class="meta">{n:02d} · {U("STANDS 프로젝트", "STANDS Project")}</span><h3>{E(L(p, "title"))}</h3>'
+            f'<span class="meta sub">{E(meta)}</span>{f"<p class={chr(34)}ctx{chr(34)}>{E(ctx)}</p>" if ctx else ""}'
+            f'<div class="foot">{f"<b class={chr(34)}fig{chr(34)}>{E(fig)}</b>" if fig else ""}<span class="more">{U("사례 보기", "View case")}</span></div></div></a>')
+
+# reference places for the home map teaser (lon, lat, KO, EN)
+def map_teaser():
+    """Home: one quiet line under the selected projects that leads to the Projects map."""
+    if not any(p.get('lat') not in (None, '') for p in PROJECTS):
+        return ''
+    return (f'<p class="map-line"><a href="projects.html#map"><span class="meta">Project Map</span>'
+            f'<span>{U("프로젝트 위치 전체 보기", "See all project sites")}</span><span aria-hidden="true">→</span></a></p>')
+
 def artist_card(a):
     i = ARTISTS.index(a)
     photo = img(a.get('photo'))
     plate = (f'<img src="{E(photo)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if photo
              else f'<svg viewBox="0 0 100 100" aria-hidden="true">{SHAPES[i % 8]}</svg>')
+    q = real_quote(a)
+    plate += f'<span class="plate-q">{E(q)}</span>' if q and photo else ''
     return (f'<a class="artist" href="{a["_url"]}"><div class="plate">{plate}</div>'
             f'<span class="meta">{E(L(a, "medium"))}</span><h3>{E(L(a, "name"))}{sample(a)}</h3></a>')
+
+def real_quote(a):
+    """The artist's own sentence, unless it is still the placeholder text."""
+    q = L(a, 'quote')
+    return '' if not q or '자리입니다' in str(a.get('quote') or '') else q
+
+def artist_spread(a, n):
+    """Artists page entry laid out like the company profile: tall detail crop, number, name, rule, the artist's sentence, short bio at the foot."""
+    photo = img(a.get('photo'))
+    alt = img(a.get('hero_image'))  # the work in place, shown on hover
+    pic = (f'<img class="a" src="{E(photo)}" alt="" loading="lazy">' if photo else '') + \
+          (f'<img class="b" src="{E(alt)}" alt="" loading="lazy">' if alt and alt != photo else '')
+    sub = ' · '.join(x for x in (L(a, 'medium'), L(a, 'based')) if x)
+    q = real_quote(a)
+    return (f'<a class="artist-spread" href="{a["_url"]}"><div class="ph">{pic}</div>'
+            f'<div class="txt"><span class="meta">Artist {n:02d}</span><h2>{E(L(a, "name"))}{sample(a)}</h2>'
+            f'<span class="meta sub">{E(sub)}</span>'
+            f'{f"<p class={chr(34)}q{chr(34)}>{E(q)}</p>" if q else ""}'
+            f'<p class="bio">{T(L(a, "summary"))}</p><span class="more">{U("작가 보기", "View artist")}</span></div></a>')
 
 def latest(a):
     """LATEST tag on the newest published issue (moves on by itself when the next one is published)."""
@@ -359,7 +776,7 @@ def article_row(a):
 # ---------------------------------------------------------------------------
 def build_lang():
     # home
-    fp = pick(H.get('featured_projects')) or PROJECTS[:3]
+    fp = [p for p in (pick(H.get('featured_projects')) or PROJECTS) if p.get('case_study')] or [p for p in PROJECTS if p.get('case_study')]
     fa = pick(H.get('featured_artists')) or ARTISTS[:4]
     fe = [a for a in (pick(H.get('featured_article')) or PUBLISHED[:1]) if not a.get('upcoming')] or PUBLISHED[:1]
     services = H.get('services', []) or []
@@ -404,17 +821,17 @@ def build_lang():
   </div>
 </section>
 
+<section class="home-projects" aria-labelledby="pj-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pj-h">Selected Projects</h2><a class="more" href="projects.html#map">{U('프로젝트 맵', 'Project Map')}</a></div>
+    <div class="hcases">{''.join(home_case(p, k) for k, p in enumerate(fp, 1))}</div>
+  </div>
+</section>
+
 <section class="services" aria-labelledby="svc-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="svc-h">What we do</h2><a class="more" href="about.html#scope">{U('업무 범위', 'Scope')}</a></div>
     <div class="svc-grid{ncls}">{svc}</div>
-  </div>
-</section>
-
-<section aria-labelledby="pj-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="pj-h">Projects</h2><a class="more" href="projects.html">{U('전체 프로젝트', 'All projects')}</a></div>
-    <div class="cards">{''.join(project_card(p) for p in fp)}</div>
   </div>
 </section>
 
@@ -489,19 +906,19 @@ def build_lang():
   </div>
 </section>
 <section class="cta"><div class="wrap"><h2>{T(L(AB, 'cta_title'))}</h2><a class="btn" href="contact.html">{E(L(AB, 'cta_button', U('문의하기', 'Get in touch')))}</a></div></section>'''
-    page('about.html', 'About', U('Art is complete where it stands. 작품 선정부터 설치까지, 한 팀이 맡는 아트 컴퍼니 STANDS.',
-                                  'Art is complete where it stands. STANDS is an art company where one team takes a work from selection to installation.'),
+    page('about.html', 'About', U('작품 선정부터 설치까지, 한 팀이 맡는 아트 컴퍼니 STANDS.',
+                                  'STANDS is an art company where one team takes a work from selection to installation.'),
          'about.html', about)
 
     # artists
     artists = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Artists</span><h1>Artists</h1>
 <p class="lead">{T(L(PG, 'artists_lead'))}</p></div></div>
-<section><div class="wrap"><div class="artist-grid">{''.join(artist_card(a) for a in ARTISTS)}</div></div></section>'''
+<section><div class="wrap"><div class="artist-spreads">{''.join(artist_spread(a, k) for k, a in enumerate(ARTISTS, 1))}</div></div></section>'''
     page('artists.html', 'Artists', U('STANDS 작가.', 'Artists of STANDS.'), 'artists.html', artists)
 
     for a in ARTISTS:
         # sample projects are placeholders, so they are not shown on a real artist's page
-        works = [p for p in PROJECTS if ref(p.get('artist')) is a and not (p.get('sample') and not a.get('sample'))]
+        works = [p for p in PROJECTS if any(x is a for x in p_artists(p)) and not (p.get('sample') and not a.get('sample'))]
         hist = ''.join(f'<div class="row"><span class="meta">{E(str(h.get("year", "")))}</span><h3>{E(LI(h, "title"))}</h3><span class="meta">{E(LI(h, "place"))}</span></div>'
                        for h in (a.get('history') or []))
         photo = img(a.get('photo'))
@@ -532,7 +949,7 @@ def build_lang():
         note, fit = L(a, 'note'), [x for x in (L(a, 'fit', []) or []) if x]
         note_sec = (f'<section class="artist-note"><div class="wrap two-col"><span class="eyebrow">STANDS Note</span><div>'
                     f'{f"<p class=\"note\">{T(note)}</p>" if note else ""}'
-                    f'{("<div class=\"fit\"><span class=\"k\">" + U("어울리는 자리", "Where it stands") + "</span><ul>" + "".join(f"<li>{E(x)}</li>" for x in fit) + "</ul></div>") if fit else ""}'
+                    f'{("<div class=\"fit\"><span class=\"k\">" + U("어울리는 자리", "Where it fits") + "</span><ul>" + "".join(f"<li>{E(x)}</li>" for x in fit) + "</ul></div>") if fit else ""}'
                     f'</div></div></section>') if (note or fit) else ''
         inst = [i for i in (a.get('installs') or []) if i.get('image')]
         inst_html = ''.join(f'<figure><div class="ph"><img src="{E(img(i["image"]))}" alt="{E(LI(i, "place"))}" loading="lazy"></div>'
@@ -560,13 +977,24 @@ def build_lang():
     used = [k for k in TYPES if any(p.get('type') == k for p in PROJECTS)]
     chips = f'<button class="chip" type="button" data-filter="all" aria-pressed="true">{U("전체", "All")}</button>' + ''.join(
         f'<button class="chip" type="button" data-filter="{k}" aria-pressed="false">{type_name(k)}</button>' for k in used)
+    CASES = [p for p in PROJECTS if p.get('case_study')]
+    case_list = (f'<section class="case-list" id="cases"><div class="wrap"><div class="sec-head"><h2>Case Studies</h2></div></div>'
+                 f'<div class="case-heroes" style="--n:{min(len(CASES), 3)}">{"".join(case_feature(p, k, len(CASES)) for k, p in enumerate(CASES, 1))}</div></section>') if CASES else ''
     projects = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Projects</span><h1>Projects</h1>
-<p class="lead">{T(L(PG, 'projects_lead'))}</p></div></div>
-<section><div class="wrap"><div class="filters" role="group" aria-label="{U('프로젝트 유형', 'Project type')}">{chips}</div>
-<div class="cards">{''.join(project_card(p) for p in PROJECTS)}</div></div></section>'''
-    page('projects.html', 'Projects', U('STANDS 프로젝트.', 'Projects by STANDS.'), 'projects.html', projects)
+<p class="lead">{T(L(PG, 'projects_lead'))}</p>
+<nav class="page-jump" aria-label="{U('이 페이지', 'On this page')}">{'<a href="#cases">Case Studies</a>' if CASES else ''}<a href="#map">Project Map</a></nav></div></div>
+{case_list}
+{map_section()}'''
+    map_js = (f'<link rel="stylesheet" href="{P}assets/vendor/maplibre-gl.css?v={VER}">'
+              f'<script src="{P}assets/vendor/maplibre-gl.js?v={VER}"></script><script src="{P}assets/map.js?v={VER}"></script>')
+    page('projects.html', 'Projects', U('STANDS 프로젝트.', 'Projects by STANDS.'), 'projects.html', projects, extra_js=map_js)
 
     for i, p in enumerate(PROJECTS):
+        if p.get('map_only'):
+            continue
+        if p.get('case_study'):
+            case_page(i, p)
+            continue
         art = ref(p.get('artist'))
         art_dd = f'<a href="{art["_url"]}">{E(L(art, "name"))}</a>' if art else E(str(p.get('artist') or ''))
         rows = [('Location', E(L(p, 'location'))), ('Year', E(str(p.get('year', '')))), ('Artist', art_dd),

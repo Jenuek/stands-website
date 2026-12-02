@@ -9,8 +9,8 @@
 
   // home statement photo: the reveal follows the scroll position (it rises as you scroll down and
   // lowers again as you scroll back), and the image drifts a little slower than the page
-  // (also used for the About photo)
-  const revs=[...document.querySelectorAll('.statement-img,.about-img')];
+  // (also used for the About photo and the case studies on Projects)
+  const revs=[...document.querySelectorAll('.statement-img,.about-img,.case-hero .ph')];
   if(revs.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js');
     let raf=0;
@@ -126,4 +126,23 @@
   const form=document.getElementById('contact-form');
   if(form) form.addEventListener('submit',()=>send('contact_form_submit',{page_path:location.pathname}));
   window.__standsSend=send;
+})();
+
+/* images: block the right-click menu and dragging on images only (text, links and the rest of the page keep theirs) */
+(function(){
+  function onImg(e){ var t = e.target; return t && t.tagName === 'IMG'; }
+  document.addEventListener('contextmenu', function(e){ if (onImg(e)) e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ if (onImg(e)) e.preventDefault(); });
+})();
+
+/* case studies accordion: hovering or focusing a case opens it; the last one opened stays open */
+(function(){
+  var row=document.querySelector('.case-heroes');
+  if(!row) return;
+  var items=[].slice.call(row.querySelectorAll('.case-hero'));
+  function open(el){ items.forEach(function(x){ x.classList.toggle('on', x===el); }); }
+  items.forEach(function(el){
+    el.addEventListener('mouseenter', function(){ open(el); });
+    el.addEventListener('focus', function(){ open(el); });
+  });
 })();
