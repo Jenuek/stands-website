@@ -109,26 +109,12 @@ decisions:
 specs:
 - work: 이성옥 《자연의 소리 SC25》
   size: 17,000 × 17,700 × 4,000(H)
+  size_pending: true
   material: 스테인리스 스틸, 폴리카보네이트, LED 조명
   work_en: Lee Sungok, Sound of Nature SC25
   material_en: Stainless steel, polycarbonate, LED lighting
   role: 수경공간의 경관 특화 및 보행축과의 연계
   role_en: Gives the water feature its character and links it with the pedestrian axis
-  size_pending: true
-- work: 이성옥 《자연의 소리 SG25 A》
-  size: 8,700 × 6,800 × 4,500(H)
-  material: 스테인리스 스틸, 폴리카보네이트, LED 조명
-  work_en: Lee Sungok, Sound of Nature SG25 A
-  material_en: Stainless steel, polycarbonate, LED lighting
-  role: 녹지공간의 입체적 경관 및 수직적 리듬 형성
-  role_en: Gives the green a three-dimensional landscape and a vertical rhythm
-- work: 이성옥 《자연의 소리 SG25 B》
-  size: 4,500 × 1,800 × 2,500(H)
-  material: 스테인리스 스틸, 폴리카보네이트, LED 조명
-  work_en: Lee Sungok, Sound of Nature SG25 B
-  material_en: Stainless steel, polycarbonate, LED lighting
-  role: 작품 간 시각적 연속성과 보행 경험 강화
-  role_en: Strengthens the visual continuity between works and the experience of walking
 - work: 권치규 《Resilience-Promise》
   size: 16,000 × 4,700 × 5,300(H)
   material: 스테인리스 스틸, 우레탄 도장, 화강석 판석
@@ -136,43 +122,33 @@ specs:
   material_en: Stainless steel, urethane paint, granite slabs
   role: 건축물의 상징성과 시각적 거점 형성
   role_en: Gives the building a signature and a visual focal point
-- work: 권치규 《서정적 풍경 A》
-  size: 10,000 × 4,600 × 5,000(H)
-  material: 스테인리스 스틸, 우레탄 도장
-  work_en: Kwon Chi-gyu, Lyrical Landscape A
-  material_en: Stainless steel, urethane paint
-  role: 조경의 높이 차와 연계한 입체적 경관 형성
-  role_en: Shapes a three-dimensional landscape with the changes in level of the planting
-- work: 권치규 《서정적 풍경 B》
-  size: 6,400 × 4,200 × 3,700(H)
-  material: 스테인리스 스틸, 우레탄 도장
-  work_en: Kwon Chi-gyu, Lyrical Landscape B
-  material_en: Stainless steel, urethane paint
-  role: 휴게공간의 정서적 경험 및 자연 경관 연계
-  role_en: Adds an emotional experience to the rest area and connects it with the natural landscape
-specs_note: 전체 13점 중 주요 작품. 이성옥 《자연의 소리 SC25》의 규격은 최종 제작·설치 규격 확인 후 게시한다.
+- work: 김도훈 《Crystal gate》
+  size_pending: true
+  material: 스테인리스 스틸, 석재 받침
+  work_en: Kim Dohoon, Crystal gate
+  material_en: Stainless steel, stone base
+  role: 중앙 보행로에 문처럼 마주 서서 보행 동선의 상징적 거점 형성
+  role_en: Stands like a gate on the central walkway, a focal point for people passing through
+- work: 김태호 《Forest of Dreams》
+  size_pending: true
+  material: ''
+  work_en: Kim Taeho, Forest of Dreams
+  role: 보행로를 따라 간격을 두고 놓여 걸음에 따라 달라지는 장면 형성
+  role_en: Spaced along the lawn beside the walkway, so the view changes with every step
+specs_note: 전체 13점 중 작가별 대표 작품. 이성옥 《자연의 소리 SC25》, 김도훈 《Crystal gate》, 김태호 《Forest of Dreams》의 규격은 최종 제작·설치 규격 확인 후 게시한다.
 results:
-- image: /img/projects/lagoon-interrace/result-01.jpg
-  caption: 시화호 방향, 2025
-  caption_en: Towards Sihwa Lake, 2025
-- image: /img/projects/lagoon-interrace/result-02.jpg
-  caption: 1층 건축 입면 앞 녹지, 2025
-  caption_en: Lawn in front of the facade, ground floor, 2025
+- image: /img/projects/lagoon-interrace/crystal-gate-wide.jpg
+  caption: 1층 중정 전경
+  caption_en: Ground-floor courtyard
 - image: /img/projects/lagoon-interrace/result-03.jpg
-  caption: 1층 수경공간, 2025
-  caption_en: Water feature, ground floor, 2025
-- image: /img/projects/lagoon-interrace/result-04.jpg
-  caption: 1층 녹지, 2025
-  caption_en: Lawn, ground floor, 2025
-- image: /img/projects/lagoon-interrace/result-05.jpg
-  caption: 근접, 2025
-  caption_en: Detail, 2025
+  caption: 이성옥 「자연의 소리 SC25」, 1층 수경공간, 2025
+  caption_en: Lee Sungok, Sound of Nature SC25, water feature, ground floor, 2025
+- image: /img/projects/lagoon-interrace/result-02.jpg
+  caption: 권치규 「Resilience-Promise」, 1층 녹지, 2025
+  caption_en: Kwon Chi-gyu, Resilience-Promise, lawn, ground floor, 2025
 - image: /img/projects/lagoon-interrace/crystal-gate.jpg
   caption: 김도훈 「Crystal gate」
   caption_en: Kim Dohoon, Crystal gate
-- image: /img/projects/lagoon-interrace/crystal-gate-wide.jpg
-  caption: 김도훈 「Crystal gate」, 중정 전경
-  caption_en: Kim Dohoon, Crystal gate, courtyard view
 - image: /img/projects/lagoon-interrace/forest-of-dreams.jpg
   caption: 김태호 「Forest of Dreams」
   caption_en: Kim Taeho, Forest of Dreams
@@ -201,7 +177,7 @@ en:
     area: Site 51,387.80㎡ · Gross floor area 518,062.03㎡ · Floor area ratio 796.96% · Landscape 6,160.97㎡ (11.99%)
     works: 13 works (this case covers Lee Sungok's Sound of Nature SC25 · SG25, Kwon Chi-gyu's Resilience-Promise and Lyrical Landscape – Poplar and Zelkova, Kim Taeho's Forest of Dreams and Kim Dohoon's Crystal gate)
     scope: Review · Fabrication · Installation
-  specs_note: Selected works from the 13. The dimensions of Lee Sungok's Sound of Nature SC25 will be published once the final fabrication size is confirmed.
+  specs_note: One representative work per artist, from the 13. The dimensions of Lee Sungok's Sound of Nature SC25, Kim Dohoon's Crystal gate and Kim Taeho's Forest of Dreams will be published once the final fabrication sizes are confirmed.
   tagline: An integrated public art project that builds the spatial identity of a large mixed-use development
   result_title: Results and images
   result_intro: Spread across the walkways, water features and landscape of the waterfront complex, the works aim to join architecture and art into one landscape. The installation shows the formal role of each work and the many points from which it can be seen.
