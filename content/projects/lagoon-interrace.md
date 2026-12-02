@@ -243,6 +243,9 @@ site_more:
   - image: /img/projects/lagoon-interrace/plan-1f.jpg
     caption: 1층 작품 설치 위치 (심의도서, 2024)
     caption_en: Artwork locations, ground floor (review document, 2024)
+  - image: /img/projects/lagoon-interrace/plan-site.jpg
+    caption: 건축물 배치도 (심의도서, 2024)
+    caption_en: Site plan (review document, 2024)
   - image: /img/projects/lagoon-interrace/plan-4f.jpg
     caption: 4층 작품 설치 위치 (심의도서, 2024)
     caption_en: Artwork location, 4th-floor landscape (review document, 2024)
