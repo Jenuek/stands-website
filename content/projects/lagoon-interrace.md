@@ -37,11 +37,11 @@ stats:
   unit_en: works
   label: 미술작품 수
   label_en: Artworks
-- value: '171.3'
-  unit: m
-  unit_en: m
-  label: 최고 높이
-  label_en: Height at the top
+- value: 51,388
+  unit: ㎡
+  unit_en: ㎡
+  label: 대지면적
+  label_en: Site area
 stations:
 - name: 원시역
   name_en: Wonsi Stn.
