@@ -74,7 +74,7 @@ facts:
   scale: 지하 2층 ~ 지상 49층, 9개 동, 최고 높이 171.3m
   area: 대지 51,387.80㎡ · 연면적 518,062.03㎡ · 용적률 796.96% · 조경면적 6,160.97㎡ (11.99%)
   year: '2025'
-  works: 미술작품 13점 (이 사례에서는 이성옥 「자연의 소리 SC25 · SG25」, 권치규 「Resilience-Promise」 「서정적 풍경 – 미루나무와 느티나무」, 김태호 「Forest of Dreams」, 김도훈 「Crystal gate」)
+  works: 미술작품 13점 (김병진 「시화, 물가를 열다」, 김태인 「우연한 팽창 - 공존」, 이형욱 「Phenomenon」, 김태호 「Forest of Dreams」, 어호선 「Dream fine tree - 꿈결처럼 스며들다」, 이성옥 「자연의 소리 SC25 · SG25」, 김도훈 「무한의 선」 「Crystal gate」, 박찬걸 「슬라이스 이미지 '루이와 루이스'」, 권치규 「Resilience-Promise」 「서정적 풍경 – 미루나무와 느티나무」, 박성하 「앞으로, 희망으로!」, 김병규 「Drawing family - 행복」)
   scope: 심의 · 제작 · 설치
 decisions:
 - kind: 장소성 및 정체성
@@ -291,7 +291,7 @@ en:
     use: Serviced residences, retail, education and research, neighbourhood facilities
     scale: 2 basement levels, up to 49 floors, 9 buildings, 171.3 m at the highest point
     area: Site 51,387.80㎡ · Gross floor area 518,062.03㎡ · Floor area ratio 796.96% · Landscape 6,160.97㎡ (11.99%)
-    works: 13 works (this case covers Lee Sungok's Sound of Nature SC25 · SG25, Kwon Chi-gyu's Resilience-Promise and Lyrical Landscape – Poplar and Zelkova, Kim Taeho's Forest of Dreams and Kim Dohoon's Crystal gate)
+    works: 13 works (Kim Byoungjin, Sihwa, Opening the Waterfront; Kim Taein, Accidental Expansion – Coexistence; Lee Hyungwook, Phenomenon; Kim Taeho, Forest of Dreams; Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream; Lee Sungok, Sound of Nature SC25 · SG25; Kim Dohoon, Infinite Line and Crystal gate; Park Chankeol, Slice Image 'Louie and Louise'; Kwon Chi-gyu, Resilience-Promise and Lyrical Landscape – Poplar and Zelkova; Park Sungha, Forward, to Hope!; Kim Byoungkyu, Drawing Family – Happiness)
     scope: Review · Fabrication · Installation
   specs_note: Selected works from the 13.
   tagline: An integrated public art project that builds the spatial identity of a large mixed-use development
