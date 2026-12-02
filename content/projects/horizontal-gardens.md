@@ -214,18 +214,12 @@ site_more:
     title_en: Function and circulation
     text_en: The work stands on the outdoor plaza at the base of the building, facing the walkway and the road. Stretching about 12 m parallel to the direction of walking, it can be read from many distances and viewpoints.
   images:
-  - image: /img/projects/horizontal-gardens/main.jpg
-    caption: 건축물과 작품, 보행로에서
-    caption_en: Building and work, from the walkway
-  - image: /img/projects/horizontal-gardens/detail-03.jpg
-    caption: 저층부 외부 광장과 작품
-    caption_en: The plaza at the base of the building and the work
-  - image: /img/projects/horizontal-gardens/render-far-day.jpg
-    caption: 건축물 전경 · 심의 투시도(원경, 주간)
-    caption_en: View of the building · rendering from the review document (distant, day)
   - image: /img/projects/horizontal-gardens/site-plan.jpg
-    caption: 건축물 배치도 · 작품 위치(기존 환기구 기단)
-    caption_en: Site plan of the building and the position of the work
+    caption: 건축물 배치도 · 작품 설치 위치(색 표시)
+    caption_en: Site plan · position of the work (colour-marked)
+  - image: /img/projects/horizontal-gardens/building-view.jpg
+    caption: 건축물 전경
+    caption_en: View of the building
 direction:
   label: 아트 디렉팅 및 작가 선정
   label_en: Art direction and artist
@@ -248,18 +242,15 @@ direction:
     title_en: 233 Horizontal Gardens
     text_en: 233 drop forms make up a single crystal. Its geometric composition, its play of transparency and reflection, and its rise towards the building convey precision and take-off.
   images:
+  - image: /img/projects/horizontal-gardens/module-wide.jpg
+    caption: 모듈 디테일 · 물방울 형상이 겹겹이 이어지는 구조
+    caption_en: Module detail · drop forms stacked in layers
   - image: /img/projects/horizontal-gardens/module-parts.jpg
     caption: 모듈 부품 · 물방울 형상과 금속 봉(제작·조립 단계)
     caption_en: Module parts · drop forms and metal rods (fabrication and assembly)
   - image: /img/projects/horizontal-gardens/module-day-1.jpg
     caption: 모듈 디테일 · 233개의 물방울 형상(주간)
     caption_en: Module detail · the 233 drop forms (day)
-  - image: /img/projects/horizontal-gardens/module-night-1.jpg
-    caption: 모듈 디테일 · 도금 표면의 반사(야간)
-    caption_en: Module detail · reflections on the plated surface (night)
-  - image: /img/projects/horizontal-gardens/module-night-2.jpg
-    caption: 모듈 디테일 · 기단 조명 아래(야간)
-    caption_en: Module detail · under the plinth lights (night)
 tech:
 - 모듈형 조형 구성
 - 금속 표면 마감

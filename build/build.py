@@ -630,7 +630,7 @@ def case_page(i, p):
     dir_imgs = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
                        for x in (dr.get('images') or []) if x.get('image'))
     dir_html = (lead(LI(dr, 'lead')) + f'<div class="cblocks">{blocks_html(dr.get("blocks"))}</div>'
-                + (f'<div class="case-figs">{dir_imgs}</div>' if dir_imgs else '')) if dr.get('blocks') else ''
+                + (f'<div class="case-figs first-wide">{dir_imgs}</div>' if dir_imgs else '')) if dr.get('blocks') else ''
 
     rows = ''.join(f'<div class="case-row"><span class="meta">{E(LI(c, "condition"))}</span><h3>{E(LI(c, "work"))}</h3><p>{E(LI(c, "response"))}</p></div>'
                    for c in (p.get('curation') or []))
