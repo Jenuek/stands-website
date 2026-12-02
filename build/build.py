@@ -479,6 +479,8 @@ def case_scale(p):
     works = [(n, d) for n, d in works if d]
     if not works:
         return ''
+    # optional `outline` per spec: an SVG path traced from the review drawing, in 0-1000 units (y down), stretched to the work's W x H
+    outlines = {LI(x, 'work'): str(x['outline']).strip() for x in (p.get('specs') or []) if x.get('outline')}
     gap, person = 3000, 1700
     row_max = max(44000, max(W for _, (W, _) in works) + person + 2 * gap + 6000)
     u = max(sum(W for _, (W, _) in works), 14000) / 640
@@ -518,7 +520,12 @@ def case_scale(p):
         for n, W, H in r:
             num += 1
             y0 = base - H
-            out.append(f'<rect x="{x:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" class="w" stroke-width="{1.3 * sw:.0f}"/>')
+            if outlines.get(n):  # line drawing of the work inside a faint envelope
+                out.append(f'<rect x="{x:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" class="env" stroke-width="{sw:.0f}"/>'
+                           f'<path class="ol" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="{E(outlines[n])}" '
+                           f'transform="translate({x:.0f} {y0:.0f}) scale({W / 1000:.4f} {H / 1000:.4f})"/>')
+            else:
+                out.append(f'<rect x="{x:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" class="w" stroke-width="{1.3 * sw:.0f}"/>')
             # width dimension (above)
             yd = y0 - 1.5 * fs
             out.append(f'<g class="dim" stroke-width="{sw:.0f}"><line x1="{x:.0f}" y1="{y0 - 0.3 * fs:.0f}" x2="{x:.0f}" y2="{yd - 0.6 * fs:.0f}"/>'

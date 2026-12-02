@@ -341,6 +341,7 @@ content:
           - { name: material_en, label: 재료 (영문), type: string }
           - { name: role, label: 공간적 역할, type: text }
           - { name: role_en, label: 공간적 역할 (영문), type: text }
+          - { name: outline, label: "외곽선 (SVG path, 0~1000 좌표, 비우면 해칭 박스)", type: text }
           - { name: install, label: 설치 위치, type: string }
           - { name: install_en, label: 설치 위치 (영문), type: string }
           - { name: lighting, label: 조명, type: string }
