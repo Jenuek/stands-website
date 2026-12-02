@@ -15,8 +15,15 @@ artists:
 - content/artists/artist-01.md
 - content/artists/artist-04.md
 artist_names:
+- 김병진
+- 김태인
+- 이형욱
 - 김태호
+- 어호선
 - 김도훈
+- 박찬걸
+- 박성하
+- 김병규
 place_type: 생활숙박·판매·근린생활시설
 scope: 심의 · 제작 · 설치
 cover: /img/projects/lagoon-interrace/main.jpg
@@ -108,13 +115,12 @@ decisions:
   decision_en: Pedestrian safety, the durability of materials outdoors, surface finishes and conservation were planned together.
 specs:
 - work: 이성옥 《자연의 소리 SC25》
-  size: 17,000 × 17,700 × 4,000(H)
+  size: 19,000 × 15,700 × 4,000(H)
   material: 스테인리스 스틸, 폴리카보네이트, LED 조명
   work_en: Lee Sungok, Sound of Nature SC25
   material_en: Stainless steel, polycarbonate, LED lighting
   role: 수경공간의 경관 특화 및 보행축과의 연계
   role_en: Gives the water feature its character and links it with the pedestrian axis
-  size_pending: true
 - work: 이성옥 《자연의 소리 SG25 A》
   size: 8,700 × 6,800 × 4,500(H)
   material: 스테인리스 스틸, 폴리카보네이트, LED 조명
@@ -150,7 +156,7 @@ specs:
   material_en: Stainless steel, urethane paint
   role: 휴게공간의 정서적 경험 및 자연 경관 연계
   role_en: Adds an emotional experience to the rest area and connects it with the natural landscape
-specs_note: 전체 13점 중 주요 작품. 이성옥 《자연의 소리 SC25》의 규격은 최종 제작·설치 규격 확인 후 게시한다.
+specs_note: 전체 13점 중 주요 작품.
 results:
 - image: /img/projects/lagoon-interrace/result-01.jpg
   caption: 시화호 방향, 2025
@@ -167,23 +173,109 @@ results:
 - image: /img/projects/lagoon-interrace/result-05.jpg
   caption: 근접, 2025
   caption_en: Detail, 2025
-- image: /img/projects/lagoon-interrace/crystal-gate.jpg
-  caption: 김도훈 「Crystal gate」
-  caption_en: Kim Dohoon, Crystal gate
-- image: /img/projects/lagoon-interrace/crystal-gate-wide.jpg
-  caption: 김도훈 「Crystal gate」, 중정 전경
-  caption_en: Kim Dohoon, Crystal gate, courtyard view
-- image: /img/projects/lagoon-interrace/forest-of-dreams.jpg
+- image: /img/projects/lagoon-interrace/byoungjin-1.jpg
+  group: 김병진
+  caption: 김병진 「시화, 물가를 열다」
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront
+- image: /img/projects/lagoon-interrace/byoungjin-2.jpg
+  group: 김병진
+  caption: 김병진 「시화, 물가를 열다」
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront
+- image: /img/projects/lagoon-interrace/taein-1.jpg
+  group: 김태인
+  caption: 김태인 「우연한 팽창 - 공존」
+  caption_en: Kim Taein, Accidental Expansion – Coexistence
+- image: /img/projects/lagoon-interrace/taein-2.jpg
+  group: 김태인
+  caption: 김태인 「우연한 팽창 - 공존」
+  caption_en: Kim Taein, Accidental Expansion – Coexistence
+- image: /img/projects/lagoon-interrace/hyungwook-1.jpg
+  group: 이형욱
+  caption: 이형욱 「Phenomenon」
+  caption_en: Lee Hyungwook, Phenomenon
+- image: /img/projects/lagoon-interrace/hyungwook-2.jpg
+  group: 이형욱
+  caption: 이형욱 「Phenomenon」
+  caption_en: Lee Hyungwook, Phenomenon
+- image: /img/projects/lagoon-interrace/taeho-1.jpg
+  group: 김태호
   caption: 김태호 「Forest of Dreams」
   caption_en: Kim Taeho, Forest of Dreams
+- image: /img/projects/lagoon-interrace/taeho-2.jpg
+  group: 김태호
+  caption: 김태호 「Forest of Dreams」
+  caption_en: Kim Taeho, Forest of Dreams
+- image: /img/projects/lagoon-interrace/hoseon-1.jpg
+  group: 어호선
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream
+- image: /img/projects/lagoon-interrace/hoseon-2.jpg
+  group: 어호선
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream
+- image: /img/projects/lagoon-interrace/sungok-1.jpg
+  group: 이성옥
+  caption: 이성옥 「자연의 소리 SC25 · SG25」
+  caption_en: Lee Sungok, Sound of Nature SC25 · SG25
+- image: /img/projects/lagoon-interrace/sungok-2.jpg
+  group: 이성옥
+  caption: 이성옥 「자연의 소리 SC25 · SG25」
+  caption_en: Lee Sungok, Sound of Nature SC25 · SG25
+- image: /img/projects/lagoon-interrace/dohoon-1.jpg
+  group: 김도훈
+  caption: 김도훈 「Crystal gate」
+  caption_en: Kim Dohoon, Crystal gate
+- image: /img/projects/lagoon-interrace/dohoon-2.jpg
+  group: 김도훈
+  caption: 김도훈 「Crystal gate」, 중정 전경
+  caption_en: Kim Dohoon, Crystal gate, courtyard view
+- image: /img/projects/lagoon-interrace/chankeol-1.jpg
+  group: 박찬걸
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise'
+- image: /img/projects/lagoon-interrace/chankeol-2.jpg
+  group: 박찬걸
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise'
+- image: /img/projects/lagoon-interrace/chigyu-1.jpg
+  group: 권치규
+  caption: 권치규 「Resilience-Promise」
+  caption_en: Kwon Chi-gyu, Resilience-Promise
+- image: /img/projects/lagoon-interrace/chigyu-2.jpg
+  group: 권치규
+  caption: 권치규 「서정적 풍경 – 미루나무와 느티나무」
+  caption_en: Kwon Chi-gyu, Lyrical Landscape – Poplar and Zelkova
+- image: /img/projects/lagoon-interrace/sungha-1.jpg
+  group: 박성하
+  caption: 박성하 「앞으로, 희망으로!」
+  caption_en: Park Sungha, Forward, to Hope!
+- image: /img/projects/lagoon-interrace/sungha-2.jpg
+  group: 박성하
+  caption: 박성하 「앞으로, 희망으로!」
+  caption_en: Park Sungha, Forward, to Hope!
+- image: /img/projects/lagoon-interrace/byoungkyu-1.jpg
+  group: 김병규
+  caption: 김병규 「Drawing family - 행복」
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness
+- image: /img/projects/lagoon-interrace/byoungkyu-2.jpg
+  group: 김병규
+  caption: 김병규 「Drawing family - 행복」
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness
 en:
   facts_source: Architectural artwork review document (2024) · checked Nov 2026
   key_figure: 49F · 9 buildings
   work: 13 works
   title: Hillstate Sihwaho Lagoon Interrace
   artist_names:
+  - Kim Byoungjin
+  - Kim Taein
+  - Lee Hyungwook
   - Kim Taeho
+  - Eo Hoseon
   - Kim Dohoon
+  - Park Chankeol
+  - Park Sungha
+  - Kim Byoungkyu
   location: Sihwa MTV, Ansan, Gyeonggi
   size: 13 works
   place_type: Lodging, retail and neighbourhood facilities
@@ -201,13 +293,12 @@ en:
     area: Site 51,387.80㎡ · Gross floor area 518,062.03㎡ · Floor area ratio 796.96% · Landscape 6,160.97㎡ (11.99%)
     works: 13 works (this case covers Lee Sungok's Sound of Nature SC25 · SG25, Kwon Chi-gyu's Resilience-Promise and Lyrical Landscape – Poplar and Zelkova, Kim Taeho's Forest of Dreams and Kim Dohoon's Crystal gate)
     scope: Review · Fabrication · Installation
-  specs_note: Selected works from the 13. The dimensions of Lee Sungok's Sound of Nature SC25 will be published once the final fabrication size is confirmed.
+  specs_note: Selected works from the 13.
   tagline: An integrated public art project that builds the spatial identity of a large mixed-use development
   result_title: Results and images
   result_intro: Spread across the walkways, water features and landscape of the waterfront complex, the works aim to join architecture and art into one landscape. The installation shows the formal role of each work and the many points from which it can be seen.
   site_lead: Project planning starts from understanding the site and its built environment.
 tagline: 대규모 복합개발사업의 공간적 정체성을 구축하는 통합 공공미술 프로젝트
-artists_more: 9
 site_lead: 입지와 건축환경을 이해하는 것에서 프로젝트 기획을 시작한다.
 site_blocks:
 - title: 입지 및 지역적 맥락

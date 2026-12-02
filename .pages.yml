@@ -355,6 +355,7 @@ content:
           - { name: image, label: 사진, type: image }
           - { name: caption, label: 캡션, type: string }
           - { name: caption_en, label: 캡션 (영문), type: string }
+          - { name: group, label: "작가 묶음 (같은 이름이면 한 카드로 묶임, 비우면 위쪽 큰 사진)", type: string }
       - name: process
         label: 프로세스 단계
         type: object
