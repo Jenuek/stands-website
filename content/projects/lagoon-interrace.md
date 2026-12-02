@@ -114,6 +114,41 @@ decisions:
   decision: 보행 안전, 외부 노출에 따른 재료 내구성, 표면 마감 및 유지보존 조건을 함께 고려했다.
   decision_en: Pedestrian safety, the durability of materials outdoors, surface finishes and conservation were planned together.
 specs:
+- work: 김병진 《시화, 물가를 열다》
+  size: 10,900 × 6,300 × 5,000(H)
+  material: 스테인리스 스틸, LED 조명
+  work_en: Kim Byoungjin, Sihwa, Opening the Waterfront
+  material_en: Stainless steel, LED lighting
+  role: 진입부에서 시야를 열어 두는 상징적 조형
+  role_en: An emblematic form at the entrance that keeps the view open
+- work: 김태인 《우연한 팽창 - 공존》
+  size: 2,800 × 1,200 × 5,000(H)
+  material: 스테인리스 스틸, LED 조명
+  work_en: Kim Taein, Accidental Expansion – Coexistence
+  material_en: Stainless steel, LED lighting
+  role: 중앙의 원형 홀로 공간의 깊이를 더하는 입체 조형
+  role_en: A central round hole adds depth to the space
+- work: 이형욱 《Phenomenon》
+  size: 4,800 × 2,100 × 5,500(H)
+  material: 스테인리스 스틸, 불소도장, 우레탄 도장, 플렉서블 LED
+  work_en: Lee Hyungwook, Phenomenon
+  material_en: Stainless steel, fluoropolymer paint, urethane paint, flexible LED
+  role: 물과 바람을 담은 입체 미디어 조형으로 공간 환기
+  role_en: A three-dimensional media work of water and wind that refreshes the space
+- work: 김태호 《Forest of Dreams》
+  size: 9,400 × 3,000 × 3,000(H)
+  material: 스테인리스 스틸, 우레탄 도장, LED 조명
+  work_en: Kim Taeho, Forest of Dreams
+  material_en: Stainless steel, urethane paint, LED lighting
+  role: 주변 환경을 비추는 거울 면과 야간 조명으로 휴식 경관 형성
+  role_en: Mirror surfaces reflect the surroundings and night lighting forms a restful landscape
+- work: 어호선 《Dream fine tree - 꿈결처럼 스며들다》
+  size: 6,600 × 3,000 × 4,500(H)
+  material: 스테인리스 스틸, 화강석, 자연석, 브론즈 캐스팅, 우레탄 도장, LED 조명
+  work_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream
+  material_en: Stainless steel, granite, natural stone, cast bronze, urethane paint, LED lighting
+  role: 민화의 정취로 휴식과 평온의 장소 형성
+  role_en: A place of rest and calm drawing on the mood of Korean folk painting
 - work: 이성옥 《자연의 소리 SC25》
   size: 19,000 × 15,700 × 4,000(H)
   material: 스테인리스 스틸, 폴리카보네이트, LED 조명
@@ -121,20 +156,20 @@ specs:
   material_en: Stainless steel, polycarbonate, LED lighting
   role: 수경공간의 경관 특화 및 보행축과의 연계
   role_en: Gives the water feature its character and links it with the pedestrian axis
-- work: 이성옥 《자연의 소리 SG25 A》
-  size: 8,700 × 6,800 × 4,500(H)
-  material: 스테인리스 스틸, 폴리카보네이트, LED 조명
-  work_en: Lee Sungok, Sound of Nature SG25 A
-  material_en: Stainless steel, polycarbonate, LED lighting
-  role: 녹지공간의 입체적 경관 및 수직적 리듬 형성
-  role_en: Gives the green a three-dimensional landscape and a vertical rhythm
-- work: 이성옥 《자연의 소리 SG25 B》
-  size: 4,500 × 1,800 × 2,500(H)
-  material: 스테인리스 스틸, 폴리카보네이트, LED 조명
-  work_en: Lee Sungok, Sound of Nature SG25 B
-  material_en: Stainless steel, polycarbonate, LED lighting
-  role: 작품 간 시각적 연속성과 보행 경험 강화
-  role_en: Strengthens the visual continuity between works and the experience of walking
+- work: 김도훈 《Crystal gate》
+  size: 3,085 × 1,345 × 4,000(H)
+  material: 스테인리스 스틸, 우레탄 도장, LED 조명
+  work_en: Kim Dohoon, Crystal gate
+  material_en: Stainless steel, urethane paint, LED lighting
+  role: 원거리에서도 보이는 상징적 형상으로 공간의 포인트 형성
+  role_en: A symbolic form visible from afar that becomes a focal point of the space
+- work: 박찬걸 《슬라이스 이미지 '루이와 루이스'》
+  size: 5,100 × 1,720 × 4,200(H)
+  material: 스테인리스 스틸, 우레탄 도장, LED 조명
+  work_en: Park Chankeol, Slice Image 'Louie and Louise'
+  material_en: Stainless steel, urethane paint, LED lighting
+  role: 소녀와 강아지의 교감 장면으로 친밀한 휴식 경험 제공
+  role_en: A scene of a girl and her dog that brings warmth and connection to the space
 - work: 권치규 《Resilience-Promise》
   size: 16,000 × 4,700 × 5,300(H)
   material: 스테인리스 스틸, 우레탄 도장, 화강석 판석
@@ -142,21 +177,21 @@ specs:
   material_en: Stainless steel, urethane paint, granite slabs
   role: 건축물의 상징성과 시각적 거점 형성
   role_en: Gives the building a signature and a visual focal point
-- work: 권치규 《서정적 풍경 A》
-  size: 10,000 × 4,600 × 5,000(H)
-  material: 스테인리스 스틸, 우레탄 도장
-  work_en: Kwon Chi-gyu, Lyrical Landscape A
-  material_en: Stainless steel, urethane paint
-  role: 조경의 높이 차와 연계한 입체적 경관 형성
-  role_en: Shapes a three-dimensional landscape with the changes in level of the planting
-- work: 권치규 《서정적 풍경 B》
-  size: 6,400 × 4,200 × 3,700(H)
-  material: 스테인리스 스틸, 우레탄 도장
-  work_en: Kwon Chi-gyu, Lyrical Landscape B
-  material_en: Stainless steel, urethane paint
-  role: 휴게공간의 정서적 경험 및 자연 경관 연계
-  role_en: Adds an emotional experience to the rest area and connects it with the natural landscape
-specs_note: 전체 13점 중 주요 작품.
+- work: 박성하 《앞으로, 희망으로!》
+  size: 7,500 × 2,000 × 2,400(H)
+  material: 녹색 사암, 노란색 사암, 화강석, 스테인리스 스틸, 알루미늄 주물, LED 조명
+  work_en: Park Sungha, Forward, to Hope!
+  material_en: Green sandstone, yellow sandstone, granite, stainless steel, cast aluminium, LED lighting
+  role: 아트 벤치를 겸해 아이와 가족이 가까이 즐기는 조형
+  role_en: A sculpture with an art bench that children and families can enjoy up close
+- work: 김병규 《Drawing family - 행복》
+  size: 10,500 × 4,000 × 4,500(H)
+  material: 스테인리스 스틸, 우레탄 도장, 화강석, 대리석, LED 조명
+  work_en: Kim Byoungkyu, Drawing Family – Happiness
+  material_en: Stainless steel, urethane paint, granite, marble, LED lighting
+  role: 산책길과 어우러진 가족 군상으로 따뜻한 풍경 형성
+  role_en: A family group set along the walking path that adds a warm scene
+specs_note: 전체 13점 중 작가별 1점. 규격은 2024년 심의 계획 기준이며, 자연의 소리 SC25는 최종 규격이다.
 results:
 - image: /img/projects/lagoon-interrace/result-01.jpg
   caption: 시화호 방향, 2025
@@ -293,7 +328,7 @@ en:
     area: Site 51,387.80㎡ · Gross floor area 518,062.03㎡ · Floor area ratio 796.96% · Landscape 6,160.97㎡ (11.99%)
     works: 13 works (Kim Byoungjin, Sihwa, Opening the Waterfront; Kim Taein, Accidental Expansion – Coexistence; Lee Hyungwook, Phenomenon; Kim Taeho, Forest of Dreams; Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream; Lee Sungok, Sound of Nature SC25 · SG25; Kim Dohoon, Infinite Line and Crystal gate; Park Chankeol, Slice Image 'Louie and Louise'; Kwon Chi-gyu, Resilience-Promise and Lyrical Landscape – Poplar and Zelkova; Park Sungha, Forward, to Hope!; Kim Byoungkyu, Drawing Family – Happiness)
     scope: Review · Fabrication · Installation
-  specs_note: Selected works from the 13.
+  specs_note: One work per artist, selected from the 13. Dimensions follow the 2024 review plans; Sound of Nature SC25 shows its final size.
   tagline: An integrated public art project that builds the spatial identity of a large mixed-use development
   result_title: Results and images
   result_intro: Spread across the walkways, water features and landscape of the waterfront complex, the works aim to join architecture and art into one landscape. The installation shows the formal role of each work and the many points from which it can be seen.
