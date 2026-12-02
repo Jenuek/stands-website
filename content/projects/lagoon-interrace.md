@@ -62,7 +62,6 @@ site_tags_en:
 - Waterfront view
 - Central pedestrian axis
 - Water feature
-facts_source: 건축물 미술작품 심의도서 (2024) · 2026.11 확인
 summary: 시화호 수변에 조성된 대규모 복합시설의 건축적 상징성과 지역적 정체성을 강화하기 위한 공공미술 프로젝트. STANDS는 건축·조경계획과 공간별 이용 특성을 분석하여 예술적 완성도와 기술적 실현 가능성을 고려한 통합 미술작품 계획을 수립했다.
 facts:
   context: 시화 MTV 상업업무용지, 시화호 수변
@@ -191,7 +190,6 @@ specs:
   material_en: Stainless steel, urethane paint, granite, marble, LED lighting
   role: 산책길과 어우러진 가족 군상으로 따뜻한 풍경 형성
   role_en: A family group set along the walking path that adds a warm scene
-specs_note: 전체 13점 중 작가별 1점. 규격은 2024년 심의 계획 기준이며, 자연의 소리 SC25는 최종 규격이다.
 results:
 - image: /img/projects/lagoon-interrace/byoungjin-1.jpg
   group: 김병진
@@ -474,7 +472,6 @@ results:
   caption: 김병규 「Drawing family - 행복」 · 심의 투시도(야경)
   caption_en: Kim Byoungkyu, Drawing Family – Happiness · Rendering from the review document (night view)
 en:
-  facts_source: Architectural artwork review document (2024) · checked Nov 2026
   key_figure: 49F · 9 buildings
   work: 13 works
   title: Hillstate Sihwaho Lagoon Interrace
@@ -505,7 +502,6 @@ en:
     area: Site 51,387.80㎡ · Gross floor area 518,062.03㎡ · Floor area ratio 796.96% · Landscape 6,160.97㎡ (11.99%)
     works: 13 works (Kim Byoungjin, Sihwa, Opening the Waterfront; Kim Taein, Accidental Expansion – Coexistence; Lee Hyungwook, Phenomenon; Kim Taeho, Forest of Dreams; Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream; Lee Sungok, Sound of Nature SC25 · SG25; Kim Dohoon, Infinite Line and Crystal gate; Park Chankeol, Slice Image 'Louie and Louise'; Kwon Chi-gyu, Resilience-Promise and Lyrical Landscape – Poplar and Zelkova; Park Sungha, Forward, to Hope!; Kim Byoungkyu, Drawing Family – Happiness)
     scope: Review · Fabrication · Installation
-  specs_note: One work per artist, selected from the 13. Dimensions follow the 2024 review plans; Sound of Nature SC25 shows its final size.
   tagline: An integrated public art project that builds the spatial identity of a large mixed-use development
   result_title: Results and images
   result_intro: Spread across the walkways, water features and landscape of the waterfront complex, the works aim to join architecture and art into one landscape. The installation shows the formal role of each work and the many points from which it can be seen.
