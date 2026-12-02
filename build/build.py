@@ -658,11 +658,27 @@ def case_page(i, p):
                  + ''.join(f'<li>{E(str(t))}</li>' for t in tech) + '</ul></div>') if tech else ''
     spec_html = spec_main + tech_html + (f'<p class="case-intro">{T(L(p, "specs_note"))}</p>' if L(p, 'specs_note') else '') + case_scale(p)
 
+    # result photos: loose ones keep the two-column grid; photos with the same `group` (one artist) share one card with a small slider
+    rs = [x for x in (p.get('results') or []) if x.get('image')]
     res = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
-                  for x in (p.get('results') or []) if x.get('image'))
+                  for x in rs if not x.get('group'))
+    groups = {}
+    for x in rs:
+        if x.get('group'):
+            groups.setdefault(str(x['group']), []).append(x)
+
+    def result_card(items):
+        caps = [E(LI(x, 'caption')) for x in items]
+        pics = ''.join(f'<img src="{E(img(x["image"]))}" alt="{c}" data-cap="{c}" loading="lazy">' for x, c in zip(items, caps))
+        nav = (f'<div class="rnav"><button type="button" data-d="-1" aria-label="{U("이전 사진", "Previous photo")}">←</button>'
+               f'<span class="rcount">1 / {len(items)}</span>'
+               f'<button type="button" data-d="1" aria-label="{U("다음 사진", "Next photo")}">→</button></div>') if len(items) > 1 else ''
+        return f'<figure class="rcard"><div class="rslides">{pics}</div>{nav}<figcaption>{caps[0]}</figcaption></figure>'
+    cards = ''.join(result_card(v) for v in groups.values())
     rt, ri = L(p, 'result_title'), L(p, 'result_intro')
     res_html = ((f'<h3 class="case-subh first">{E(rt)}</h3>' if rt else '') + (f'<p class="case-intro">{E(ri)}</p>' if ri else '')
-                + case_daynight(p) + (f'<div class="case-figs results">{res}</div>' if res else ''))
+                + case_daynight(p) + (f'<div class="case-figs results">{res}</div>' if res else '')
+                + (f'<div class="rcards">{cards}</div>' if cards else ''))
 
     phases = p.get('phases') or SITE.get('case_phases') or []
     if phases:

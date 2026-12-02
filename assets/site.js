@@ -67,6 +67,21 @@
     st.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true}); addEventListener('resize',sync); sync();
   });
 
+  // case-study results: one card per artist; the arrows and the swipe move between its photos, the caption follows
+  document.querySelectorAll('.rcard').forEach(card=>{
+    const sl=card.querySelector('.rslides'), imgs=[...sl.children], cap=card.querySelector('figcaption');
+    const nav=card.querySelector('.rnav'), count=card.querySelector('.rcount');
+    imgs.forEach(im=>{ const t=()=>{ if(im.naturalHeight>im.naturalWidth) im.classList.add('tall'); };
+      if(im.complete) t(); else im.addEventListener('load',t,{once:true}); });
+    if(!nav) return;
+    const idx=()=>Math.max(0,Math.min(imgs.length-1,Math.round(sl.scrollLeft/sl.clientWidth)));
+    const sync=()=>{ const i=idx(); count.textContent=(i+1)+' / '+imgs.length; cap.textContent=imgs[i].dataset.cap||'';
+      nav.children[0].disabled=i===0; nav.children[2].disabled=i===imgs.length-1; };
+    nav.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+      sl.scrollTo({left:(idx()+ +b.dataset.d)*sl.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
+    sl.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true}); addEventListener('resize',sync); sync();
+  });
+
   // project filters
   const chips=document.querySelectorAll('[data-filter]');
   chips.forEach(ch=>ch.addEventListener('click',()=>{
