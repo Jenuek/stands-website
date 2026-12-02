@@ -214,12 +214,18 @@ site_more:
     title_en: Function and circulation
     text_en: The work stands on the outdoor plaza at the base of the building, facing the walkway and the road. Stretching about 12 m parallel to the direction of walking, it can be read from many distances and viewpoints.
   images:
-  - image: /img/projects/horizontal-gardens/site-plan.jpg
-    caption: 건축물 배치도 · 작품 설치 위치(색 표시)
-    caption_en: Site plan · position of the work (colour-marked)
+  - image: /img/projects/horizontal-gardens/main.jpg
+    caption: 건축물과 작품, 보행로에서
+    caption_en: Building and work, from the walkway
+  - image: /img/projects/horizontal-gardens/detail-03.jpg
+    caption: 저층부 외부 광장과 작품
+    caption_en: The plaza at the base of the building and the work
   - image: /img/projects/horizontal-gardens/building-view.jpg
     caption: 건축물 전경
     caption_en: View of the building
+  - image: /img/projects/horizontal-gardens/site-plan.jpg
+    caption: 건축물 배치도 · 작품 설치 위치(색 표시)
+    caption_en: Site plan · position of the work (colour-marked)
 direction:
   label: 아트 디렉팅 및 작가 선정
   label_en: Art direction and artist
