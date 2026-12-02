@@ -627,7 +627,10 @@ def case_page(i, p):
                  + (f'<div class="case-figs">{site_imgs}</div>' if site_imgs else '')
                  + (f'<div class="prose site-text">{rich(L(p, "site"))}</div>' if L(p, 'site') else '') + more_html)
     dr = p.get('direction') or {}
-    dir_html = (lead(LI(dr, 'lead')) + f'<div class="cblocks">{blocks_html(dr.get("blocks"))}</div>') if dr.get('blocks') else ''
+    dir_imgs = ''.join(f'<figure class="case-fig"><img src="{E(img(x.get("image")))}" alt="" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
+                       for x in (dr.get('images') or []) if x.get('image'))
+    dir_html = (lead(LI(dr, 'lead')) + f'<div class="cblocks">{blocks_html(dr.get("blocks"))}</div>'
+                + (f'<div class="case-figs">{dir_imgs}</div>' if dir_imgs else '')) if dr.get('blocks') else ''
 
     rows = ''.join(f'<div class="case-row"><span class="meta">{E(LI(c, "condition"))}</span><h3>{E(LI(c, "work"))}</h3><p>{E(LI(c, "response"))}</p></div>'
                    for c in (p.get('curation') or []))

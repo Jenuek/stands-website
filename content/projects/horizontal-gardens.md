@@ -210,6 +210,15 @@ site_more:
   - image: /img/projects/horizontal-gardens/main.jpg
     caption: 건축물과 작품, 보행로에서
     caption_en: Building and work, from the walkway
+  - image: /img/projects/horizontal-gardens/detail-03.jpg
+    caption: 저층부 외부 광장과 작품
+    caption_en: The plaza at the base of the building and the work
+  - image: /img/projects/horizontal-gardens/render-far-day.jpg
+    caption: 건축물 전경 · 심의 투시도(원경, 주간)
+    caption_en: View of the building · rendering from the review document (distant, day)
+  - image: /img/projects/horizontal-gardens/view-plan.jpg
+    caption: 작품 평면 · 심의 렌더
+    caption_en: Plan of the work · rendering from the review document
 direction:
   label: 아트 디렉팅 및 작가 선정
   label_en: Art direction and artist
@@ -231,6 +240,19 @@ direction:
     text: 233개의 물방울 형상이 하나의 결정체를 이루는 작품이다. 기하학적 구성과 투영·반사, 건축물 방향으로 상승하는 형태를 통해 정밀함과 비상의 이미지를 전달한다.
     title_en: 233 Horizontal Gardens
     text_en: 233 drop forms make up a single crystal. Its geometric composition, its play of transparency and reflection, and its rise towards the building convey precision and take-off.
+  images:
+  - image: /img/projects/horizontal-gardens/module-day-1.jpg
+    caption: 모듈 디테일 · 233개의 물방울 형상(주간)
+    caption_en: Module detail · the 233 drop forms (day)
+  - image: /img/projects/horizontal-gardens/module-day-2.jpg
+    caption: 모듈 디테일 · 금속 가지와 기단(주간)
+    caption_en: Module detail · metal stems and plinth (day)
+  - image: /img/projects/horizontal-gardens/module-night-1.jpg
+    caption: 모듈 디테일 · 도금 표면의 반사(야간)
+    caption_en: Module detail · reflections on the plated surface (night)
+  - image: /img/projects/horizontal-gardens/module-night-2.jpg
+    caption: 모듈 디테일 · 기단 조명 아래(야간)
+    caption_en: Module detail · under the plinth lights (night)
 tech:
 - 모듈형 조형 구성
 - 금속 표면 마감

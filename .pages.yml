@@ -228,6 +228,14 @@ content:
               - { name: text, label: 본문, type: text }
               - { name: title_en, label: 제목 (영문), type: string }
               - { name: text_en, label: 본문 (영문), type: text }
+          - name: images
+            label: 이미지 (작품 전체·디테일)
+            type: object
+            list: true
+            fields:
+              - { name: image, label: 이미지, type: image }
+              - { name: caption, label: 캡션, type: string }
+              - { name: caption_en, label: 캡션 (영문), type: string }
       - { name: tech, label: 핵심 기술 요소, type: string, list: true }
       - { name: tech_en, label: 핵심 기술 요소 (영문), type: string, list: true }
       - { name: result_title, label: 결과 섹션 제목, type: string }
