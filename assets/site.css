@@ -418,6 +418,8 @@ section{padding-block:clamp(72px,11vw,150px)}
 .rnav button:hover:not(:disabled){background:var(--black);color:var(--paper)}
 .rnav button:disabled{opacity:.3;cursor:default}
 .rcard figcaption{margin-top:8px;font-size:14px;line-height:1.45}
+.rcards>.rcard:only-child{grid-column:1/-1}
+.rcards>.rcard:only-child .rslides{aspect-ratio:3/2}
 @media (max-width:640px){.rcards{grid-template-columns:1fr}}
 /* case study visuals shared by every case: key figures, location diagram, scale diagram, day / night pair */
 .case-stats-wrap{padding-top:clamp(32px,4vw,56px)}

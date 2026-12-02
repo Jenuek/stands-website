@@ -42,11 +42,6 @@ stations:
   name_en: Sangil-dong Stn.
   lat: 37.55677
   lng: 127.16678
-day_night:
-  day: /img/projects/horizontal-gardens/day-side.jpg
-  night: /img/projects/horizontal-gardens/night-wide.jpg
-  caption: 같은 작품의 주간과 야간. 밤에는 기단 윗면의 조명이 작품을 비춘다.
-  caption_en: The same work by day and by night. After dark, lights on top of the plinth light the work.
 site_tags:
 - 보행로 면
 - 고층 입면 앞
@@ -55,7 +50,6 @@ site_tags_en:
 - Facing the walkway
 - Before a high-rise facade
 - Night view
-facts_source: 강동구청 입주기업 현황, 대한경제 (2023.9) · 2026.11 확인
 summary: 고덕비즈밸리의 동명기술공단 신사옥에 김병호의 《233개의 수평정원》을 설치했다. 정교한 기하학적 구조와 반복적인 금속 조형은 엔지니어링 기업의 정체성과 현대적인 건축환경을 연결한다. STANDS는 작품의 심의, 제작 및 설치를 수행했다.
 facts:
   context: 고덕비즈밸리 (서울고덕강일 공공주택지구 자족용지), 업무·지식기반산업 단지
@@ -122,10 +116,42 @@ specs:
   role_en: A large sculpture stretching horizontally across the plaza by the walkway contrasts with the building's vertical facade and gives the front of the headquarters a signature landscape.
 results:
 - image: /img/projects/horizontal-gardens/night-portrait.jpg
-  caption: 야간, 2024
-  caption_en: Night, 2024
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 설치 사진(야간)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Night)
+- image: /img/projects/horizontal-gardens/day-side.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 설치 사진(주간)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Day)
+- image: /img/projects/horizontal-gardens/night-wide.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 설치 사진(야간 전경)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Night view)
+- image: /img/projects/horizontal-gardens/render-near-day.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 심의 투시도(근경, 주간)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Rendering from the review document (near view, day)
+- image: /img/projects/horizontal-gardens/render-far-day.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 심의 투시도(원경, 주간)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Rendering from the review document (distant view, day)
+- image: /img/projects/horizontal-gardens/render-near-night.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 심의 투시도(근경, 야간)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Rendering from the review document (near view, night)
+- image: /img/projects/horizontal-gardens/render-far-night.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 심의 투시도(원경, 야간)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Rendering from the review document (distant view, night)
+- image: /img/projects/horizontal-gardens/view-front.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 작품 정면(심의 렌더)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Front view (rendering from the review document)
+- image: /img/projects/horizontal-gardens/view-plan.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 작품 평면(심의 렌더)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Plan view (rendering from the review document)
 en:
-  facts_source: Gangdong-gu Office company listing, Daehan Economy (Sept 2023) · checked Nov 2026
   key_figure: 34,215㎡
   work: 233 Horizontal Gardens
   title: DMEC Headquarters
