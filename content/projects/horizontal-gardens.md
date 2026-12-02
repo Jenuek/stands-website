@@ -127,6 +127,10 @@ results:
   group: 김병호
   caption: 김병호 「233개의 수평정원」 · 설치 사진(야간 전경)
   caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Night view)
+- image: /img/projects/horizontal-gardens/night-street.jpg
+  group: 김병호
+  caption: 김병호 「233개의 수평정원」 · 설치 사진(야간, 도로변)
+  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (night, from the road)
 - image: /img/projects/horizontal-gardens/render-near-day.jpg
   group: 김병호
   caption: 김병호 「233개의 수평정원」 · 심의 투시도(근경, 주간)
@@ -241,12 +245,12 @@ direction:
     title_en: 233 Horizontal Gardens
     text_en: 233 drop forms make up a single crystal. Its geometric composition, its play of transparency and reflection, and its rise towards the building convey precision and take-off.
   images:
+  - image: /img/projects/horizontal-gardens/module-parts.jpg
+    caption: 모듈 부품 · 물방울 형상과 금속 봉(제작·조립 단계)
+    caption_en: Module parts · drop forms and metal rods (fabrication and assembly)
   - image: /img/projects/horizontal-gardens/module-day-1.jpg
     caption: 모듈 디테일 · 233개의 물방울 형상(주간)
     caption_en: Module detail · the 233 drop forms (day)
-  - image: /img/projects/horizontal-gardens/module-day-2.jpg
-    caption: 모듈 디테일 · 금속 가지와 기단(주간)
-    caption_en: Module detail · metal stems and plinth (day)
   - image: /img/projects/horizontal-gardens/module-night-1.jpg
     caption: 모듈 디테일 · 도금 표면의 반사(야간)
     caption_en: Module detail · reflections on the plated surface (night)
