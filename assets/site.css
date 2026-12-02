@@ -406,7 +406,7 @@ section{padding-block:clamp(72px,11vw,150px)}
 .case-figs.results .case-fig:first-child{grid-column:1/-1}
 @media (max-width:640px){.case-figs{grid-template-columns:1fr}}
 /* results: one card per artist, photos slide inside the card */
-.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,36px) clamp(14px,1.8vw,26px);margin-top:36px}
+.rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2.2vw,32px);margin-top:36px}
 .case-figs+.rcards{margin-top:clamp(22px,2.6vw,36px)}
 .rcard{margin:0;min-width:0}
 .rslides{display:flex;aspect-ratio:4/3;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--paper-2)}
@@ -418,7 +418,7 @@ section{padding-block:clamp(72px,11vw,150px)}
 .rnav button:hover:not(:disabled){background:var(--black);color:var(--paper)}
 .rnav button:disabled{opacity:.3;cursor:default}
 .rcard figcaption{margin-top:8px;font-size:14px;line-height:1.45}
-@media (max-width:900px){.rcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.rcards{grid-template-columns:1fr}}
 /* case study visuals shared by every case: key figures, location diagram, scale diagram, day / night pair */
 .case-stats-wrap{padding-top:clamp(32px,4vw,56px)}
 .case-stats-wrap .case-stats{margin:0}

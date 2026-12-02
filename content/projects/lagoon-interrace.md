@@ -193,109 +193,286 @@ specs:
   role_en: A family group set along the walking path that adds a warm scene
 specs_note: 전체 13점 중 작가별 1점. 규격은 2024년 심의 계획 기준이며, 자연의 소리 SC25는 최종 규격이다.
 results:
-- image: /img/projects/lagoon-interrace/result-01.jpg
-  caption: 시화호 방향, 2025
-  caption_en: Towards Sihwa Lake, 2025
-- image: /img/projects/lagoon-interrace/result-02.jpg
-  caption: 1층 건축 입면 앞 녹지, 2025
-  caption_en: Lawn in front of the facade, ground floor, 2025
-- image: /img/projects/lagoon-interrace/result-03.jpg
-  caption: 1층 수경공간, 2025
-  caption_en: Water feature, ground floor, 2025
-- image: /img/projects/lagoon-interrace/result-04.jpg
-  caption: 1층 녹지, 2025
-  caption_en: Lawn, ground floor, 2025
-- image: /img/projects/lagoon-interrace/result-05.jpg
-  caption: 근접, 2025
-  caption_en: Detail, 2025
 - image: /img/projects/lagoon-interrace/byoungjin-1.jpg
   group: 김병진
-  caption: 김병진 「시화, 물가를 열다」
-  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront
+  caption: 김병진 「시화, 물가를 열다」 · 설치 사진
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront · Installed
 - image: /img/projects/lagoon-interrace/byoungjin-2.jpg
   group: 김병진
-  caption: 김병진 「시화, 물가를 열다」
-  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront
+  caption: 김병진 「시화, 물가를 열다」 · 설치 사진
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront · Installed
+- image: /img/projects/lagoon-interrace/render-byoungjin-1.jpg
+  group: 김병진
+  caption: 김병진 「시화, 물가를 열다」 · 심의 투시도(근경)
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-byoungjin-2.jpg
+  group: 김병진
+  caption: 김병진 「시화, 물가를 열다」 · 심의 투시도(원경)
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-byoungjin-3.jpg
+  group: 김병진
+  caption: 김병진 「시화, 물가를 열다」 · 심의 투시도(야경)
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-byoungjin-4.jpg
+  group: 김병진
+  caption: 김병진 「시화, 물가를 열다」 · 심의 투시도(야경)
+  caption_en: Kim Byoungjin, Sihwa, Opening the Waterfront · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/taein-1.jpg
   group: 김태인
-  caption: 김태인 「우연한 팽창 - 공존」
-  caption_en: Kim Taein, Accidental Expansion – Coexistence
+  caption: 김태인 「우연한 팽창 - 공존」 · 설치 사진
+  caption_en: Kim Taein, Accidental Expansion – Coexistence · Installed
 - image: /img/projects/lagoon-interrace/taein-2.jpg
   group: 김태인
-  caption: 김태인 「우연한 팽창 - 공존」
-  caption_en: Kim Taein, Accidental Expansion – Coexistence
+  caption: 김태인 「우연한 팽창 - 공존」 · 설치 사진
+  caption_en: Kim Taein, Accidental Expansion – Coexistence · Installed
+- image: /img/projects/lagoon-interrace/render-taein-1.jpg
+  group: 김태인
+  caption: 김태인 「우연한 팽창 - 공존」 · 심의 투시도(근경)
+  caption_en: Kim Taein, Accidental Expansion – Coexistence · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-taein-2.jpg
+  group: 김태인
+  caption: 김태인 「우연한 팽창 - 공존」 · 심의 투시도(부분)
+  caption_en: Kim Taein, Accidental Expansion – Coexistence · Rendering from the review document (detail)
+- image: /img/projects/lagoon-interrace/render-taein-3.jpg
+  group: 김태인
+  caption: 김태인 「우연한 팽창 - 공존」 · 심의 투시도(원경)
+  caption_en: Kim Taein, Accidental Expansion – Coexistence · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-taein-4.jpg
+  group: 김태인
+  caption: 김태인 「우연한 팽창 - 공존」 · 심의 투시도(야경)
+  caption_en: Kim Taein, Accidental Expansion – Coexistence · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/hyungwook-1.jpg
   group: 이형욱
-  caption: 이형욱 「Phenomenon」
-  caption_en: Lee Hyungwook, Phenomenon
+  caption: 이형욱 「Phenomenon」 · 설치 사진
+  caption_en: Lee Hyungwook, Phenomenon · Installed
 - image: /img/projects/lagoon-interrace/hyungwook-2.jpg
   group: 이형욱
-  caption: 이형욱 「Phenomenon」
-  caption_en: Lee Hyungwook, Phenomenon
+  caption: 이형욱 「Phenomenon」 · 설치 사진
+  caption_en: Lee Hyungwook, Phenomenon · Installed
+- image: /img/projects/lagoon-interrace/render-hyungwook-1.jpg
+  group: 이형욱
+  caption: 이형욱 「Phenomenon」 · 심의 투시도(근경)
+  caption_en: Lee Hyungwook, Phenomenon · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-hyungwook-2.jpg
+  group: 이형욱
+  caption: 이형욱 「Phenomenon」 · 심의 투시도(원경)
+  caption_en: Lee Hyungwook, Phenomenon · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-hyungwook-3.jpg
+  group: 이형욱
+  caption: 이형욱 「Phenomenon」 · 심의 투시도(야경)
+  caption_en: Lee Hyungwook, Phenomenon · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-hyungwook-4.jpg
+  group: 이형욱
+  caption: 이형욱 「Phenomenon」 · 심의 투시도(야경)
+  caption_en: Lee Hyungwook, Phenomenon · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/taeho-1.jpg
   group: 김태호
-  caption: 김태호 「Forest of Dreams」
-  caption_en: Kim Taeho, Forest of Dreams
+  caption: 김태호 「Forest of Dreams」 · 설치 사진
+  caption_en: Kim Taeho, Forest of Dreams · Installed
 - image: /img/projects/lagoon-interrace/taeho-2.jpg
   group: 김태호
-  caption: 김태호 「Forest of Dreams」
-  caption_en: Kim Taeho, Forest of Dreams
+  caption: 김태호 「Forest of Dreams」 · 설치 사진
+  caption_en: Kim Taeho, Forest of Dreams · Installed
+- image: /img/projects/lagoon-interrace/render-taeho-1.jpg
+  group: 김태호
+  caption: 김태호 「Forest of Dreams」 · 심의 투시도(근경)
+  caption_en: Kim Taeho, Forest of Dreams · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-taeho-2.jpg
+  group: 김태호
+  caption: 김태호 「Forest of Dreams」 · 심의 투시도(근경)
+  caption_en: Kim Taeho, Forest of Dreams · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-taeho-3.jpg
+  group: 김태호
+  caption: 김태호 「Forest of Dreams」 · 심의 투시도(원경)
+  caption_en: Kim Taeho, Forest of Dreams · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-taeho-4.jpg
+  group: 김태호
+  caption: 김태호 「Forest of Dreams」 · 심의 투시도(야경)
+  caption_en: Kim Taeho, Forest of Dreams · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/hoseon-1.jpg
   group: 어호선
-  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」
-  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」 · 설치 사진
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream · Installed
 - image: /img/projects/lagoon-interrace/hoseon-2.jpg
   group: 어호선
-  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」
-  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」 · 설치 사진
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream · Installed
+- image: /img/projects/lagoon-interrace/render-hoseon-1.jpg
+  group: 어호선
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」 · 심의 투시도(근경)
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-hoseon-2.jpg
+  group: 어호선
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」 · 심의 투시도(원경)
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-hoseon-3.jpg
+  group: 어호선
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」 · 심의 투시도(야경)
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-hoseon-4.jpg
+  group: 어호선
+  caption: 어호선 「Dream fine tree - 꿈결처럼 스며들다」 · 심의 투시도(야경)
+  caption_en: Eo Hoseon, Dream Fine Tree – Seeping In Like a Dream · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/sungok-1.jpg
   group: 이성옥
-  caption: 이성옥 「자연의 소리 SC25 · SG25」
-  caption_en: Lee Sungok, Sound of Nature SC25 · SG25
+  caption: 이성옥 「자연의 소리 SC25 · SG25」 · 설치 사진
+  caption_en: Lee Sungok, Sound of Nature SC25 · SG25 · Installed
 - image: /img/projects/lagoon-interrace/sungok-2.jpg
   group: 이성옥
-  caption: 이성옥 「자연의 소리 SC25 · SG25」
-  caption_en: Lee Sungok, Sound of Nature SC25 · SG25
+  caption: 이성옥 「자연의 소리 SC25 · SG25」 · 설치 사진
+  caption_en: Lee Sungok, Sound of Nature SC25 · SG25 · Installed
+- image: /img/projects/lagoon-interrace/render-sungok-1.jpg
+  group: 이성옥
+  caption: 이성옥 「자연의 소리 SC25」 · 심의 투시도(근경)
+  caption_en: Lee Sungok, Sound of Nature SC25 · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-sungok-2.jpg
+  group: 이성옥
+  caption: 이성옥 「자연의 소리 SC25」 · 심의 투시도(원경)
+  caption_en: Lee Sungok, Sound of Nature SC25 · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-sungok-3.jpg
+  group: 이성옥
+  caption: 이성옥 「자연의 소리 SC25」 · 심의 투시도(야경)
+  caption_en: Lee Sungok, Sound of Nature SC25 · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-sungok-4.jpg
+  group: 이성옥
+  caption: 이성옥 「자연의 소리 SG25」 · 심의 투시도(야경)
+  caption_en: Lee Sungok, Sound of Nature SG25 · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/dohoon-1.jpg
   group: 김도훈
-  caption: 김도훈 「Crystal gate」
-  caption_en: Kim Dohoon, Crystal gate
+  caption: 김도훈 「Crystal gate」 · 설치 사진
+  caption_en: Kim Dohoon, Crystal gate · Installed
 - image: /img/projects/lagoon-interrace/dohoon-2.jpg
   group: 김도훈
-  caption: 김도훈 「Crystal gate」, 중정 전경
-  caption_en: Kim Dohoon, Crystal gate, courtyard view
+  caption: 김도훈 「Crystal gate」 · 설치 사진
+  caption_en: Kim Dohoon, Crystal gate · Installed
+- image: /img/projects/lagoon-interrace/render-dohoon-crystal-1.jpg
+  group: 김도훈
+  caption: 김도훈 「Crystal gate」 · 심의 투시도(근경)
+  caption_en: Kim Dohoon, Crystal gate · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-dohoon-crystal-2.jpg
+  group: 김도훈
+  caption: 김도훈 「Crystal gate」 · 심의 투시도(부분)
+  caption_en: Kim Dohoon, Crystal gate · Rendering from the review document (detail)
+- image: /img/projects/lagoon-interrace/render-dohoon-crystal-3.jpg
+  group: 김도훈
+  caption: 김도훈 「Crystal gate」 · 심의 투시도(원경)
+  caption_en: Kim Dohoon, Crystal gate · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-dohoon-crystal-4.jpg
+  group: 김도훈
+  caption: 김도훈 「Crystal gate」 · 심의 투시도(야경)
+  caption_en: Kim Dohoon, Crystal gate · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-dohoon-infinite-1.jpg
+  group: 김도훈
+  caption: 김도훈 「무한의 선」 · 심의 투시도(근경)
+  caption_en: Kim Dohoon, Infinite Line · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-dohoon-infinite-2.jpg
+  group: 김도훈
+  caption: 김도훈 「무한의 선」 · 심의 투시도(원경)
+  caption_en: Kim Dohoon, Infinite Line · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-dohoon-infinite-3.jpg
+  group: 김도훈
+  caption: 김도훈 「무한의 선」 · 심의 투시도(야경)
+  caption_en: Kim Dohoon, Infinite Line · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/chankeol-1.jpg
   group: 박찬걸
-  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」
-  caption_en: Park Chankeol, Slice Image 'Louie and Louise'
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」 · 설치 사진
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise' · Installed
 - image: /img/projects/lagoon-interrace/chankeol-2.jpg
   group: 박찬걸
-  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」
-  caption_en: Park Chankeol, Slice Image 'Louie and Louise'
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」 · 설치 사진
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise' · Installed
+- image: /img/projects/lagoon-interrace/render-chankeol-1.jpg
+  group: 박찬걸
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」 · 심의 투시도(근경)
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise' · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-chankeol-2.jpg
+  group: 박찬걸
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」 · 심의 투시도(원경)
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise' · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-chankeol-3.jpg
+  group: 박찬걸
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」 · 심의 투시도(야경)
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise' · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-chankeol-4.jpg
+  group: 박찬걸
+  caption: 박찬걸 「슬라이스 이미지 '루이와 루이스'」 · 심의 투시도(야경)
+  caption_en: Park Chankeol, Slice Image 'Louie and Louise' · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/chigyu-1.jpg
   group: 권치규
-  caption: 권치규 「Resilience-Promise」
-  caption_en: Kwon Chi-gyu, Resilience-Promise
+  caption: 권치규 「Resilience-Promise」 · 설치 사진
+  caption_en: Kwon Chi-gyu, Resilience-Promise · Installed
 - image: /img/projects/lagoon-interrace/chigyu-2.jpg
   group: 권치규
-  caption: 권치규 「서정적 풍경 – 미루나무와 느티나무」
-  caption_en: Kwon Chi-gyu, Lyrical Landscape – Poplar and Zelkova
+  caption: 권치규 「서정적 풍경 – 미루나무와 느티나무」 · 설치 사진
+  caption_en: Kwon Chi-gyu, Lyrical Landscape – Poplar and Zelkova · Installed
+- image: /img/projects/lagoon-interrace/render-chigyu-rp-1.jpg
+  group: 권치규
+  caption: 권치규 「Resilience-Promise」 · 심의 투시도(근경)
+  caption_en: Kwon Chi-gyu, Resilience-Promise · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-chigyu-rp-2.jpg
+  group: 권치규
+  caption: 권치규 「Resilience-Promise」 · 심의 투시도(야경)
+  caption_en: Kwon Chi-gyu, Resilience-Promise · Rendering from the review document (night view)
+- image: /img/projects/lagoon-interrace/render-chigyu-lyric-1.jpg
+  group: 권치규
+  caption: 권치규 「서정적 풍경 – 미루나무와 느티나무」 · 심의 투시도(근경)
+  caption_en: Kwon Chi-gyu, Lyrical Landscape – Poplar and Zelkova · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-chigyu-lyric-2.jpg
+  group: 권치규
+  caption: 권치규 「서정적 풍경 – 미루나무와 느티나무」 · 심의 투시도(원경)
+  caption_en: Kwon Chi-gyu, Lyrical Landscape – Poplar and Zelkova · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-chigyu-lyric-3.jpg
+  group: 권치규
+  caption: 권치규 「서정적 풍경 – 미루나무와 느티나무」 · 심의 투시도(야경)
+  caption_en: Kwon Chi-gyu, Lyrical Landscape – Poplar and Zelkova · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/sungha-1.jpg
   group: 박성하
-  caption: 박성하 「앞으로, 희망으로!」
-  caption_en: Park Sungha, Forward, to Hope!
+  caption: 박성하 「앞으로, 희망으로!」 · 설치 사진
+  caption_en: Park Sungha, Forward, to Hope! · Installed
 - image: /img/projects/lagoon-interrace/sungha-2.jpg
   group: 박성하
-  caption: 박성하 「앞으로, 희망으로!」
-  caption_en: Park Sungha, Forward, to Hope!
+  caption: 박성하 「앞으로, 희망으로!」 · 설치 사진
+  caption_en: Park Sungha, Forward, to Hope! · Installed
+- image: /img/projects/lagoon-interrace/render-sungha-1.jpg
+  group: 박성하
+  caption: 박성하 「앞으로, 희망으로!」 · 심의 투시도(근경)
+  caption_en: Park Sungha, Forward, to Hope! · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-sungha-2.jpg
+  group: 박성하
+  caption: 박성하 「앞으로, 희망으로!」 · 심의 투시도(근경)
+  caption_en: Park Sungha, Forward, to Hope! · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-sungha-3.jpg
+  group: 박성하
+  caption: 박성하 「앞으로, 희망으로!」 · 심의 투시도(원경)
+  caption_en: Park Sungha, Forward, to Hope! · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-sungha-4.jpg
+  group: 박성하
+  caption: 박성하 「앞으로, 희망으로!」 · 심의 투시도(야경)
+  caption_en: Park Sungha, Forward, to Hope! · Rendering from the review document (night view)
 - image: /img/projects/lagoon-interrace/byoungkyu-1.jpg
   group: 김병규
-  caption: 김병규 「Drawing family - 행복」
-  caption_en: Kim Byoungkyu, Drawing Family – Happiness
+  caption: 김병규 「Drawing family - 행복」 · 설치 사진
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness · Installed
 - image: /img/projects/lagoon-interrace/byoungkyu-2.jpg
   group: 김병규
-  caption: 김병규 「Drawing family - 행복」
-  caption_en: Kim Byoungkyu, Drawing Family – Happiness
+  caption: 김병규 「Drawing family - 행복」 · 설치 사진
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness · Installed
+- image: /img/projects/lagoon-interrace/render-byoungkyu-1.jpg
+  group: 김병규
+  caption: 김병규 「Drawing family - 행복」 · 심의 투시도(근경)
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness · Rendering from the review document (near view)
+- image: /img/projects/lagoon-interrace/render-byoungkyu-2.jpg
+  group: 김병규
+  caption: 김병규 「Drawing family - 행복」 · 심의 투시도(원경)
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-byoungkyu-3.jpg
+  group: 김병규
+  caption: 김병규 「Drawing family - 행복」 · 심의 투시도(원경)
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness · Rendering from the review document (distant view)
+- image: /img/projects/lagoon-interrace/render-byoungkyu-4.jpg
+  group: 김병규
+  caption: 김병규 「Drawing family - 행복」 · 심의 투시도(야경)
+  caption_en: Kim Byoungkyu, Drawing Family – Happiness · Rendering from the review document (night view)
 en:
   facts_source: Architectural artwork review document (2024) · checked Nov 2026
   key_figure: 49F · 9 buildings
