@@ -42,6 +42,11 @@ stations:
   name_en: Sangil-dong Stn.
   lat: 37.55677
   lng: 127.16678
+day_night:
+  day: /img/projects/horizontal-gardens/day-side.jpg
+  night: /img/projects/horizontal-gardens/night-wide.jpg
+  caption: 같은 작품의 주간과 야간. 밤에는 기단 윗면의 조명이 작품을 비춘다.
+  caption_en: The same work by day and by night. After dark, lights on top of the plinth light the work.
 site_tags:
 - 보행로 면
 - 고층 입면 앞
@@ -123,17 +128,8 @@ drawings:
   caption_en: Plan (mm)
 results:
 - image: /img/projects/horizontal-gardens/night-portrait.jpg
-  group: 김병호
-  caption: 김병호 「233개의 수평정원」 · 설치 사진(야간)
-  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Night)
-- image: /img/projects/horizontal-gardens/day-side.jpg
-  group: 김병호
-  caption: 김병호 「233개의 수평정원」 · 설치 사진(주간)
-  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Day)
-- image: /img/projects/horizontal-gardens/night-wide.jpg
-  group: 김병호
-  caption: 김병호 「233개의 수평정원」 · 설치 사진(야간 전경)
-  caption_en: Kim Byoungho, 233 Horizontal Gardens · Installed (Night view)
+  caption: 야간, 2024
+  caption_en: Night, 2024
 - image: /img/projects/horizontal-gardens/night-street.jpg
   group: 김병호
   caption: 김병호 「233개의 수평정원」 · 설치 사진(야간, 도로변)

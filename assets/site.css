@@ -484,6 +484,7 @@ section{padding-block:clamp(72px,11vw,150px)}
 .case-sub{margin-top:clamp(48px,6vw,80px)}
 .case-subh{margin:0 0 14px;font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.02em}
 .case-subh.first{margin-top:0}
+.case-subh.more-h{margin-top:clamp(40px,5vw,72px);margin-bottom:0}
 .case-sub .case-figs{margin-top:32px}
 .case-figs>.case-fig:only-child{grid-column:1/-1}
 .case-tagline{margin:18px 0 0;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.02em;max-width:28em}

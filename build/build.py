@@ -684,6 +684,8 @@ def case_page(i, p):
     rt, ri = L(p, 'result_title'), L(p, 'result_intro')
     res_html = ((f'<h3 class="case-subh first">{E(rt)}</h3>' if rt else '') + (f'<p class="case-intro">{E(ri)}</p>' if ri else '')
                 + case_daynight(p) + (f'<div class="case-figs results">{res}</div>' if res else '')
+                # when the headline photos come first, the artist cards follow as a "more photos" gallery
+                + (f'<h3 class="case-subh more-h">{U("더보기", "More")}</h3>' if cards and (res or case_daynight(p)) else '')
                 + (f'<div class="rcards">{cards}</div>' if cards else ''))
 
     phases = p.get('phases') or SITE.get('case_phases') or []
