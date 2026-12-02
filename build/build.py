@@ -659,7 +659,10 @@ def case_page(i, p):
     tech = (p.get('tech_en') if EN() else p.get('tech')) or p.get('tech') or []
     tech_html = (f'<div class="cblock"><h3>{U("핵심 기술 요소", "Key technical elements")}</h3><ul class="loc-tags tech">'
                  + ''.join(f'<li>{E(str(t))}</li>' for t in tech) + '</ul></div>') if tech else ''
-    spec_html = spec_main + tech_html + (f'<p class="case-intro">{T(L(p, "specs_note"))}</p>' if L(p, 'specs_note') else '') + case_scale(p)
+    # `drawings` (the review document's own elevation / plan, with dimensions) replace the generated scale diagram
+    draw_figs = ''.join(f'<figure class="case-fig drawing"><img src="{E(img(x.get("image")))}" alt="{E(LI(x, "caption"))}" loading="lazy"><figcaption>{E(LI(x, "caption"))}</figcaption></figure>'
+                        for x in (p.get('drawings') or []) if x.get('image'))
+    spec_html = spec_main + tech_html + (f'<p class="case-intro">{T(L(p, "specs_note"))}</p>' if L(p, 'specs_note') else '') + (f'<div class="drawings">{draw_figs}</div>' if draw_figs else case_scale(p))
 
     # result photos: loose ones keep the two-column grid; photos with the same `group` (one artist) share one card with a small slider
     rs = [x for x in (p.get('results') or []) if x.get('image')]

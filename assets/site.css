@@ -421,6 +421,11 @@ section{padding-block:clamp(72px,11vw,150px)}
 .rcards>.rcard:only-child{grid-column:1/-1}
 .rcards>.rcard:only-child .rslides{aspect-ratio:3/2}
 @media (max-width:640px){.rcards{grid-template-columns:1fr}}
+/* drawings: the elevation and plan taken from the review document, on a light sheet */
+.drawings{display:grid;gap:clamp(18px,2.4vw,32px);margin-top:44px}
+.case-fig.drawing{margin:0;padding:clamp(12px,2vw,28px);background:#fff;border:1px solid var(--line)}
+.case-fig.drawing img{display:block;width:100%;height:auto;background:#fff}
+.case-fig.drawing figcaption{margin-top:12px}
 /* case study visuals shared by every case: key figures, location diagram, scale diagram, day / night pair */
 .case-stats-wrap{padding-top:clamp(32px,4vw,56px)}
 .case-stats-wrap .case-stats{margin:0}

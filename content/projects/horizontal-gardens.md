@@ -114,6 +114,13 @@ specs:
   lighting_en: Lights on top of the plinth
   role: 보행로에 면한 외부 광장에 수평적으로 펼쳐지는 대형 조형을 도입해 건축의 수직적 입면과 대비를 이루고, 사옥 전면에 상징적 경관을 형성한다.
   role_en: A large sculpture stretching horizontally across the plaza by the walkway contrasts with the building's vertical facade and gives the front of the headquarters a signature landscape.
+drawings:
+- image: /img/projects/horizontal-gardens/drawing-front.png
+  caption: '정면도 (단위: mm)'
+  caption_en: Front elevation (mm)
+- image: /img/projects/horizontal-gardens/drawing-plan.png
+  caption: '평면도 (단위: mm)'
+  caption_en: Plan (mm)
 results:
 - image: /img/projects/horizontal-gardens/night-portrait.jpg
   group: 김병호
@@ -220,9 +227,9 @@ site_more:
   - image: /img/projects/horizontal-gardens/render-far-day.jpg
     caption: 건축물 전경 · 심의 투시도(원경, 주간)
     caption_en: View of the building · rendering from the review document (distant, day)
-  - image: /img/projects/horizontal-gardens/view-plan.jpg
-    caption: 작품 평면 · 심의 렌더
-    caption_en: Plan of the work · rendering from the review document
+  - image: /img/projects/horizontal-gardens/site-plan.jpg
+    caption: 건축물 배치도 · 작품 위치(기존 환기구 기단)
+    caption_en: Site plan of the building and the position of the work
 direction:
   label: 아트 디렉팅 및 작가 선정
   label_en: Art direction and artist

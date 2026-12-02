@@ -355,6 +355,14 @@ content:
           - { name: lighting_en, label: 조명 (영문), type: string }
           - { name: size_pending, label: "규격 확인 중 (켜면 규격을 숨김)", type: boolean }
       - { name: specs_note, label: 작품 사양 설명, type: text }
+      - name: drawings
+        label: "작품 도면 (있으면 규격 도식 대신 표시: 정면도·평면도 등)"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: 도면 이미지, type: image }
+          - { name: caption, label: 캡션, type: string }
+          - { name: caption_en, label: 캡션 (영문), type: string }
       - name: results
         label: 결과 사진
         type: object
