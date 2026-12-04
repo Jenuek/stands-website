@@ -685,3 +685,14 @@ fieldset.field{border:0;padding:0;margin:0}
   .reveal{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
+
+/* process and strategy tables use the full width, with the label above (not beside) them */
+.case-sec .two-col.wide{grid-template-columns:1fr;gap:28px}
+.case-sec .two-col.wide .case-intro{max-width:46em}
+.wide .phase ol li{grid-template-columns:44px minmax(0,1fr)}
+.wide .phase h3{font-size:20px}
+.wide .phase ol{font-size:15.5px;gap:14px}
+.wide .phase .out{font-size:14.5px}
+.wide .dcard{grid-template-columns:200px minmax(0,1fr) 40px minmax(0,1.5fr);gap:24px}
+.wide .dcond p,.wide .ddec p{font-size:16px}
+@media (max-width:760px){.wide .dcard{grid-template-columns:1fr}.wide .phase ol li{grid-template-columns:34px minmax(0,1fr)}}

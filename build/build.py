@@ -605,8 +605,8 @@ def case_page(i, p):
         arts_html = ', '.join(names) or E(str(p.get('artist') or ''))
     head_meta = ' · '.join(x for x in (L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')) if x)
 
-    def sec(n, label_ko, label_en, inner):
-        return (f'<section class="case-sec"><div class="wrap two-col"><span class="eyebrow">{n:02d} · {U(label_ko, label_en)}</span>'
+    def sec(n, label_ko, label_en, inner, wide=False):
+        return (f'<section class="case-sec"><div class="wrap two-col{" wide" if wide else ""}"><span class="eyebrow">{n:02d} · {U(label_ko, label_en)}</span>'
                 f'<div>{inner}</div></div></section>') if inner else ''
 
     # project data: building facts and artwork / scope facts as two groups
@@ -736,7 +736,7 @@ def case_page(i, p):
     for ko, en, inner in blocks:
         if inner:
             n += 1
-            secs += sec(n, ko, en, inner)
+            secs += sec(n, ko, en, inner, wide=ko in ('큐레이션 전략', '프로젝트 수행 범위'))
     cap = L(p, 'cover_caption')
     credit = L(p, 'credit')
     others = [q for q in PROJECTS if q is not p and not q.get('map_only')]
