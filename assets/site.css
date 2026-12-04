@@ -521,8 +521,8 @@ html[lang="ko"] .card .meta{text-transform:none}
 .facts-groups .case-facts{grid-template-columns:110px minmax(0,1fr)}
 @media (max-width:900px){.facts-groups{grid-template-columns:1fr}}
 .decisions{list-style:none;margin:0;padding:0;border-top:2px solid var(--black)}
-.dcard{--ln:26px;display:grid;grid-template-columns:116px minmax(0,1fr) 28px minmax(0,1.3fr);gap:0 18px;padding:24px 0 26px;border-bottom:1px solid var(--line);align-items:start}
-.dhead{display:flex;flex-direction:column;gap:0;align-items:flex-start}
+.dcard{--ln:26px;display:grid;grid-template-columns:168px minmax(0,1fr) 28px minmax(0,1.3fr);gap:0 18px;padding:24px 0 26px;border-bottom:1px solid var(--line);align-items:start}
+.dhead{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 6px;align-items:baseline}
 .dcols{padding:12px 0 10px;border-bottom:1px solid var(--black)}
 .dcols .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dkind{font-size:15px;font-weight:700;line-height:var(--ln);word-break:keep-all;text-wrap:balance}
@@ -686,3 +686,4 @@ fieldset.field{border:0;padding:0;margin:0}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
 
+.dcols .meta:first-child{padding-left:32px}@media (max-width:760px){.dcols .meta:first-child{padding-left:0}}
