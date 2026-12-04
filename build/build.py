@@ -960,7 +960,7 @@ def build_lang():
     # artists
     artists = f'''<div class="page-head"><div class="wrap"><span class="eyebrow">Artists</span><h1>Artists</h1>
 <p class="lead">{T(L(PG, 'artists_lead'))}</p></div></div>
-<section><div class="wrap"><div class="artist-spreads">{''.join(artist_spread(a, k) for k, a in enumerate(ARTISTS, 1))}</div></div></section>'''
+<section><div class="wrap"><div class="artist-spreads">{''.join(artist_spread(a, k) for k, a in enumerate(ARTISTS, 1))}<p class="artists-soon"><span class="meta">Coming soon</span>{E(L(PG, 'artists_soon') or U('더 많은 작가가 업데이트될 예정입니다.', 'More artists will be added soon.'))}</p></div></div></section>'''
     page('artists.html', 'Artists', U('STANDS 작가.', 'Artists of STANDS.'), 'artists.html', artists)
 
     for a in ARTISTS:

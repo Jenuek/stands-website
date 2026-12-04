@@ -696,3 +696,7 @@ fieldset.field{border:0;padding:0;margin:0}
 .phase ol li .meta{line-height:var(--ln)}
 .phase .out{border-top:0}
 @media (max-width:1100px){.phase{grid-row:auto!important}.phase ol li,.phase .out{grid-row:auto!important}.phase ol{display:flex;flex-direction:column}.phase{grid-template-rows:none;display:flex;flex-direction:column}.phase .out{margin-top:auto}}
+
+/* artists page: closing note after the last artist */
+.artists-soon{margin:clamp(32px,4vw,56px) 0 0;padding:22px 0;border-top:2px solid var(--black);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:16px;color:#3A393E}
+.artists-soon .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}

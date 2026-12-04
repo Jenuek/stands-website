@@ -41,7 +41,7 @@ history:
   place_en: Busan
 order: 5
 sample: false
-hidden: false
+hidden: true
 en:
   quote: The artist's own sentence goes here.
   note: 'A short STANDS note on the artist goes here: the character of the work and the spaces it suits, in three or four sentences.'

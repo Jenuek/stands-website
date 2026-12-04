@@ -88,6 +88,7 @@ content:
         fields:
           - { name: projects_lead, label: Projects 페이지 안내, type: text }
           - { name: artists_lead, label: Artists 페이지 안내, type: text }
+          - { name: artists_soon, label: Artists 목록 끝 안내 문구 (비우면 기본 문구), type: string }
           - { name: editorial_lead, label: Editorial 페이지 안내, type: text }
           - name: en
             label: 영문 (English)
