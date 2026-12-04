@@ -17,6 +17,7 @@ desc:
 - "<황소 - 유토피아>는 인간에게 오랫동안 사랑 받아 온 ‘황소’를 어린아이가 그린 크레파스 그림과도 같은 강한 색채로 형상화 하여 생활공간의 활기와 긍정의 에너지를 표현한 작품이다."
 artist: content/artists/artist-03.md
 place_type: "업무시설"
+cover: "/img/projects/lagoon-tower/main.jpg"
 facts:
   building: "라군타워"
   location: "경기 안산시 단원구 성곡동 838"

@@ -18,6 +18,7 @@ desc:
 artist: "안경진"
 place_type: "공동주택"
 cover: "/img/projects/jangwi-art-forest/main.jpg"
+cover_focus: "50% 55%"
 facts:
   building: "상월곡역 장위아트포레"
   location: "서울시 성북구 석관동 338-18"

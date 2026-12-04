@@ -18,6 +18,7 @@ desc:
 artist: "김경민"
 place_type: "판매시설"
 cover: "/img/projects/asan-onyang-hanaro-mart/main.jpg"
+cover_focus: "50% 40%"
 facts:
   building: "온양농협 하나로마트 이순신점"
   location: "충청남도 아산시 용화동 111-1"

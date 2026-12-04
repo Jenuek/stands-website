@@ -388,6 +388,7 @@ def map_section():
                     'source': L(p, 'facts_source'),
                     # the work's own notes (install date, size, material, description); English pages use only the English text
                     'installed': str(p.get('installed') or ''),
+                    'focus': str(p.get('cover_focus') or ''),
                     'size': str(((p.get('en') or {}).get('size') if EN() else p.get('size')) or '') if (p.get('map_only') and p.get('installed')) else '',
                     'material': str(((p.get('en') or {}).get('material') if EN() else p.get('material')) or ''),
                     'desc': [str(x) for x in (((p.get('en') or {}).get('desc') if EN() else p.get('desc')) or [])],
