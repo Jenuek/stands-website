@@ -388,7 +388,7 @@ def map_section():
                     'group': g, 'groupLabel': gl, 'img': img(p.get('cover')), 'case': bool(p.get('case_study')),
                     'building': fact(p, 'building'), 'use': fact(p, 'use'), 'scale': fact(p, 'scale') or fact(p, 'area'),
                     'context': fact(p, 'context'), 'station': fact(p, 'station'), 'completed': fact(p, 'completed'),
-                    'tags': [str(x) for x in (p.get('site_tags_en') if EN() else p.get('site_tags')) or (p.get('site_tags') or [])],
+                    'tags': [U(c[1], c[2]) for c in site_cats(p)], 'cats': [c[0] for c in site_cats(p)],
                     'source': L(p, 'facts_source'),
                     # the work's own notes (install date, size, material, description); English pages use only the English text
                     'installed': str(p.get('installed') or ''),
@@ -405,15 +405,11 @@ def map_section():
             groups.append((x['group'], x['groupLabel']))
     chips = f'<button class="chip" type="button" data-mfilter="all" aria-pressed="true">{U("전체", "All")}</button>' + ''.join(
         f'<button class="chip" type="button" data-mfilter="{g}" aria-pressed="false">{E(l)}</button>' for g, l in groups)
-    # location tags, in order of first appearance; a second row of chips that combines with the place type
-    tags = []
-    for x in pts:
-        for tg in x['tags']:
-            if tg not in tags:
-                tags.append(tg)
+    # setting chips: the fixed categories that at least one entry uses
+    used = {k for x in pts for k in x['cats']}
     tag_html = (f'<div class="filters pmap-tags-f" role="group" aria-label="{U("입지", "Setting")}"><span class="k">{U("입지", "Setting")}</span>'
-                + ''.join(f'<button class="chip sm" type="button" data-mtag="{E(tg)}" aria-pressed="false">{E(tg)}</button>' for tg in tags)
-                + '</div>') if tags else ''
+                + ''.join(f'<button class="chip sm" type="button" data-mtag="{c[0]}" aria-pressed="false">{E(U(c[1], c[2]))}</button>' for c in SITE_CATS if c[0] in used)
+                + '</div>') if used else ''
     data = json.dumps(pts, ensure_ascii=False).replace('</', '<\\/')
     i18n = json.dumps({'view': U('사례 보기', 'View case'), 'work': U('작품', 'Work'), 'use': U('용도', 'Use'),
                        'scale': U('규모', 'Scale'), 'context': U('입지', 'Setting'), 'station': U('교통', 'Transit'),
@@ -570,6 +566,17 @@ def case_daynight(p):
     return (f'<figure class="case-fig daynight"><div class="dn"><div><img src="{E(img(dn["day"]))}" alt="" loading="lazy"><span>{U("주간", "Day")}</span></div>'
             f'<div><img src="{E(img(dn["night"]))}" alt="" loading="lazy"><span>{U("야간", "Night")}</span></div></div>'
             f'{f"<figcaption>{E(cap)}</figcaption>" if cap else ""}</figure>')
+
+# map "setting" chips: a few fixed categories instead of every free-text site tag (the detailed tags stay in the content files)
+SITE_CATS = [
+    ('entry', '입구·광장', 'Entrance & plaza', ('건물 입구', '외부 광장', '고층 입면 앞')),
+    ('green', '조경·녹지', 'Landscape & green', ('건물 앞 조경', '건물 앞 녹지', '단지 내 녹지', '단지 정원', '단지 쉼터', '업무지구 녹지', '중정')),
+    ('walk', '보행·수변', 'Walkway & waterfront', ('보행로 면', '보행 중앙축', '수변 시야', '수경공간')),
+    ('indoor', '실내·로비', 'Interior & lobby', ('실내 벽면', '로비 벽면', '로비', '아트리움 벽면')),
+]
+def site_cats(p):
+    ko = {str(x) for x in (p.get('site_tags') or [])}
+    return [c for c in SITE_CATS if ko & set(c[3])]
 
 def case_decisions(p):
     """Conditions -> decisions: each card links one site condition (and how STANDS read it) to one decision about the work.

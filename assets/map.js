@@ -14,7 +14,7 @@
   var mobile = window.matchMedia ? matchMedia('(max-width: 860px)') : { matches: false };
 
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function shown() { return data.filter(function (d) { return (filter === 'all' || d.group === filter) && (!tag || (d.tags || []).indexOf(tag) > -1); }); }
+  function shown() { return data.filter(function (d) { return (filter === 'all' || d.group === filter) && (!tag || (d.cats || []).indexOf(tag) > -1); }); }
   function geo(items) {
     return { type: 'FeatureCollection', features: items.map(function (d) {
       return { type: 'Feature', geometry: { type: 'Point', coordinates: [d.lng, d.lat] },
