@@ -331,14 +331,18 @@ def page(name, title, desc, cur, body, extra_js='', og=None):
 # ---------------------------------------------------------------------------
 # cards
 # ---------------------------------------------------------------------------
+def meta_html(parts):
+    """A meta line: each part stays on one line, the line breaks only between parts."""
+    return ' · '.join(f'<span class="nb">{E(x)}</span>' for x in parts if x)
+
 def project_card(p):
     i = PROJECTS.index(p)
     typ = p.get('type', 'space')
-    meta = ' · '.join(x for x in (f'No.{i+1:03d}', type_name(typ), L(p, 'location'), L(p, 'size')) if x)
+    meta = meta_html((f'No.{i+1:03d}', type_name(typ), L(p, 'location'), L(p, 'size')))
     cover = img(p.get('cover'))
     ph = f'<img src="{E(cover)}" alt="" loading="lazy">' if cover else ''
     return (f'<a class="card" href="{p["_url"]}" data-type="{E(typ)}"><div class="ph">{ph}</div>'
-            f'<span class="meta">{E(meta)}</span><h3>{E(L(p, "title"))}{sample(p)}</h3></a>')
+            f'<span class="meta">{meta}</span><h3>{E(L(p, "title"))}{sample(p)}</h3></a>')
 
 def p_artists(p):
     """A project names one artist (`artist`) or several (`artists`, case studies)."""
@@ -431,7 +435,7 @@ def case_feature(p, n, total):
     tall = img(p.get('cover_tall'))  # optional portrait crop for phones
     cf = str(p.get('cover_focus') or '').strip()
     focus = f' style="object-position:{E(cf)}"' if re.fullmatch(r'\d{1,3}% \d{1,3}%', cf) else ''
-    meta = ' · '.join(x for x in (L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')) if x)
+    meta = meta_html((L(p, 'location'), str(p.get('year') or ''), L(p, 'place_type')))
     # cases sit side by side in tall frames, so the portrait photo (when there is one) is used everywhere
     pic = f'<picture><img src="{E(tall or cover)}" alt="{E(L(p, "title"))}"{"" if tall else focus} loading="lazy"></picture>' if cover else ''
     return (f'<a class="case-hero{" on" if n == 1 else ""}" href="{p["_url"]}"><div class="ph">{pic}</div>'
@@ -440,7 +444,7 @@ def case_feature(p, n, total):
             f'<span class="case-hero-no">{n:02d} / {total:02d}</span>'
             f'<span class="case-label">{U("STANDS 프로젝트", "STANDS Project")} · Case Study</span>'
             f'<h3{" class=" + chr(34) + "long" + chr(34) if len(L(p, "title")) > 10 else ""}>{E(L(p, "title"))}</h3>'
-            f'<div class="case-hero-foot"><span class="meta">{E(meta)}</span><span class="more">{U("사례 보기", "View case")}</span></div>'
+            f'<div class="case-hero-foot"><span class="meta">{meta}</span><span class="more">{U("사례 보기", "View case")}</span></div>'
             f'</div></div></a>')
 
 def case_stats(p):
