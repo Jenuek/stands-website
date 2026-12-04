@@ -1,7 +1,7 @@
 ---
 work: "피어오르다"
-lat: 37.6044
-lng: 127.0376
+lat: 37.60704
+lng: 127.03014
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "I hate morning"
-lat: 37.419
-lng: 126.989
+lat: 37.41606
+lng: 126.97856
 map_only: true
 title: "Artwork for an Office Site"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "비상의 나래"
-lat: 37.2966
-lng: 126.9928
+lat: 37.29489
+lng: 127.00814
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

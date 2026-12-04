@@ -1,7 +1,7 @@
 ---
 work: "Growing Gemstones"
-lat: 35.1759
-lng: 129.0867
+lat: 35.18769
+lng: 129.08069
 map_only: true
 title: "Sculpture for a Mixed-use Building"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "화려함의 단면 외"
-lat: 37.56688
-lng: 127.1578
+lat: 37.56681
+lng: 127.16156
 map_only: true
 title: "Artwork for an Office Site"
 sample: false

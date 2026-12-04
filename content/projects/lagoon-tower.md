@@ -1,7 +1,7 @@
 ---
 work: "황소-유토피아"
-lat: 37.3047
-lng: 126.7378
+lat: 37.30369
+lng: 126.73606
 map_only: true
 title: "Sculpture for an Office Site"
 sample: false

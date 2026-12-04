@@ -1,7 +1,7 @@
 ---
 work: "상상의 숲 - Dreaming Pine Tree"
-lat: 37.3977
-lng: 126.9226
+lat: 37.39256
+lng: 126.93156
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

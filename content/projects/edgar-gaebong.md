@@ -1,7 +1,7 @@
 ---
 work: "Imagine a spring"
-lat: 37.4946
-lng: 126.8562
+lat: 37.49511
+lng: 126.86039
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

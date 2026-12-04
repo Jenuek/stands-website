@@ -1,7 +1,7 @@
 ---
 work: "Imagine a spring 외 2점"
-lat: 37.4106
-lng: 126.9818
+lat: 37.41156
+lng: 126.98202
 map_only: true
 title: "Sculpture for an Officetel Building"
 sample: false

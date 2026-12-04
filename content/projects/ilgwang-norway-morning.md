@@ -1,7 +1,7 @@
 ---
 work: "Dream Cactus Garden"
-lat: 35.2633
-lng: 129.23464
+lat: 35.26639
+lng: 129.22992
 map_only: true
 title: "Sculpture for an Officetel Building"
 sample: false

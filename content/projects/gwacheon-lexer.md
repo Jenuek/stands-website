@@ -1,7 +1,7 @@
 ---
 work: "With us - 도시산책"
-lat: 37.415
-lng: 126.9825
+lat: 37.41399
+lng: 126.98148
 map_only: true
 title: "Sculpture for an Officetel Building"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "기도의 탑"
-lat: 36.6201
-lng: 127.4341
+lat: 36.61744
+lng: 127.42844
 map_only: true
 title: "Sculpture for a Mixed-use Building"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "꿈의 형태 / 호기심의 형태"
-lat: 37.1175
-lng: 126.914
+lat: 37.10194
+lng: 126.90269
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

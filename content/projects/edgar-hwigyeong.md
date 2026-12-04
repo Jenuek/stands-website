@@ -1,7 +1,7 @@
 ---
 work: "도시=인간"
-lat: 37.5877
-lng: 127.0653
+lat: 37.59066
+lng: 127.06127
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

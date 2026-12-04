@@ -1,7 +1,7 @@
 ---
 work: "기다림 (Waiting)"
-lat: 37.5557
-lng: 126.7931
+lat: 37.56144
+lng: 126.81505
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

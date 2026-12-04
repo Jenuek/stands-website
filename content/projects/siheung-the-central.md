@@ -1,7 +1,7 @@
 ---
 work: "트인 곳 - 생태의 역설"
-lat: 37.4551
-lng: 126.8013
+lat: 37.44364
+lng: 126.79158
 map_only: true
 title: "Artwork for an Officetel Building"
 sample: false

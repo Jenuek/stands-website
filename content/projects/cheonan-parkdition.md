@@ -1,7 +1,7 @@
 ---
 work: "가족"
-lat: 36.8243
-lng: 127.1179
+lat: 36.83256
+lng: 127.12694
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

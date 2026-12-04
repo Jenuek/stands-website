@@ -1,7 +1,7 @@
 ---
 work: "The Eternal Flame - Light in Light"
-lat: 37.6673
-lng: 127.0724
+lat: 37.67419
+lng: 127.05498
 map_only: true
 title: "Artwork for an Apartment Complex"
 sample: false

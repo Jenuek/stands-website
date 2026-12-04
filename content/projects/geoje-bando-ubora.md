@@ -1,7 +1,7 @@
 ---
 work: "UTOPIA-DEER"
-lat: 34.8948
-lng: 128.693
+lat: 34.88881
+lng: 128.68919
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

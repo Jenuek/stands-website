@@ -1,7 +1,7 @@
 ---
 work: "Let's Surf"
-lat: 37.9783
-lng: 128.7578
+lat: 37.97156
+lng: 128.76069
 map_only: true
 title: "Sculpture for a Mixed-use Building"
 sample: false

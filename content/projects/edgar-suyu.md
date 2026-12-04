@@ -1,7 +1,7 @@
 ---
 work: "생장의 돌 (Growing stone)"
-lat: 37.6366
-lng: 127.0044
+lat: 37.63471
+lng: 127.02011
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

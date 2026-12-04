@@ -1,7 +1,7 @@
 ---
 work: "Walking people 외 1점"
-lat: 37.5588
-lng: 127.0673
+lat: 37.55869
+lng: 127.06719
 map_only: true
 title: "Sculpture for an Officetel Building"
 sample: false

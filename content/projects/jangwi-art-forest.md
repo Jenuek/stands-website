@@ -1,7 +1,7 @@
 ---
 work: "잠시 멈추어 서서"
-lat: 37.6084
-lng: 127.0528
+lat: 37.60819
+lng: 127.05269
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

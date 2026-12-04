@@ -1,7 +1,7 @@
 ---
 work: "Pursue a dream"
-lat: 37.5675
-lng: 127.162
+lat: 37.56619
+lng: 127.16106
 map_only: true
 title: "Sculpture for an Office Site"
 sample: false

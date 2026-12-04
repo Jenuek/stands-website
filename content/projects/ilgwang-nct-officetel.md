@@ -1,7 +1,7 @@
 ---
 work: "Utopia_bull"
-lat: 35.2646
-lng: 129.2335
+lat: 35.26749
+lng: 129.23083
 map_only: true
 title: "Sculpture for an Officetel Building"
 sample: false

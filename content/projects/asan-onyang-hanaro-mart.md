@@ -1,7 +1,7 @@
 ---
 work: "장 보러 가는 날"
-lat: 36.7701
-lng: 127.009
+lat: 36.77069
+lng: 127.00969
 map_only: true
 title: "Sculpture for a Mixed-use Building"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "피노키오의 생각"
-lat: 37.7328
-lng: 127.0474
+lat: 37.73294
+lng: 127.04744
 map_only: true
 title: "Sculpture for an Apartment Complex"
 sample: false

@@ -1,7 +1,7 @@
 ---
 work: "별 헤는 밤"
-lat: 37.1853
-lng: 127.0979
+lat: 37.18551
+lng: 127.09777
 map_only: true
 title: "Sculpture for a Mixed-use Building"
 sample: false
