@@ -1,0 +1,36 @@
+---
+work: "가족"
+lat: 36.8243
+lng: 127.1179
+map_only: true
+title: "Sculpture for an Apartment Complex"
+sample: false
+hidden: false
+order: 27
+type: public
+location: "충남 천안 백석동"
+year: "2023"
+size: "3,000 × 1,900 × 1,900(H)mm"
+artist: content/artists/artist-03.md
+place_type: "공동주택"
+cover: "/img/projects/cheonan-parkdition/main.jpg"
+facts:
+  building: "천안백석 센트레빌 파크디션"
+  location: "충청남도 천안시 서북구 백석동 54-4"
+  use: "공동주택"
+site_tags:
+- "단지 내 녹지"
+site_tags_en:
+- "Green within the complex"
+summary: "김우진의 「가족」. 2023년 설치."
+en:
+  work: "Family"
+  title: "Sculpture for an Apartment Complex"
+  location: "Baekseok-dong, Cheonan, Chungnam"
+  place_type: "Apartments"
+  facts:
+    building: "Cheonan Baekseok Centreville Parkdition"
+    location: "54-4 Baekseok-dong, Seobuk-gu, Cheonan, Chungnam"
+    use: "Apartments"
+  summary: "Kim Woojin, Family. Installed in 2023."
+---
