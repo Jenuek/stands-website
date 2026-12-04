@@ -565,6 +565,14 @@ section{padding-block:clamp(72px,11vw,150px)}
 .pmap .maplibregl-popup-content{padding:0;border-radius:0;box-shadow:0 6px 24px rgba(0,0,0,.18);font-family:inherit}
 .pmap .maplibregl-popup-close-button{font-size:18px;width:28px;height:28px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .pmap-card img{width:100%;aspect-ratio:3/1;object-fit:cover;display:block}
+/* the summary card sits beside the pin as a side panel, so the map stays visible */
+.pmap-panel{position:absolute;top:12px;right:12px;z-index:3;width:min(320px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--black);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pmap-panel[hidden]{display:none}
+.pmap-panel .pmap-card img{aspect-ratio:3/2}
+.pmap-panel .pmap-desc{max-height:none;overflow:visible}
+.pmap-close{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.pmap-close:hover{background:#000}
+@media (max-width:860px){.pmap-panel{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:calc(50% - 8px)}.pmap-panel .pmap-card img{aspect-ratio:3/1}}
 .pmap-card-txt{padding:14px 16px 16px}
 .pmap-card h3{margin:4px 0 4px;font-size:17px;font-weight:700;line-height:1.3}
 .pmap-card dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;margin:12px 0 14px;font-size:13px}

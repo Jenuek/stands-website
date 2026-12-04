@@ -10,7 +10,8 @@
   var visibleNote = document.querySelector('.pmap-visible');
   var filter = 'all';
   var tag = '';  // location tag chip; combines with the place type, click again to clear
-  var popup = null;
+  var panel = null;  // summary card: a side panel on the map, not a popup on the pin
+  var mobile = window.matchMedia ? matchMedia('(max-width: 860px)') : { matches: false };
 
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shown() { return data.filter(function (d) { return (filter === 'all' || d.group === filter) && (!tag || (d.tags || []).indexOf(tag) > -1); }); }
@@ -32,7 +33,7 @@
     cooperativeGestures: true,
     localIdeographFontFamily: '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif'
   });
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
 
   function bounds(items) {
     var b = new maplibregl.LngLatBounds();
@@ -64,7 +65,7 @@
     map.on('click', 'cl', function (e) {
       var f = e.features[0];
       map.getSource('p').getClusterExpansionZoom(f.properties.cluster_id).then(function (z) {
-        map[reduce ? 'jumpTo' : 'easeTo']({ center: f.geometry.coordinates, zoom: z });
+        map[reduce ? 'jumpTo' : 'easeTo']({ center: f.geometry.coordinates, zoom: z, duration: 450 });
       });
     });
     map.on('click', 'pt', function (e) { open(e.features[0].properties.id, false); });
@@ -93,13 +94,26 @@
       (d.url ? '<a class="more" href="' + esc(d.url) + '">' + esc(t.view) + '</a>' : '') + '</div></div>';
   }
 
+  function showPanel(d) {
+    if (!panel) {
+      panel = document.createElement('div'); panel.className = 'pmap-panel'; panel.setAttribute('role', 'dialog'); el.appendChild(panel);
+      panel.addEventListener('click', function (e) { if (e.target.closest('.pmap-close')) hidePanel(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePanel(); });
+    }
+    panel.innerHTML = '<button type="button" class="pmap-close" aria-label="' + esc(ko ? '닫기' : 'Close') + '">×</button>' + card(d);
+    panel.scrollTop = 0; panel.hidden = false;
+  }
+  function hidePanel() { if (panel) { panel.hidden = true; panel.innerHTML = ''; } }
+
   function open(id, fly) {
     var d = data.filter(function (x) { return x.id === id; })[0];
     if (!d) return;
-    if (popup) popup.remove();
-    popup = new maplibregl.Popup({ offset: 14, anchor: 'top', maxWidth: '300px', closeButton: true, focusAfterOpen: false }).setLngLat([d.lng, d.lat]).setHTML(card(d)).addTo(map);
-    // keep the pin in the upper part of the map so the card below it fits
-    map[reduce ? 'jumpTo' : (fly ? 'flyTo' : 'easeTo')]({ center: [d.lng, d.lat], zoom: fly ? Math.max(map.getZoom(), 14) : map.getZoom(), offset: [0, -el.clientHeight * 0.36] });
+    showPanel(d);
+    // centre the pin in the part of the map the panel leaves free (beside it on desktop, above it on phones)
+    var off = mobile.matches ? [0, -(el.clientHeight * 0.5 - 8) / 2] : [-(Math.min(320, el.clientWidth - 24) + 12) / 2, 0];
+    var cam = { center: [d.lng, d.lat], zoom: fly ? Math.max(map.getZoom(), 14) : map.getZoom(), offset: off };
+    if (reduce) map.jumpTo(cam);
+    else map[fly ? 'flyTo' : 'easeTo'](Object.assign(cam, { duration: fly ? 800 : 450, essential: true }));
     // the page itself never jumps; only on phones, where the list sits under the map and the map is out of view, scroll back up to it
     var r = el.getBoundingClientRect();
     if (fly && list.getBoundingClientRect().top >= r.bottom - 1 && r.top < -40) window.scrollBy({ top: r.top - 16, behavior: reduce ? 'auto' : 'smooth' });
@@ -131,11 +145,11 @@
   }
 
   function apply() {
-    if (popup) popup.remove();
+    hidePanel();
     var src = map.getSource('p');
     if (src) src.setData(geo(shown()));
     var s = shown();
-    if (s.length) map.fitBounds(bounds(s), { padding: 60, maxZoom: 13, animate: !reduce });
+    if (s.length) map.fitBounds(bounds(s), { padding: 60, maxZoom: 13, animate: !reduce, duration: 700 });
     renderList();
   }
   [].forEach.call(document.querySelectorAll('[data-mfilter]'), function (b) {
