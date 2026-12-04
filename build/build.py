@@ -607,8 +607,19 @@ def case_page(i, p):
 
     # project data: building facts and artwork / scope facts as two groups
     BUILDING_KEYS = ('building', 'location', 'context', 'station', 'owner', 'use', 'scale', 'area', 'completed')
+    def fval(k, v):
+        # a long artwork list becomes one line per work; "A · B · C" values keep each part together when they wrap
+        if k == 'works':
+            m = re.match(r'^(.*?)\s*[\(（](.*)[\)）]\s*$', v, re.S)
+            if m and len(m.group(2)) > 40:
+                items = [x.strip() for x in re.split(r';\s*|,\s*(?=[^\s」,]+\s*「)', m.group(2)) if x.strip()]
+                if len(items) > 2:
+                    return E(m.group(1)) + '<ul class="works-list">' + ''.join(f'<li>{E(x)}</li>' for x in items) + '</ul>'
+        if ' · ' in v:
+            return ' · '.join(f'<span class="nb">{E(x)}</span>' for x in v.split(' · '))
+        return E(v)
     def dl(keys):
-        rows = ''.join(f'<dt>{U(ko, en)}</dt><dd>{E(fact(p, k))}</dd>' for k, ko, en in FACTS if k in keys and fact(p, k))
+        rows = ''.join(f'<dt>{U(ko, en)}</dt><dd>{fval(k, fact(p, k))}</dd>' for k, ko, en in FACTS if k in keys and fact(p, k))
         return f'<dl class="kv case-facts">{rows}</dl>' if rows else ''
     g1, g2 = dl(BUILDING_KEYS), dl([k for k, _, _ in FACTS if k not in BUILDING_KEYS])
     src = L(p, 'facts_source')
@@ -658,7 +669,7 @@ def case_page(i, p):
                      + ''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k, v in rows if v and v.strip() != 'mm') + '</dl>'
                      + (f'<div class="cblock"><h3>{U("공간적 역할", "Spatial role")}</h3><p>{E(LI(x, "role"))}</p></div>' if x.get('role') else '') + '</div>')
     else:
-        spec_rows = ''.join(f'<tr><th scope="row">{E(LI(x, "work"))}</th><td>{E(size_of(x))}</td><td>{E(LI(x, "material"))}</td>'
+        spec_rows = ''.join(f'<tr><th scope="row">{E(LI(x, "work"))}</th><td class="num">{E(re.sub(r'\s*\(H\)', '', size_of(x)))}</td><td>{E(LI(x, "material"))}</td>'
                             + (f'<td>{E(LI(x, "role"))}</td>' if has_role else '') + '</tr>' for x in specs)
         spec_main = (f'<div class="case-table"><table><thead><tr><th scope="col">{U("작품", "Work")}</th><th scope="col">{U("규격 (mm)", "Dimensions (mm)")}</th>'
                      f'<th scope="col">{U("재료", "Materials")}</th>' + (f'<th scope="col">{U("공간적 역할", "Spatial role")}</th>' if has_role else '')
