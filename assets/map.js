@@ -80,11 +80,15 @@
     var site = [[t.use, d.use], [t.scale, d.scale], [t.context, d.context], [t.station, d.station], [t.completed, d.completed]].filter(function (r) { return r[1]; });
     var workLine = [d.work ? (t.lang === 'en' ? d.work : '「' + d.work + '」') : '', d.artist, d.year].filter(Boolean).join(' · ');
     function dl(rows) { return rows.length ? '<dl>' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' : ''; }
+    // the work's own notes: install date, size, material, then the description
+    var notes = [[t.installed, d.installed], [t.size, d.size], [t.material, d.material]].filter(function (r) { return r[1]; });
+    var desc = d.desc && d.desc.length ? '<div class="pmap-desc">' + d.desc.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' : '';
     return '<div class="pmap-card">' + (d.img ? '<img src="' + esc(d.img) + '" alt="">' : '') +
       '<div class="pmap-card-txt">' + (d.case ? '<span class="case-label">' + esc(t.case) + '</span>' : '') +
       '<h3>' + esc(d.building || head(d)) + '</h3><span class="meta">' + esc(d.location) + '</span>' +
       (d.tags && d.tags.length ? '<ul class="pmap-tags">' + d.tags.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       dl(site) + (workLine ? '<p class="pmap-work"><span>' + esc(t.work) + '</span>' + esc(workLine) + '</p>' : '') +
+      dl(notes) + desc +
       (d.source ? '<p class="pmap-src">' + esc(t.source) + ' · ' + esc(d.source) + '</p>' : '') +
       (d.url ? '<a class="more" href="' + esc(d.url) + '">' + esc(t.view) + '</a>' : '') + '</div></div>';
   }

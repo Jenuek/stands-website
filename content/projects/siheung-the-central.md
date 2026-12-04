@@ -11,6 +11,10 @@ type: public
 location: "경기 시흥 대야동"
 year: "2023"
 size: "146 × 336cm"
+installed: "2023.12.21"
+material: "Oil on linen"
+desc:
+- "작가의 대표작 생태의 역설 연작을 통하여 마치 계절의 흐름 변화를 보는 듯한 3점의 다양한 폭포 작업 을 선보인다. 폭포수가 뿜어내는 물안개가 감상자의 몸을 휘 감는 듯 평온하면서도 휴식할 수 있는 공간감을 제공한다"
 artist: "최성열"
 place_type: "오피스텔"
 cover: "/img/projects/siheung-the-central/main.jpg"
@@ -29,6 +33,10 @@ en:
   title: "Artwork for an Officetel Building"
   location: "Daeya-dong, Siheung, Gyeonggi"
   place_type: "Officetel"
+  size: "146 × 336cm"
+  material: "Oil on linen"
+  desc:
+  - "Through the artist's signature series Paradox of Ecology, the work presents three waterfalls that read like the changing seasons. The mist thrown up by the falling water seems to wrap around the viewer, giving a calm space in which to rest."
   facts:
     building: "Sungwon Santeville The Central"
     location: "534-1, 534-2 Daeya-dong, Siheung, Gyeonggi"

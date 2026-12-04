@@ -11,6 +11,10 @@ type: public
 location: "서울 구로 개봉동"
 year: "2025"
 size: "2,300 × 1,100 × 2,500(H)mm"
+installed: "2025.03.18"
+material: "스테인리스 스틸, 우레탄 도장"
+desc:
+- "작품 ‘Imagine a spring’ 는 잔잔한 봄 바람결에 날아오르는 나비와 바람에 떨어진 꽃이 있는 어느 봄의 풍경을 순수한 색감으로 조형화하여 자연의 아름다움과 생명력, 새로 시작되는 계절의 설레이는 감성을 담은 작품이다."
 artist: "이일"
 place_type: "공동주택"
 cover: "/img/projects/edgar-gaebong/main.jpg"
@@ -29,6 +33,10 @@ en:
   title: "Sculpture for an Apartment Complex"
   location: "Gaebong-dong, Guro, Seoul"
   place_type: "Apartments"
+  size: "2,300 × 1,100 × 2,500(H)mm"
+  material: "Stainless steel, urethane paint"
+  desc:
+  - "Imagine a spring gives pure colour and form to a spring scene with butterflies rising on a gentle breeze and flowers fallen in the wind. It holds the beauty and vitality of nature and the excitement of a new season beginning."
   facts:
     building: "Edgar Gaebong"
     location: "179-11 Gaebong-dong, Guro-gu, Seoul"

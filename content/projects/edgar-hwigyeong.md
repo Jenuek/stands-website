@@ -11,6 +11,10 @@ type: public
 location: "서울 동대문 휘경동"
 year: "2025"
 size: "1,200 × 1,200 × 3,350(H)mm"
+installed: "2025.03.07"
+material: "스테인리스 스틸, 화강석, 카멜레온 도장"
+desc:
+- "인물에서 보이는 작품의 성격은 도심 속 공간에서 만날 수 있는 인물의 초상이다. 수많은 도상학적 양식의 세부 사항들을 재조합하여 절충적이고 대표적인 인체의 실루엣에 혼성된 특유의 형상에 화려한 색상을 더해 인물의 당당한 모습을 표현하였다"
 artist: "김병규"
 place_type: "공동주택"
 cover: "/img/projects/edgar-hwigyeong/main.jpg"
@@ -29,6 +33,10 @@ en:
   title: "Sculpture for an Apartment Complex"
   location: "Hwigyeong-dong, Dongdaemun, Seoul"
   place_type: "Apartments"
+  size: "1,200 × 1,200 × 3,350(H)mm"
+  material: "Stainless steel, granite, chameleon paint"
+  desc:
+  - "The character of the work is a portrait of a person one might meet in the city. It recombines details of many iconographic styles into an eclectic, representative silhouette of the human body and adds splendid colours to express the person's confident bearing."
   facts:
     building: "Edgar Hwigyeong"
     location: "244-1 Hwigyeong-dong, Dongdaemun-gu, Seoul"

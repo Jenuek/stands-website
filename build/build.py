@@ -386,6 +386,11 @@ def map_section():
                     'context': fact(p, 'context'), 'station': fact(p, 'station'), 'completed': fact(p, 'completed'),
                     'tags': [str(x) for x in (p.get('site_tags_en') if EN() else p.get('site_tags')) or (p.get('site_tags') or [])],
                     'source': L(p, 'facts_source'),
+                    # the work's own notes (install date, size, material, description); English pages use only the English text
+                    'installed': str(p.get('installed') or ''),
+                    'size': str(((p.get('en') or {}).get('size') if EN() else p.get('size')) or '') if (p.get('map_only') and p.get('installed')) else '',
+                    'material': str(((p.get('en') or {}).get('material') if EN() else p.get('material')) or ''),
+                    'desc': [str(x) for x in (((p.get('en') or {}).get('desc') if EN() else p.get('desc')) or [])],
                     'url': '' if p.get('map_only') else p['_url']})
     if not pts:
         return ''
@@ -407,7 +412,8 @@ def map_section():
     data = json.dumps(pts, ensure_ascii=False).replace('</', '<\\/')
     i18n = json.dumps({'view': U('사례 보기', 'View case'), 'work': U('작품', 'Work'), 'use': U('용도', 'Use'),
                        'scale': U('규모', 'Scale'), 'context': U('입지', 'Setting'), 'station': U('교통', 'Transit'),
-                       'completed': U('준공', 'Completed'), 'source': U('출처', 'Source'), 'count': U('{n}건', '{n} projects'), 'case': U('심층 사례', 'Case study'),
+                       'completed': U('준공', 'Completed'), 'installed': U('설치', 'Installed'), 'size': U('규모', 'Size'), 'material': U('재질', 'Material'),
+                       'source': U('출처', 'Source'), 'count': U('{n}건', '{n} projects'), 'case': U('심층 사례', 'Case study'),
                        'artist': U('작가', 'Artist'), 'year': U('연도', 'Year'), 'type': U('용도', 'Use'), 'scope': U('수행 범위', 'Scope'),
                        'lang': LANG}, ensure_ascii=False)
     return (f'<section class="pmap-sec" id="map"><div class="wrap"><div class="sec-head"><h2>Project Map</h2>'

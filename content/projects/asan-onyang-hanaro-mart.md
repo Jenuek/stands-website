@@ -11,6 +11,10 @@ type: public
 location: "충남 아산 용화동"
 year: "2025"
 size: "1,400 × 740 × 2,500(H)mm"
+installed: "2025.06.05"
+material: "청동"
+desc:
+- "본 작품은 행복한 가족의 일상적인 모습을 조각으로 표현한 작품입니다. 가족들이 함께 장을 보며 즐거운 시간을 보내는 모습 을 담고 있으며, 방문객들에게 소소한 재미와 공감을 유도합니다. 일상적인 가족의 행복한 순간을 소중하게 전달하며, 일상 속의 평범한 행복을 감각적으로 전달합니다"
 artist: "김경민"
 place_type: "판매시설"
 cover: "/img/projects/asan-onyang-hanaro-mart/main.jpg"
@@ -29,6 +33,10 @@ en:
   title: "Sculpture for a Mixed-use Building"
   location: "Yonghwa-dong, Asan, Chungnam"
   place_type: "Mixed-use"
+  size: "1,400 × 740 × 2,500(H)mm"
+  material: "Bronze"
+  desc:
+  - "The work is a sculpture of the everyday look of a happy family. It shows a family enjoying the time of shopping together and brings small pleasure and empathy to visitors. It passes on, with care, a happy moment of ordinary family life and conveys ordinary happiness in daily life."
   facts:
     building: "Onyang NH Hanaro Mart Yi Sun-sin Branch"
     location: "111-1 Yonghwa-dong, Asan, Chungnam"
