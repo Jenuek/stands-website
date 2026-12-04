@@ -687,3 +687,12 @@ fieldset.field{border:0;padding:0;margin:0}
 }
 
 .dcols .meta:first-child{padding-left:32px}@media (max-width:760px){.dcols .meta:first-child{padding-left:0}}
+
+/* phases: the steps are grid rows shared by the four columns, so step 1, 2, 3 and the deliverables line up across */
+.phase{--ln:26px}
+.phase>.meta{grid-row:1}.phase h3{grid-row:2}
+.phase ol{display:contents}
+.phase ol li{padding-bottom:14px;line-height:var(--ln);align-items:baseline}
+.phase ol li .meta{line-height:var(--ln)}
+.phase .out{border-top:0}
+@media (max-width:1100px){.phase{grid-row:auto!important}.phase ol li,.phase .out{grid-row:auto!important}.phase ol{display:flex;flex-direction:column}.phase{grid-template-rows:none;display:flex;flex-direction:column}.phase .out{margin-top:auto}}

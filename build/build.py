@@ -713,13 +713,14 @@ def case_page(i, p):
     phases = p.get('phases') or SITE.get('case_phases') or []
     if phases:
         n_step, cols = 0, ''
+        M = max(len(LI(ph, 'steps') or []) for ph in phases)  # step rows are shared across the columns so each row lines up
         for k, ph in enumerate(phases, 1):
             items = ''
-            for st in (LI(ph, 'steps') or []):
+            for j, st in enumerate(LI(ph, 'steps') or []):
                 n_step += 1
-                items += f'<li><span class="meta">{n_step:02d}</span>{E(str(st))}</li>'
-            cols += (f'<li class="phase"><span class="meta">Phase {k:02d}</span><h3>{E(LI(ph, "title"))}</h3><ol>{items}</ol>'
-                     f'<p class="out"><span class="meta">{U("산출물", "Deliverables")}</span>{E(LI(ph, "output"))}</p></li>')
+                items += f'<li style="grid-row:{3 + j}"><span class="meta">{n_step:02d}</span>{E(str(st))}</li>'
+            cols += (f'<li class="phase" style="grid-row:span {M + 3}"><span class="meta">Phase {k:02d}</span><h3>{E(LI(ph, "title"))}</h3><ol>{items}</ol>'
+                     f'<p class="out" style="grid-row:{M + 3}"><span class="meta">{U("산출물", "Deliverables")}</span>{E(LI(ph, "output"))}</p></li>')
         proc_html = f'<ol class="phases">{cols}</ol>'
     else:
         steps = ''.join(f'<li><span class="meta">{k:02d}</span><span>{E(LI(x, "title"))}</span></li>' for k, x in enumerate(p.get('process') or [], 1))
