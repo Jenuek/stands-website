@@ -1,5 +1,5 @@
 ---
-work: "화려함의 단면 외"
+work: "화려함의 단면 · 순간의 단면 · Show up"
 lat: 37.56681
 lng: 127.16156
 map_only: true
@@ -31,9 +31,9 @@ site_tags:
 - "로비 벽면"
 site_tags_en:
 - "Lobby wall"
-summary: "최승윤, 김도훈의 「화려함의 단면 외」. 2022년 설치."
+summary: "최승윤, 김도훈의 「화려함의 단면 · 순간의 단면 · Show up」. 2022년 설치."
 en:
-  work: "Cross-section of Splendor and more"
+  work: "Cross-section of Splendor · Cross-section of a Moment · Show up"
   artist_names:
   - "Choi Seungyoon"
   - "Kim Dohoon"
@@ -51,5 +51,5 @@ en:
     location: "38-12 Godeok-dong, Gangdong-gu, Seoul"
     context: "Godeok Biz Valley"
     use: "Office"
-  summary: "Choi Seungyoon, Kim Dohoon, Cross-section of Splendor and more. Installed in 2022."
+  summary: "Choi Seungyoon, Kim Dohoon, Cross-section of Splendor · Cross-section of a Moment · Show up. Installed in 2022."
 ---

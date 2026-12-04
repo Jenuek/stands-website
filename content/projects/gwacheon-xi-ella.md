@@ -1,5 +1,5 @@
 ---
-work: "Imagine a spring 외 2점"
+work: "Imagine a spring · Imagine a Heartseed · Imagine a morning dew"
 lat: 37.41156
 lng: 126.98202
 map_only: true
@@ -28,9 +28,9 @@ site_tags:
 - "실내 벽면"
 site_tags_en:
 - "Interior wall"
-summary: "이일의 「Imagine a spring 외 2점」. 2025년 설치."
+summary: "이일의 「Imagine a spring · Imagine a Heartseed · Imagine a morning dew」. 2025년 설치."
 en:
-  work: "Imagine a spring and 2 more"
+  work: "Imagine a spring · Imagine a Heartseed · Imagine a morning dew"
   artist: "Lee Il"
   title: "Sculpture for an Officetel Building"
   location: "Gwacheon, Gyeonggi"
@@ -45,5 +45,5 @@ en:
     building: "Gwacheon Xi Ella Edition"
     location: "39 Gwacheon-daero 6ga-gil, Gwacheon, Gyeonggi"
     use: "Officetel"
-  summary: "Lee Il, Imagine a spring and 2 more. Installed in 2025."
+  summary: "Lee Il, Imagine a spring · Imagine a Heartseed · Imagine a morning dew. Installed in 2025."
 ---

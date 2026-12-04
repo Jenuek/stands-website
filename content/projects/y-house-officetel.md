@@ -1,5 +1,5 @@
 ---
-work: "Walking people 외 1점"
+work: "Walking people · The people"
 lat: 37.55869
 lng: 127.06719
 map_only: true
@@ -27,9 +27,9 @@ site_tags:
 - "단지 내 녹지"
 site_tags_en:
 - "Green within the complex"
-summary: "이상수의 「Walking people 외 1점」. 2021년 설치."
+summary: "이상수의 「Walking people · The people」. 2021년 설치."
 en:
-  work: "Walking people and 1 more"
+  work: "Walking people · The people"
   artist: "Lee Sangsu"
   title: "Sculpture for an Officetel Building"
   location: "Yongdap-dong, Seongdong, Seoul"
@@ -43,5 +43,5 @@ en:
     building: "Y House Officetel"
     location: "238-5 Yongdap-dong, Seongdong-gu, Seoul"
     use: "Officetel, neighbourhood retail"
-  summary: "Lee Sangsu, Walking people and 1 more. Installed in 2021."
+  summary: "Lee Sangsu, Walking people · The people. Installed in 2021."
 ---
