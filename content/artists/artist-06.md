@@ -7,7 +7,7 @@ photo: /img/artists/vakki/thumb.jpg
 summary: 원·점·선·면·색의 기본 조형 요소를 반복하고 배열해 리듬을 만드는 작가. 움직이고 변화하는 기하학적 세계를 키네틱 설치와 스테인리스 조형, 벽면·바닥 그래픽으로 풀어낸다. 하나은행 사옥 VIP 공간, 애플 글로벌 스토어, 영등포역, 국립박물관단지 등 건축 공간에 작품을 설치했다.
 hero_image: /img/artists/vakki/archetypes-of-rhythm-2022.jpg
 hero_caption: Archetypes of Rhythm, 2022
-quote: ''
+quote: 반복되고, 순환하며 축적되는 과정—그 안에서 생겨나는 리듬과 패턴을 관찰하고, 이를 기하학적 구조와 색의 체계로 시각화합니다.
 works:
 - image: /img/artists/vakki/infinite-movement-2016.jpg
   title: Infinite Movement In The Cosmic Dimension
@@ -166,6 +166,7 @@ en:
     **Links**
 
     www.playvakki.com · Instagram @vakki'
+  quote: I observe the rhythms and patterns that arise in a process that repeats, circulates and accumulates, and visualise them through geometric structure and a system of colour.
 history:
 - year: '2021'
   title: 규칙과 불규칙의 리듬
