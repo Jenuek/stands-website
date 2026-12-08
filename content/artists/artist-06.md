@@ -2,7 +2,7 @@
 name: 빠키
 medium: 키네틱 설치, 스테인리스 스틸, 평면
 born: ''
-based: 서울, 헤이그
+based: 서울
 photo: /img/artists/vakki/thumb.jpg
 summary: 원·점·선·면·색의 기본 조형 요소를 반복하고 배열해 리듬을 만드는 작가. 움직이고 변화하는 기하학적 세계를 키네틱 설치와 스테인리스 조형, 벽면·바닥 그래픽으로 풀어낸다. 하나은행 사옥 VIP 공간, 애플 글로벌 스토어, 영등포역, 국립박물관단지 등 건축 공간에 작품을 설치했다.
 hero_image: /img/artists/vakki/archetypes-of-rhythm-2022.jpg
@@ -123,7 +123,7 @@ hidden: false
 en:
   name: VAKKI
   medium: Kinetic installation, stainless steel, painting
-  based: Seoul and The Hague
+  based: Seoul
   summary: An artist who builds rhythm by repeating and arranging circles, points, lines, planes and colour. She works the moving, changing geometric world through kinetic installations, stainless steel sculpture and wall and floor graphics, and has placed works in architectural spaces including the Hana Bank headquarters VIP space, Apple global stores, Yeongdeungpo Station and the National Museum Complex.
   hero_caption: Archetypes of Rhythm, 2022
   note: In Vakki's work colour and basic shapes repeat and align to give a space energy and rhythm. From moving kinetic pieces to outdoor stainless steel sculpture and wall and floor graphics, she works across scales and media, so a piece can be fitted to very different settings such as a lobby, a courtyard or an underground concourse. She has installed work in corporate headquarters, commercial spaces, museums and station spaces.
@@ -156,6 +156,11 @@ en:
     **Selected group exhibitions**
 
     Invited artist, collateral event of the 60th Venice Biennale (2024) · Monk Artisans of the Joseon Dynasty, National Museum of Korea (2021) · Main artist, International Hangeul Biennale, Sejong (2025) · 10th Anniversary Exhibition of the Asia Culture Center, Gwangju (2025) · Art Bank 20th Anniversary Special Exhibition, MMCA Cheongju (2025)
+
+
+    **Selected projects**
+
+    Facade video, National Museum of Modern and Contemporary Art, Korea (2025–2026, linked to the Art Bank 20th anniversary exhibition) · Large kinetic installation on printed hanji with adidas, Frieze Seoul 2025 · Main artist, International Hangeul Pre-Biennale (2025) · Finale section of Monk Artisans of the Joseon Dynasty, National Museum of Korea (2021) · Six works in the lobby of the National Children''s Museum · Myeongwon Museum opening exhibition (2022)
 
 
     **Links**
@@ -242,6 +247,9 @@ Apple Global · 현대자동차 · 기아 · 삼성 · LG전자 · 나이키 · 
 
 **주요 단체전**
 베니스 비엔날레 60회 특별 병행 전시 초청 작가 (2024) · 국립중앙박물관 <조선의 승려 장인> (2021) · 국제한글비엔날레 주 작가, 세종 (2025) · 국립아시아문화전당 10주년 기념전 (2025) · 국립현대미술관 청주 아트뱅크 20주년 특별전 (2025)
+
+**주요 프로젝트**
+국립현대미술관 외부 파사드 영상 (2025–2026, 미술은행 소장 및 20주년 전시 연계) · 프리즈 서울 2025, 아디다스 협업 한지 프린트 키네틱 대형 설치 · 국제한글프레비엔날레 메인 작가 (2025) · 국립중앙박물관 <조선의 승려 장인> 피날레 섹션 (2021) · 국립어린이박물관 로비 작품 6점 소장 · 명원박물관 개관전 <시선, 비전의> (2022)
 
 **링크**
 www.playvakki.com · Instagram @vakki
