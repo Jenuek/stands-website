@@ -176,7 +176,7 @@
   });
   cards.slice(SLOTS).forEach(function (c) { pool.appendChild(c); });
   grid.appendChild(pool); grid.classList.add('rolling');
-  var k = SLOTS - 1, paused = false, busy = false, visible = true, timer = null;  // the first move happens in the last slot
+  var k = 0, paused = false, busy = false, visible = true, timer = null;  // slot 1 (the new artist) is the last to roll over
   function step() {
     if (paused || busy || !visible || document.hidden) return;
     var slot = slots[k = (k + 1) % SLOTS], old = slot.firstElementChild, next = pool.firstElementChild;
