@@ -792,6 +792,7 @@ def artist_card(a):
              else f'<svg viewBox="0 0 100 100" aria-hidden="true">{SHAPES[i % 8]}</svg>')
     q = real_quote(a)
     plate += f'<span class="plate-q">{E(q)}</span>' if q and photo else ''
+    plate += f'<span class="new-tag">New</span>' if a.get('new') else ''
     return (f'<a class="artist" href="{a["_url"]}"><div class="plate">{plate}</div>'
             f'<span class="meta">{E(L(a, "medium"))}</span><h3>{E(L(a, "name"))}{sample(a)}</h3></a>')
 
@@ -832,6 +833,13 @@ def build_lang():
     # home
     fp = [p for p in (pick(H.get('featured_projects')) or PROJECTS) if p.get('case_study')] or [p for p in PROJECTS if p.get('case_study')]
     fa = pick(H.get('featured_artists')) or ARTISTS[:4]
+    # home artists: `new` artists first, then the editor's featured ones, then everyone else; the first four are shown,
+    # the rest wait in the grid and site.js rolls them in one slot at a time
+    _order = []
+    for x in [y for y in ARTISTS if y.get('new')] + fa + ARTISTS:
+        if not any(x is z for z in _order):
+            _order.append(x)
+    fa = _order
     fe = [a for a in (pick(H.get('featured_article')) or PUBLISHED[:1]) if not a.get('upcoming')] or PUBLISHED[:1]
     services = H.get('services', []) or []
     # line illustrations from build/illust.js (img/illust/service-01..03.svg), one per card in order
@@ -891,8 +899,8 @@ def build_lang():
 
 <section aria-labelledby="ar-h" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><h2 id="ar-h">Artists</h2><a class="more" href="artists.html">{U('전체 작가', 'All artists')}</a></div>
-    <div class="artist-grid">{''.join(artist_card(a) for a in fa)}</div>
+    <div class="sec-head"><h2 id="ar-h">Artists</h2><a class="more" href="artists.html">{U('전체 작가', 'All artists')} ({len(ARTISTS)})</a></div>
+    <div class="artist-grid" data-rotate="5000">{''.join(artist_card(a) for a in fa)}</div>
   </div>
 </section>
 

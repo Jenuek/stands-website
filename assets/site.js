@@ -161,3 +161,45 @@
     el.addEventListener('focus', function(){ open(el); });
   });
 })();
+
+/* home: the four artist slots roll over one at a time, the card in a slot moves up and the next artist comes in from below */
+(function () {
+  var grid = document.querySelector('.artist-grid[data-rotate]');
+  if (!grid || !grid.animate) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = [].slice.call(grid.children), SLOTS = 4;
+  if (cards.length <= SLOTS) return;
+  var every = parseInt(grid.getAttribute('data-rotate'), 10) || 5000;
+  var pool = document.createElement('div'); pool.className = 'artist-pool'; pool.hidden = true;
+  var slots = cards.slice(0, SLOTS).map(function (c) {
+    var s = document.createElement('div'); s.className = 'aslot'; grid.insertBefore(s, c); s.appendChild(c); return s;
+  });
+  cards.slice(SLOTS).forEach(function (c) { pool.appendChild(c); });
+  grid.appendChild(pool); grid.classList.add('rolling');
+  var k = SLOTS - 1, paused = false, busy = false, visible = true, timer = null;  // the first move happens in the last slot
+  function step() {
+    if (paused || busy || !visible || document.hidden) return;
+    var slot = slots[k = (k + 1) % SLOTS], old = slot.firstElementChild, next = pool.firstElementChild;
+    if (!next) return;
+    busy = true;
+    var h = slot.offsetHeight;
+    slot.style.height = h + 'px'; slot.classList.add('moving');
+    next.style.cssText = 'position:absolute;left:0;right:0;top:0';
+    slot.appendChild(next); next.removeAttribute('hidden');
+    var opt = { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' };
+    old.style.position = 'absolute'; old.style.left = old.style.right = old.style.top = '0';
+    old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-' + h + 'px)' }], opt);
+    var a = next.animate([{ transform: 'translateY(' + h + 'px)' }, { transform: 'translateY(0)' }], opt);
+    a.onfinish = function () {
+      old.getAnimations().forEach(function (x) { x.cancel(); });
+      a.cancel(); old.removeAttribute('style'); next.removeAttribute('style');
+      pool.appendChild(old); slot.classList.remove('moving'); slot.style.height = ''; busy = false;
+    };
+  }
+  grid.addEventListener('mouseenter', function () { paused = true; });
+  grid.addEventListener('mouseleave', function () { paused = false; });
+  grid.addEventListener('focusin', function () { paused = true; });
+  grid.addEventListener('focusout', function () { paused = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(grid);
+  timer = setInterval(step, every);
+})();

@@ -120,6 +120,7 @@ installs: []
 order: 6
 sample: false
 hidden: false
+new: true
 en:
   name: VAKKI
   medium: Kinetic installation, stainless steel, painting
