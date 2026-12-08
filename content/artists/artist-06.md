@@ -2,7 +2,7 @@
 name: 빠키
 medium: 키네틱 설치, 스테인리스 스틸, 평면
 born: ''
-based: 서울
+based: 서울, 헤이그
 photo: /img/artists/vakki/thumb.jpg
 summary: 원·점·선·면·색의 기본 조형 요소를 반복하고 배열해 리듬을 만드는 작가. 움직이고 변화하는 기하학적 세계를 키네틱 설치와 스테인리스 조형, 벽면·바닥 그래픽으로 풀어낸다. 하나은행 사옥 VIP 공간, 애플 글로벌 스토어, 영등포역, 국립박물관단지 등 건축 공간에 작품을 설치했다.
 hero_image: /img/artists/vakki/archetypes-of-rhythm-2022.jpg
@@ -123,7 +123,7 @@ hidden: false
 en:
   name: VAKKI
   medium: Kinetic installation, stainless steel, painting
-  based: Seoul
+  based: Seoul and The Hague
   summary: An artist who builds rhythm by repeating and arranging circles, points, lines, planes and colour. She works the moving, changing geometric world through kinetic installations, stainless steel sculpture and wall and floor graphics, and has placed works in architectural spaces including the Hana Bank headquarters VIP space, Apple global stores, Yeongdeungpo Station and the National Museum Complex.
   hero_caption: Archetypes of Rhythm, 2022
   note: In Vakki's work colour and basic shapes repeat and align to give a space energy and rhythm. From moving kinetic pieces to outdoor stainless steel sculpture and wall and floor graphics, she works across scales and media, so a piece can be fitted to very different settings such as a lobby, a courtyard or an underground concourse. She has installed work in corporate headquarters, commercial spaces, museums and station spaces.
@@ -153,14 +153,80 @@ en:
     Apple Global · Hyundai Motors · Kia · Samsung · LG Electronics · Nike · Bvlgari · Converse · Shake Shack · Lotte Duty Free · CJ · Daelim Museum · Rouge Coco Chanel · Adidas and others
 
 
-    **Selected solo exhibitions**
-
-    Form–Beat–Color–Sound (形拍色音), Camerata 20th Anniversary Exhibition · Form–Beat–Color–Sound, The Trinity Gallery at Grand Hyatt, Seoul · The Rhythm of Geometry, Seocho Cultural Foundation · Solo Show, Dubai Art Fair · Movement of an Imperfect Circle, The Stand, Yangyang · Riverrun, Arko Arts Theater · Plus Plus, Art Plus One · A Caterpillar Passing an Apple, Chelsea Market, New York
-
-
     **Selected group exhibitions**
 
-    Invited artist, collateral event of the 60th Venice Biennale (2024) · Monk Artisans of the Joseon Dynasty, National Museum of Korea (2021) · Main artist, International Hangeul Biennale, Sejong (2025) · 10th Anniversary Exhibition of the Asia Culture Center, Gwangju (2025) · Art Bank 20th Anniversary Special Exhibition, MMCA Cheongju (2025)'
+    Invited artist, collateral event of the 60th Venice Biennale (2024) · Monk Artisans of the Joseon Dynasty, National Museum of Korea (2021) · Main artist, International Hangeul Biennale, Sejong (2025) · 10th Anniversary Exhibition of the Asia Culture Center, Gwangju (2025) · Art Bank 20th Anniversary Special Exhibition, MMCA Cheongju (2025)
+
+
+    **Links**
+
+    www.playvakki.com · Instagram @vakki'
+history:
+- year: '2021'
+  title: 규칙과 불규칙의 리듬
+  place: 서울, 인사동 KOTE
+  title_en: Rhythm of Rules and Irregularities
+  place_en: KOTE, Insadong, Seoul
+- year: '2021'
+  title: 연속적인 교류 (연장 전시)
+  place: 서울, 인사동 KOTE
+  title_en: Continuous Exchange (extended show)
+  place_en: KOTE, Insadong, Seoul
+- year: '2021'
+  title: '리버런: 불완전한 몸의 경계'
+  place: 서울, 아르코예술극장
+  title_en: 'Riverrun: Boundaries of the Incomplete Body'
+  place_en: Arko Arts Theater, Seoul
+- year: '2020'
+  title: 순환, 궤도, 생성
+  place: 서울, 유아트 스페이스
+  title_en: Cycle, Orbit, Generation
+  place_en: UARTSPACE, Seoul
+- year: '2019'
+  title: '중첩된 원형: 반복과 교차'
+  place: 광주, 광주문화회관
+  title_en: 'Nested Circle: Repetition and Intersection'
+  place_en: Gwangju Culture & Arts Center, Gwangju
+- year: '2019'
+  title: 중첩된 변이
+  place: 강원도, 소노 펠리체
+  title_en: Nested Mutations
+  place_en: Sono Felice, Gangwon
+- year: '2018'
+  title: Movements
+  place: 속초, 아틀리에 한
+  title_en: Movements
+  place_en: Atelier Han, Sokcho
+- year: '2017'
+  title: InOutOutOutIn
+  place: 암스테르담, Almostnotdone
+  place_en: Almostnotdone, Amsterdam
+- year: '2016'
+  title: 의식의 기계의 숲을 걷다
+  place: 광주, 국립아시아문화전당
+  title_en: Walk Through the Forest of Conscious Instruments
+  place_en: Asia Culture Center, Gwangju
+- year: '2015'
+  title: '불안정한 악기들: Play Play'
+  place: 서울, 대림미술관 프로젝트 스페이스
+  title_en: 'Unstable Instruments: Play Play'
+  place_en: Daelim Museum Project Space, Seoul
+- year: '2015'
+  title: A Caterpillar Passing an Apple
+  place: 뉴욕, 첼시 마켓
+  place_en: Chelsea Market, New York
+- year: '2014'
+  title: Plus Plus
+  place: 서울, 콜라주 플러스
+  place_en: Collage Plus, Seoul
+- year: '2014'
+  title: Ready, Made
+  place: 서울, W 호텔 미디어 전시
+  place_en: W Hotel Media Exhibition, Seoul
+- year: '2014'
+  title: Psytrance Traveller
+  place: 서울, 블랭크 425 갤러리
+  place_en: Blank 425 Gallery, Seoul
 ---
 **학력**
 네덜란드 헤이그 왕립예술아카데미(KABK)·왕립음악원(KC) 석사 · 홍익대학교 영상대학원 인터랙션디자인 석사
@@ -174,8 +240,8 @@ Apple Global · 세종 국립박물관단지 · 울산시립미술관 · 국립�
 **협업**
 Apple Global · 현대자동차 · 기아 · 삼성 · LG전자 · 나이키 · 불가리 · 컨버스 · 쉐이크쉑 · 롯데면세점 · CJ · 대림미술관 · 샤넬 루쥬 코코 · 아디다스 외
 
-**주요 개인전**
-<형박색음(形拍色音)> 카메라타 20주년 전시 · <형박색음(形拍色音)> 그랜드 하얏트 서울 트리니티 갤러리 · <기하학의 리듬> 서초문화재단 · 두바이 아트페어 솔로쇼 · <불완전한 원의 움직임> 더스탠드, 양양 · <리버런> 아르코예술극장 · <Plus Plus> 아트플러스원 · <A Caterpillar Passing an Apple> 첼시마켓, 뉴욕
-
 **주요 단체전**
 베니스 비엔날레 60회 특별 병행 전시 초청 작가 (2024) · 국립중앙박물관 <조선의 승려 장인> (2021) · 국제한글비엔날레 주 작가, 세종 (2025) · 국립아시아문화전당 10주년 기념전 (2025) · 국립현대미술관 청주 아트뱅크 20주년 특별전 (2025)
+
+**링크**
+www.playvakki.com · Instagram @vakki
